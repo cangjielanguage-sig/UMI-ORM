@@ -67,18 +67,18 @@ graph TD
 
 **Independent Test**: 创建简单模式并验证生成的客户端代码能否正确编译和执行基本CRUD操作
 
-- [ ] T014 [US1] Create Schema entity class in `src/core/schema/schema.cj` with name, version, tables, enums, relationships
-- [ ] T015 [US1] [P] Create Table entity class in `src/core/schema/table.cj` with fields, primary key, indexes, constraints
-- [ ] T016 [US1] [P] Create Field entity class in `src/core/schema/field.cj` with name, type, nullable, default value
-- [ ] T017 [US1] Implement FieldType enumeration in `src/core/schema/field_type.cj` with String, Integer, Long, Float, Double, Boolean, Date, DateTime, Json, Binary, Custom
-- [ ] T018 [US1] Create Index entity class in `src/core/schema/index.cj` with name, fields, uniqueness
-- [ ] T019 [US1] [P] Create Constraint entity class in `src/core/schema/constraint.cj` with type and expression
-- [ ] T020 [US1] Implement Relationship entity class in `src/core/schema/relationship.cj` with type and field mappings
-- [ ] T021 [US1] Create schema parser in `src/core/schema/parser.cj` to read schema definitions from JSON/YAML
-- [ ] T022 [US1] Implement schema validator in `src/core/schema/validator.cj` with validation rules from requirements
-- [ ] T023 [US1] Create code generation engine in `src/core/generator/engine.cj` with template system
-- [ ] T024 [US1] [P] Implement Cangjie code generator for model classes in `src/core/generator/cangjie_generator.cj`
-- [ ] T015 [US1] Create schema migration system in `src/core/schema/migration.cj` for version management
+- [X] T014 [US1] Create Schema entity class in `src/core/schema/schema.cj` with name, version, tables, enums, relationships
+- [X] T015 [US1] [P] Create Table entity class in `src/core/schema/table.cj` with fields, primary key, indexes, constraints
+- [X] T016 [US1] [P] Create Field entity class in `src/core/schema/field.cj` with name, type, nullable, default value
+- [X] T017 [US1] Implement FieldType enumeration in `src/core/schema/field_type.cj` with String, Integer, Long, Float, Double, Boolean, Date, DateTime, Json, Binary, Custom
+- [X] T018 [US1] Create Index entity class in `src/core/schema/index.cj` with name, fields, uniqueness
+- [X] T019 [US1] [P] Create Constraint entity class in `src/core/schema/constraint.cj` with type and expression
+- [X] T020 [US1] Implement Relationship entity class in `src/core/schema/relationship.cj` with type and field mappings
+- [X] T021 [US1] Create schema parser in `src/core/schema/parser.cj` to read schema definitions from JSON/YAML
+- [X] T022 [US1] Implement schema validator in `src/core/schema/validator.cj` with validation rules from requirements
+- [X] T023 [US1] Create code generation engine in `src/core/generator/engine.cj` with template system
+- [X] T024 [US1] [P] Implement Cangjie code generator for model classes in `src/core/generator/cangjie_generator.cj`
+- [X] T025 [US1] Implement TypeScript code generator in `src/core/generator/typescript_generator.cj`
 - [ ] T026 [US1] Implement client code API in `src/client/orm_client.cj` with CRUD operations
 - [ ] T027 [US1] Create CLI schema command in `src/cli/schema_commands.cj` for init, validate, generate operations
   - [ ] T027a [US1] Implement CLI query commands in `src/cli/query_commands.cj` for select, insert, update, delete operations

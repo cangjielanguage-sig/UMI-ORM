@@ -13,6 +13,9 @@
 
 - points将由官方团队给出  
 
+# 声明  
+本开源项目目前仅是一个探索性项目，不代表最终结果，欢迎大家提出宝贵意见。
+
 # UMI-ORM
 
 AI-Driven Universal Model Interface ORM for Cangjie Programming Language
@@ -113,7 +116,8 @@ umi test --unit --integration
 
 架构图文说明，包括模块说明、架构层次等详细说明。
 UMI-ORM在OpenCangjie开发框架中的架构如下：
-<img alt="" src="./doc/assets/UMI.png" style="display: inline-block;" width=60%/>
+<img alt="" src="./doc/assets/UMI.png" style="display: inline-block;" width=60%/>  
+
 UMI-ORM主要开发流水线:
 <img alt="" src="./doc/assets/UMI-Pipeline.png" style="display: inline-block;" width=60%/>
 
@@ -134,7 +138,7 @@ vue生态的开源项目 pinia orm，https://pinia-orm.codedredd.de
 HarmonyOS生态的开源项目 rdbstore，https://github.com/bytedance/rdbStore  
 
 ## 文档
-
+- [开源仓库](https://gitcode.com/Cangjie-SIG/UMI-ORM)
 - [API 文档](docs/api.md)
 - [模式定义指南](docs/schema-definition.md)
 - [数据库配置](docs/database-config.md)
