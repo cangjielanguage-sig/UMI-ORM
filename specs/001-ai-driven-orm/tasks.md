@@ -80,13 +80,14 @@ graph TD
 - [X] T024 [US1] [P] Implement Cangjie code generator for model classes in `src/core/generator/cangjie_generator.cj`
 - [X] T025 [US1] Implement TypeScript code generator in `src/core/generator/typescript_generator.cj`
 - [ ] T026 [US1] Implement client code API in `src/client/orm_client.cj` with CRUD operations
-- [ ] T027 [US1] Create CLI schema command in `src/cli/schema_commands.cj` for init, validate, generate operations
-  - [ ] T027a [US1] Implement CLI query commands in `src/cli/query_commands.cj` for select, insert, update, delete operations
-  - [ ] T027b [US1] Create CLI sync commands in `src/cli/sync_commands.cj` for data synchronization operations
-  - [ ] T027c [US1] Implement CLI admin commands in `src/cli/admin_commands.cj` for configuration and monitoring
-  - [ ] T027d [US1] Create CLI help system in `src/cli/help_system.cj` with comprehensive command documentation
-  - [ ] T027e [US1] Add CLI configuration management in `src/cli/config_commands.cj` for settings management
-  - [ ] T027f [US1] Write acceptance tests for full CLI functionality in `tests/acceptance/cli_full_coverage.cj`
+- [X] T026 [US1] Implement client code API in `src/client/orm_client.cj` with CRUD operations
+- [X] T027 [US1] Create CLI schema command in `src/cli/schema_commands.cj` for init, validate, generate operations
+- [ ] T027a [US1] Implement CLI query commands in `src/cli/query_commands.cj` for select, insert, update, delete operations
+- [ ] T027b [US1] Create CLI sync commands in `src/cli/sync_commands.cj` for data synchronization operations
+- [ ] T027c [US1] Implement CLI admin commands in `src/cli/admin_commands.cj` for configuration and monitoring
+- [ ] T027d [US1] Create CLI help system in `src/cli/help_system.cj` with comprehensive command documentation
+- [ ] T027e [US1] Add CLI configuration management in `src/cli/config_commands.cj` for settings management
+- [ ] T027f [US1] Write acceptance tests for full CLI functionality in `tests/acceptance/cli_full_coverage.cj`
 - [ ] T028 [US1] Write unit tests for schema entities in `tests/unit/schema/` (requires T022 completion)
 - [ ] T029 [US1] Write unit tests for code generator in `tests/unit/generator/`
 - [ ] T030 [US1] Write integration tests for end-to-end schema to code workflow in `tests/integration/schema_codegen/`
@@ -102,14 +103,14 @@ graph TD
 
 **Independent Test**: 通过相同的业务逻辑代码分别连接不同类型的数据库，验证数据操作的一致性
 
-- [ ] T036 [US2] Create DatabaseConfig class in `src/core/database/config.cj` with connection parameters
-- [ ] T037 [US2] Implement database adapter interface in `src/core/database/adapter.cj` with common operations
-- [ ] T038 [US2] [P] Create MySQL adapter implementation in `src/core/database/adapters/mysql_adapter.cj`
-- [ ] T039 [US2] [P] Create PostgreSQL adapter implementation in `src/core/database/adapters/postgresql_adapter.cj`
-- [ ] T040 [US2] [P] Create SQLite adapter implementation in `src/core/database/adapters/sqlite_adapter.cj`
-- [ ] T041 [US2] Create Oracle adapter implementation in `src/core/database/adapters/oracle_adapter.cj`
-- [ ] T042 [US2] Create MSSQL adapter implementation in `src/core/database/adapters/mssql_adapter.cj`
-- [ ] T043 [US2] Create MongoDB adapter implementation in `src/core/database/adapters/mongodb_adapter.cj`
+- [X] T036 [US2] Create DatabaseConfig class in `src/core/database/config.cj` with connection parameters
+- [X] T037 [US2] Implement database adapter interface in `src/core/database/adapter.cj` with common operations
+- [X] T038 [US2] [P] Create MySQL adapter implementation in `src/core/database/adapters/mysql_adapter.cj`
+- [X] T039 [US2] [P] Create PostgreSQL adapter implementation in `src/core/database/adapters/postgresql_adapter.cj`
+- [X] T040 [US2] [P] Create SQLite adapter implementation in `src/core/database/adapters/sqlite_adapter.cj`
+- [X] T041 [US2] Create Oracle adapter implementation in `src/core/database/adapters/oracle_adapter.cj`
+- [X] T042 [US2] Create MSSQL adapter implementation in `src/core/database/adapters/mssql_adapter.cj`
+- [X] T043 [US2] Create MongoDB adapter implementation in `src/core/database/adapters/mongodb_adapter.cj`
 - [ ] T044 [US2] Implement database connection factory in `src/core/database/factory.cj` to create appropriate adapters
 - [ ] T045 [US2] Create query builder interface in `src/core/query/builder.cj` for constructing queries
 - [ ] T046 [US2] [P] Implement SQL query builder in `src/core/query/sql_builder.cj` using sql_builder dependency

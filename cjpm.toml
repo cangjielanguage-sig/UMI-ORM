@@ -10,6 +10,17 @@ homepage = "https://umi-orm.dev"
 [dependencies]
 sql_builder = "^0.53.4"
 httpclient4cj = "^0.53.4"
+std = "^0.53.4"
+crypto = "^0.53.4"
+base64 = "^0.53.4"
+async = "^0.53.4"
+concurrent = "^0.53.4"
+regex = "^0.53.4"
+net = "^0.53.4"
+io = "^0.53.4"
+time = "^0.53.4"
+json = "^0.53.4"
+unittest = "^0.53.4"
 # Additional dependencies from Cangjie TPC will be added as needed
 
 [dev-dependencies]
