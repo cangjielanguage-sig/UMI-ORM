@@ -1,0 +1,510 @@
+openapi: 3.0.3
+info:
+  title: UMI-ORM API
+  description: AI驱动的通用模型接口ORM，提供数据库无关的数据访问和同步功能
+  version: 1.0.0
+  contact:
+    name: UMI-ORM Team
+    email: team@umi-orm.cangjie
+  license: MIT
+
+paths:
+  /schema:
+    post:
+      summary: 创建或更新模式定义
+      description: |
+        提交新的模式定义或更新现有模式，系统将验证模式的有效性
+        并生成相应的客户端代码。支持增量更新和版本管理。
+      operationId: createOrUpdateSchema
+      requestBody:
+        required: true
+        content:
+          application/json:
+            schema:
+              $ref: '#/components/schemas/SchemaDefinition'
+      responses:
+        '200':
+          description: 模式创建成功
+          content:
+            application/json:
+              schema:
+                $ref: '#/components/schemas/SchemaResponse'
+        '400':
+          description: 模式定义无效
+          content:
+            application/json:
+              schema:
+                $ref: '#/components/schemas/Error'
+    
+    get:
+      summary: 获取模式定义
+      description: |
+        获取指定版本的模式定义，支持版本比较和差异分析。
+        返回完整的模式结构，包括表、字段、关系和索引信息。
+      operationId: getSchema
+      parameters:
+        - name: version
+          in: query
+          description: 模式版本号，默认为最新版本
+          required: false
+          schema:
+            type: string
+      responses:
+        '200':
+          description: 模式获取成功
+          content:
+            application/json:
+              schema:
+                $ref: '#/components/schemas/SchemaResponse'
+        '404':
+          description: 指定版本的模式不存在
+          content:
+            application/json:
+              schema:
+                $ref: '#/components/schemas/Error'
+
+  /client:
+    post:
+      summary: 生成客户端代码
+      description: |
+        基于当前模式定义生成类型安全的客户端代码。
+        支持多种输出格式和编程语言特性定制。
+      operationId: generateClient
+      requestBody:
+        required: true
+        content:
+          application/json:
+            schema:
+              $ref: '#/components/schemas/ClientGenerationRequest'
+      responses:
+        '200':
+          description: 客户端代码生成成功
+          content:
+            application/json:
+              schema:
+                $ref: '#/components/schemas/ClientResponse'
+        '400':
+          description: 生成参数无效
+          content:
+            application/json:
+              schema:
+                $ref: '#/components/schemas/Error'
+
+  /database/connect:
+    post:
+      summary: 连接数据库
+      description: |
+        使用统一接口连接到指定类型的数据库。
+        支持多种数据库类型，自动适配连接参数和查询语法。
+      operationId: connectDatabase
+      requestBody:
+        required: true
+        content:
+          application/json:
+            schema:
+              $ref: '#/components/schemas/DatabaseConnection'
+      responses:
+        '200':
+          description: 数据库连接成功
+          content:
+            application/json:
+              schema:
+                $ref: '#/components/schemas/ConnectionResponse'
+        '400':
+          description: 连接参数无效
+          content:
+            application/json:
+              schema:
+                $ref: '#/components/schemas/Error'
+        '500':
+          description: 数据库连接失败
+          content:
+            application/json:
+              schema:
+                $ref: '#/components/schemas/Error'
+
+  /database/query:
+    post:
+      summary: 执行查询
+      description: |
+        执行类型安全的数据库查询，支持复杂的条件、排序和分页。
+        自动适配不同数据库的查询语法。
+      operationId: executeQuery
+      requestBody:
+        required: true
+        content:
+          application/json:
+            schema:
+              $ref: '#/components/schemas/QueryRequest'
+      responses:
+        '200':
+          description: 查询执行成功
+          content:
+            application/json:
+              schema:
+                $ref: '#/components/schemas/QueryResponse'
+        '400':
+          description: 查询参数无效
+          content:
+            application/json:
+              schema:
+                $ref: '#/components/schemas/Error'
+        '500':
+          description: 查询执行失败
+          content:
+            application/json:
+              schema:
+                $ref: '#/components/schemas/Error'
+
+  /sync/start:
+    post:
+      summary: 启动数据同步
+      description: |
+        启动两个数据源之间的数据同步，支持冲突检测和解决。
+        提供实时同步状态跟踪和错误报告。
+      operationId: startSync
+      requestBody:
+        required: true
+        content:
+          application/json:
+            schema:
+              $ref: '#/components/schemas/SyncRequest'
+      responses:
+        '200':
+          description: 同步启动成功
+          content:
+            application/json:
+              schema:
+                $ref: '#/components/schemas/SyncResponse'
+        '400':
+          description: 同步参数无效
+          content:
+            application/json:
+              schema:
+                $ref: '#/components/schemas/Error'
+        '500':
+          description: 同步启动失败
+          content:
+            application/json:
+              schema:
+                $ref: '#/components/schemas/Error'
+
+  /sync/status:
+    get:
+      summary: 获取同步状态
+      description: |
+        获取正在进行的同步操作的状态，包括进度、冲突和错误信息。
+        支持实时状态更新和历史记录查询。
+      operationId: getSyncStatus
+      parameters:
+        - name: syncId
+          in: query
+          description: 同步操作ID
+          required: true
+          schema:
+            type: string
+      responses:
+        '200':
+          description: 同步状态获取成功
+          content:
+            application/json:
+              schema:
+                $ref: '#/components/schemas/SyncStatusResponse'
+        '404':
+          description: 同步操作不存在
+          content:
+            application/json:
+              schema:
+                $ref: '#/components/schemas/Error'
+
+components:
+  schemas:
+    SchemaDefinition:
+      type: object
+      required:
+        - name
+        - version
+        - tables
+      properties:
+        name:
+          type: string
+          description: 模式名称
+        version:
+          type: string
+          description: 模式版本
+        tables:
+          type: array
+          items:
+            $ref: '#/components/schemas/TableDefinition'
+          description: 表定义集合
+
+    TableDefinition:
+      type: object
+      required:
+        - name
+        - fields
+      properties:
+        name:
+          type: string
+          description: 表名称
+        fields:
+          type: array
+          items:
+            $ref: '#/components/schemas/FieldDefinition'
+          description: 字段定义集合
+        indexes:
+          type: array
+          items:
+            $ref: '#/components/schemas/IndexDefinition'
+          description: 索引定义集合
+        relationships:
+          type: array
+          items:
+            $ref: '#/components/schemas/RelationshipDefinition'
+          description: 关系定义集合
+
+    FieldDefinition:
+      type: object
+      required:
+        - name
+        - type
+      properties:
+        name:
+          type: string
+          description: 字段名称
+        type:
+          type: string
+          description: 字段数据类型
+        nullable:
+          type: boolean
+          description: 是否允许空值
+        defaultValue:
+          type: string
+          description: 默认值
+        constraints:
+          type: array
+          items:
+            type: string
+          description: 约束条件集合
+
+    ClientGenerationRequest:
+      type: object
+      required:
+        - schemaVersion
+      properties:
+        schemaVersion:
+          type: string
+          description: 要使用的模式版本
+        outputFormat:
+          type: string
+          enum: [source, binary, package]
+          description: 输出格式
+        languageFeatures:
+          type: array
+          items:
+            type: string
+          description: 启用的语言特性
+
+    DatabaseConnection:
+      type: object
+      required:
+        - type
+        - connectionString
+      properties:
+        type:
+          type: string
+          enum: [mysql, postgresql, sqlite, oracle, mssql, mongodb]
+          description: 数据库类型
+        connectionString:
+          type: string
+          description: 数据库连接字符串
+        options:
+          type: object
+          description: 连接选项配置
+          properties:
+            maxConnections:
+              type: integer
+              description: 最大连接数
+            timeout:
+              type: integer
+              description: 连接超时时间（秒）
+
+    QueryRequest:
+      type: object
+      required:
+        - table
+      properties:
+        table:
+          type: string
+          description: 查询的表名
+        conditions:
+          type: array
+          items:
+            $ref: '#/components/schemas/QueryCondition'
+          description: 查询条件集合
+        orderBy:
+          type: array
+          items:
+            type: string
+          description: 排序字段集合
+        limit:
+          type: integer
+          description: 返回结果数量限制
+        offset:
+          type: integer
+          description: 结果偏移量
+
+    SyncRequest:
+      type: object
+      required:
+        - source
+        - target
+      properties:
+        source:
+          type: object
+          description: 源数据源配置
+        target:
+          type: object
+          description: 目标数据源配置
+        strategy:
+          type: string
+          enum: [bidirectional, unidirectional]
+          description: 同步策略
+        conflictResolution:
+          type: string
+          enum: [source_wins, target_wins, manual]
+          description: 冲突解决策略
+
+    SchemaResponse:
+      type: object
+      properties:
+        success:
+          type: boolean
+          description: 操作是否成功
+        schema:
+          $ref: '#/components/schemas/SchemaDefinition'
+        message:
+          type: string
+          description: 响应消息
+
+    ClientResponse:
+      type: object
+      properties:
+        success:
+          type: boolean
+          description: 操作是否成功
+        downloadUrl:
+          type: string
+          description: 生成的客户端代码下载URL
+        checksum:
+          type: string
+          description: 文件校验和
+        message:
+          type: string
+          description: 响应消息
+
+    ConnectionResponse:
+      type: object
+      properties:
+        success:
+          type: boolean
+          description: 连接是否成功
+        connectionId:
+          type: string
+          description: 连接标识符
+        databaseInfo:
+          type: object
+          description: 数据库信息
+          properties:
+            version:
+              type: string
+              description: 数据库版本
+            capabilities:
+              type: array
+              items:
+                type: string
+              description: 数据库能力列表
+        message:
+          type: string
+          description: 响应消息
+
+    QueryResponse:
+      type: object
+      properties:
+        success:
+          type: boolean
+          description: 查询是否成功
+        data:
+          type: array
+          items:
+            type: object
+          description: 查询结果数据
+        total:
+          type: integer
+          description: 总记录数
+        executionTime:
+          type: number
+          description: 查询执行时间（毫秒）
+        message:
+          type: string
+          description: 响应消息
+
+    SyncResponse:
+      type: object
+      properties:
+        success:
+          type: boolean
+          description: 同步启动是否成功
+        syncId:
+          type: string
+          description: 同步操作ID
+        estimatedDuration:
+          type: integer
+          description: 预估同步时间（秒）
+        message:
+          type: string
+          description: 响应消息
+
+    SyncStatusResponse:
+      type: object
+      properties:
+        success:
+          type: boolean
+          description: 状态查询是否成功
+        syncId:
+          type: string
+          description: 同步操作ID
+        status:
+          type: string
+          enum: [pending, running, completed, failed, conflict]
+          description: 同步状态
+        progress:
+          type: number
+          description: 同步进度百分比
+        conflicts:
+          type: array
+          items:
+            $ref: '#/components/schemas/ConflictInfo'
+          description: 冲突信息集合
+        message:
+          type: string
+          description: 响应消息
+
+    Error:
+      type: object
+      required:
+        - code
+        - message
+      properties:
+        code:
+          type: string
+          description: 错误代码
+        message:
+          type: string
+          description: 错误描述
+        suggestion:
+          type: string
+          description: 解决建议
+        details:
+          type: object
+          description: 错误详细信息

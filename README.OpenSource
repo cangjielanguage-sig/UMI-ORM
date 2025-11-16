@@ -1,0 +1,11 @@
+[
+    {
+        "Name": "UMI-ORM",
+        "License": "Apache License",
+        "License File": "LICENSE",
+        "Version Number": "v2.0",
+        "Owner": "OpenCangjie"
+        "Upstream URL": "https://gitcode.com/Cangjie-TPC/UMI-ORM",
+        "Description": "The Next Generation AI-Driven Universal Model Interface ORM for Cangjie Programming Language."
+    }
+]

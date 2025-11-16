@@ -1,0 +1,27 @@
+[package]
+name = "umi-orm"
+version = "1.0.0"
+description = "AI-Driven Universal Model Interface ORM for Cangjie"
+authors = ["UMI-ORM Team"]
+license = "MIT"
+repository = "https://gitcode.com/umi-orm/umi-orm"
+homepage = "https://umi-orm.dev"
+
+[dependencies]
+sql_builder = "^0.53.4"
+httpclient4cj = "^0.53.4"
+# Additional dependencies from Cangjie TPC will be added as needed
+
+[dev-dependencies]
+cjtest = "^0.53.4"
+
+[build]
+targets = ["cjpm"]
+
+[lib]
+name = "umi_orm"
+path = "src"
+
+[[bin]]
+name = "umi"
+path = "src/cli/main.cj"

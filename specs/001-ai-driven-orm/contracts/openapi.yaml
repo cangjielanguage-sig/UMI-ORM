@@ -1,0 +1,883 @@
+openapi: 3.0.3
+info:
+  title: UMI-ORM API
+  description: AI-Driven Universal Model Interface ORM API
+  version: 1.0.0
+  contact:
+    name: UMI-ORM Team
+    email: support@umi-orm.dev
+  license:
+    name: MIT
+    url: https://opensource.org/licenses/MIT
+
+servers:
+  - url: https://api.umi-orm.dev/v1
+    description: Production server
+  - url: https://staging-api.umi-orm.dev/v1
+    description: Staging server
+
+paths:
+  /schemas:
+    get:
+      summary: List all schemas
+      operationId: listSchemas
+      tags:
+        - Schemas
+      parameters:
+        - name: page
+          in: query
+          schema:
+            type: integer
+            default: 1
+        - name: limit
+          in: query
+          schema:
+            type: integer
+            default: 20
+      responses:
+        '200':
+          description: Successful response
+          content:
+            application/json:
+              schema:
+                type: object
+                properties:
+                  schemas:
+                    type: array
+                    items:
+                      $ref: '#/components/schemas/Schema'
+                  pagination:
+                    $ref: '#/components/schemas/Pagination'
+        '401':
+          $ref: '#/components/responses/Unauthorized'
+        '500':
+          $ref: '#/components/responses/InternalError'
+    
+    post:
+      summary: Create a new schema
+      operationId: createSchema
+      tags:
+        - Schemas
+      requestBody:
+        required: true
+        content:
+          application/json:
+            schema:
+              $ref: '#/components/schemas/CreateSchemaRequest'
+      responses:
+        '201':
+          description: Schema created successfully
+          content:
+            application/json:
+              schema:
+                $ref: '#/components/schemas/Schema'
+        '400':
+          $ref: '#/components/responses/BadRequest'
+        '401':
+          $ref: '#/components/responses/Unauthorized'
+        '500':
+          $ref: '#/components/responses/InternalError'
+
+  /schemas/{schemaId}:
+    get:
+      summary: Get schema by ID
+      operationId: getSchema
+      tags:
+        - Schemas
+      parameters:
+        - name: schemaId
+          in: path
+          required: true
+          schema:
+            type: string
+      responses:
+        '200':
+          description: Successful response
+          content:
+            application/json:
+              schema:
+                $ref: '#/components/schemas/Schema'
+        '404':
+          $ref: '#/components/responses/NotFound'
+        '401':
+          $ref: '#/components/responses/Unauthorized'
+        '500':
+          $ref: '#/components/responses/InternalError'
+    
+    put:
+      summary: Update schema
+      operationId: updateSchema
+      tags:
+        - Schemas
+      parameters:
+        - name: schemaId
+          in: path
+          required: true
+          schema:
+            type: string
+      requestBody:
+        required: true
+        content:
+          application/json:
+            schema:
+              $ref: '#/components/schemas/UpdateSchemaRequest'
+      responses:
+        '200':
+          description: Schema updated successfully
+          content:
+            application/json:
+              schema:
+                $ref: '#/components/schemas/Schema'
+        '400':
+          $ref: '#/components/responses/BadRequest'
+        '404':
+          $ref: '#/components/responses/NotFound'
+        '401':
+          $ref: '#/components/responses/Unauthorized'
+        '500':
+          $ref: '#/components/responses/InternalError'
+    
+    delete:
+      summary: Delete schema
+      operationId: deleteSchema
+      tags:
+        - Schemas
+      parameters:
+        - name: schemaId
+          in: path
+          required: true
+          schema:
+            type: string
+      responses:
+        '204':
+          description: Schema deleted successfully
+        '404':
+          $ref: '#/components/responses/NotFound'
+        '401':
+          $ref: '#/components/responses/Unauthorized'
+        '500':
+          $ref: '#/components/responses/InternalError'
+
+  /schemas/{schemaId}/generate:
+    post:
+      summary: Generate client code from schema
+      operationId: generateClientCode
+      tags:
+        - Code Generation
+      parameters:
+        - name: schemaId
+          in: path
+          required: true
+          schema:
+            type: string
+      requestBody:
+        required: true
+        content:
+          application/json:
+            schema:
+              $ref: '#/components/schemas/GenerateCodeRequest'
+      responses:
+        '200':
+          description: Code generated successfully
+          content:
+            application/json:
+              schema:
+                $ref: '#/components/schemas/GenerateCodeResponse'
+        '400':
+          $ref: '#/components/responses/BadRequest'
+        '404':
+          $ref: '#/components/responses/NotFound'
+        '401':
+          $ref: '#/components/responses/Unauthorized'
+        '500':
+          $ref: '#/components/responses/InternalError'
+
+  /data/query:
+    post:
+      summary: Execute data query
+      operationId: executeQuery
+      tags:
+        - Data Operations
+      requestBody:
+        required: true
+        content:
+          application/json:
+            schema:
+              $ref: '#/components/schemas/QueryRequest'
+      responses:
+        '200':
+          description: Query executed successfully
+          content:
+            application/json:
+              schema:
+                $ref: '#/components/schemas/QueryResponse'
+        '400':
+          $ref: '#/components/responses/BadRequest'
+        '401':
+          $ref: '#/components/responses/Unauthorized'
+        '500':
+          $ref: '#/components/responses/InternalError'
+
+  /data/insert:
+    post:
+      summary: Insert data
+      operationId: insertData
+      tags:
+        - Data Operations
+      requestBody:
+        required: true
+        content:
+          application/json:
+            schema:
+              $ref: '#/components/schemas/InsertRequest'
+      responses:
+        '201':
+          description: Data inserted successfully
+          content:
+            application/json:
+              schema:
+                $ref: '#/components/schemas/InsertResponse'
+        '400':
+          $ref: '#/components/responses/BadRequest'
+        '401':
+          $ref: '#/components/responses/Unauthorized'
+        '500':
+          $ref: '#/components/responses/InternalError'
+
+  /data/update:
+    put:
+      summary: Update data
+      operationId: updateData
+      tags:
+        - Data Operations
+      requestBody:
+        required: true
+        content:
+          application/json:
+            schema:
+              $ref: '#/components/schemas/UpdateRequest'
+      responses:
+        '200':
+          description: Data updated successfully
+          content:
+            application/json:
+              schema:
+                $ref: '#/components/schemas/UpdateResponse'
+        '400':
+          $ref: '#/components/responses/BadRequest'
+        '401':
+          $ref: '#/components/responses/Unauthorized'
+        '500':
+          $ref: '#/components/responses/InternalError'
+
+  /data/delete:
+    delete:
+      summary: Delete data
+      operationId: deleteData
+      tags:
+        - Data Operations
+      requestBody:
+        required: true
+        content:
+          application/json:
+            schema:
+              $ref: '#/components/schemas/DeleteRequest'
+      responses:
+        '200':
+          description: Data deleted successfully
+          content:
+            application/json:
+              schema:
+                $ref: '#/components/schemas/DeleteResponse'
+        '400':
+          $ref: '#/components/responses/BadRequest'
+        '401':
+          $ref: '#/components/responses/Unauthorized'
+        '500':
+          $ref: '#/components/responses/InternalError'
+
+  /sync/operations:
+    get:
+      summary: List sync operations
+      operationId: listSyncOperations
+      tags:
+        - Data Synchronization
+      parameters:
+        - name: status
+          in: query
+          schema:
+            type: string
+            enum: [pending, in_progress, completed, failed]
+        - name: source
+          in: query
+          schema:
+            type: string
+        - name: target
+          in: query
+          schema:
+            type: string
+      responses:
+        '200':
+          description: Successful response
+          content:
+            application/json:
+              schema:
+                type: object
+                properties:
+                  operations:
+                    type: array
+                    items:
+                      $ref: '#/components/schemas/SyncOperation'
+        '401':
+          $ref: '#/components/responses/Unauthorized'
+        '500':
+          $ref: '#/components/responses/InternalError'
+    
+    post:
+      summary: Create sync operation
+      operationId: createSyncOperation
+      tags:
+        - Data Synchronization
+      requestBody:
+        required: true
+        content:
+          application/json:
+            schema:
+              $ref: '#/components/schemas/CreateSyncOperationRequest'
+      responses:
+        '201':
+          description: Sync operation created
+          content:
+            application/json:
+              schema:
+                $ref: '#/components/schemas/SyncOperation'
+        '400':
+          $ref: '#/components/responses/BadRequest'
+        '401':
+          $ref: '#/components/responses/Unauthorized'
+        '500':
+          $ref: '#/components/responses/InternalError'
+
+  /sync/operations/{operationId}:
+    get:
+      summary: Get sync operation details
+      operationId: getSyncOperation
+      tags:
+        - Data Synchronization
+      parameters:
+        - name: operationId
+          in: path
+          required: true
+          schema:
+            type: string
+      responses:
+        '200':
+          description: Successful response
+          content:
+            application/json:
+              schema:
+                $ref: '#/components/schemas/SyncOperation'
+        '404':
+          $ref: '#/components/responses/NotFound'
+        '401':
+          $ref: '#/components/responses/Unauthorized'
+        '500':
+          $ref: '#/components/responses/InternalError'
+
+components:
+  schemas:
+    Schema:
+      type: object
+      properties:
+        id:
+          type: string
+        name:
+          type: string
+        version:
+          type: string
+        tables:
+          type: array
+          items:
+            $ref: '#/components/schemas/Table'
+        metadata:
+          type: object
+          additionalProperties:
+            type: string
+        createdAt:
+          type: string
+          format: date-time
+        updatedAt:
+          type: string
+          format: date-time
+
+    Table:
+      type: object
+      properties:
+        name:
+          type: string
+        dbName:
+          type: string
+        fields:
+          type: array
+          items:
+            $ref: '#/components/schemas/Field'
+        primaryKey:
+          type: array
+          items:
+            type: string
+        indexes:
+          type: array
+          items:
+            $ref: '#/components/schemas/Index'
+        constraints:
+          type: array
+          items:
+            $ref: '#/components/schemas/Constraint'
+
+    Field:
+      type: object
+      properties:
+        name:
+          type: string
+        type:
+          $ref: '#/components/schemas/FieldType'
+        nullable:
+          type: boolean
+        defaultValue:
+          type: string
+        unique:
+          type: boolean
+        indexed:
+          type: boolean
+
+    FieldType:
+      type: object
+      properties:
+        name:
+          type: string
+        params:
+          type: array
+          items:
+            type: string
+
+    Index:
+      type: object
+      properties:
+        name:
+          type: string
+        fields:
+          type: array
+          items:
+            type: string
+        unique:
+          type: boolean
+
+    Constraint:
+      type: object
+      properties:
+        name:
+          type: string
+        type:
+          type: string
+        expression:
+          type: string
+
+    Pagination:
+      type: object
+      properties:
+        page:
+          type: integer
+        limit:
+          type: integer
+        total:
+          type: integer
+        totalPages:
+          type: integer
+
+    CreateSchemaRequest:
+      type: object
+      required:
+        - name
+        - version
+        - tables
+      properties:
+        name:
+          type: string
+        version:
+          type: string
+        tables:
+          type: array
+          items:
+            $ref: '#/components/schemas/Table'
+        metadata:
+          type: object
+          additionalProperties:
+            type: string
+
+    UpdateSchemaRequest:
+      type: object
+      properties:
+        name:
+          type: string
+        version:
+          type: string
+        tables:
+          type: array
+          items:
+            $ref: '#/components/schemas/Table'
+        metadata:
+          type: object
+          additionalProperties:
+            type: string
+
+    GenerateCodeRequest:
+      type: object
+      required:
+        - targetLanguage
+        - outputFormat
+      properties:
+        targetLanguage:
+          type: string
+          enum: [cangjie, typescript, python, java]
+        outputFormat:
+          type: string
+          enum: [source, library, package]
+        options:
+          type: object
+          additionalProperties:
+            type: string
+
+    GenerateCodeResponse:
+      type: object
+      properties:
+        jobId:
+          type: string
+        status:
+          type: string
+          enum: [pending, in_progress, completed, failed]
+        downloadUrl:
+          type: string
+        generatedFiles:
+          type: array
+          items:
+            type: string
+
+    QueryRequest:
+      type: object
+      required:
+        - table
+      properties:
+        table:
+          type: string
+        select:
+          type: array
+          items:
+            type: string
+        where:
+          $ref: '#/components/schemas/WhereClause'
+        joins:
+          type: array
+          items:
+            $ref: '#/components/schemas/Join'
+        groupBy:
+          type: array
+          items:
+            type: string
+        having:
+          $ref: '#/components/schemas/WhereClause'
+        orderBy:
+          type: array
+          items:
+            $ref: '#/components/schemas/OrderBy'
+        limit:
+          type: integer
+        offset:
+          type: integer
+
+    WhereClause:
+      type: object
+      properties:
+        field:
+          type: string
+        operator:
+          type: string
+          enum: [equals, notEquals, greaterThan, lessThan, greaterThanOrEqual, lessThanOrEqual, like, in, notIn]
+        value:
+          oneOf:
+            - type: string
+            - type: number
+            - type: boolean
+            - type: array
+
+    Join:
+      type: object
+      properties:
+        table:
+          type: string
+        on:
+          type: string
+        type:
+          type: string
+          enum: [inner, left, right, full]
+
+    OrderBy:
+      type: object
+      properties:
+        field:
+          type: string
+        direction:
+          type: string
+          enum: [asc, desc]
+
+    QueryResponse:
+      type: object
+      properties:
+        data:
+          type: array
+          items:
+            type: object
+        pagination:
+          $ref: '#/components/schemas/Pagination'
+        executionTime:
+          type: number
+        query:
+          type: string
+
+    InsertRequest:
+      type: object
+      required:
+        - table
+        - data
+      properties:
+        table:
+          type: string
+        data:
+          oneOf:
+            - type: object
+            - type: array
+              items:
+                type: object
+        returnFields:
+          type: array
+          items:
+            type: string
+
+    InsertResponse:
+      type: object
+      properties:
+        insertedIds:
+          type: array
+          items:
+            type: string
+        insertedCount:
+          type: integer
+        returnedData:
+          type: array
+          items:
+            type: object
+
+    UpdateRequest:
+      type: object
+      required:
+        - table
+        - data
+      properties:
+        table:
+          type: string
+        data:
+          type: object
+        where:
+          $ref: '#/components/schemas/WhereClause'
+        returnFields:
+          type: array
+          items:
+            type: string
+
+    UpdateResponse:
+      type: object
+      properties:
+        updatedCount:
+          type: integer
+        returnedData:
+          type: array
+          items:
+            type: object
+
+    DeleteRequest:
+      type: object
+      required:
+        - table
+      properties:
+        table:
+          type: string
+        where:
+          $ref: '#/components/schemas/WhereClause'
+
+    DeleteResponse:
+      type: object
+      properties:
+        deletedCount:
+          type: integer
+
+    SyncOperation:
+      type: object
+      properties:
+        id:
+          type: string
+        type:
+          $ref: '#/components/schemas/SyncType'
+        source:
+          type: string
+        target:
+          type: string
+        status:
+          type: string
+          enum: [pending, in_progress, completed, failed]
+        timestamp:
+          type: string
+          format: date-time
+        conflicts:
+          type: array
+          items:
+            $ref: '#/components/schemas/Conflict'
+        resolution:
+          $ref: '#/components/schemas/ConflictResolution'
+        progress:
+          type: object
+          properties:
+            total:
+              type: integer
+            processed:
+              type: integer
+            percentage:
+              type: number
+
+    SyncType:
+      type: string
+      enum: [full, incremental, realtime]
+
+    Conflict:
+      type: object
+      properties:
+        id:
+          type: string
+        field:
+          type: string
+        sourceValue:
+          type: string
+        targetValue:
+          type: string
+        timestamp:
+          type: string
+          format: date-time
+        severity:
+          type: string
+          enum: [low, medium, high]
+
+    ConflictResolution:
+      type: object
+      properties:
+        strategy:
+          type: string
+          enum: [lastWriteWins, manual, merge]
+        resolvedConflicts:
+          type: array
+          items:
+            $ref: '#/components/schemas/Conflict'
+
+    CreateSyncOperationRequest:
+      type: object
+      required:
+        - type
+        - source
+        - target
+      properties:
+        type:
+          $ref: '#/components/schemas/SyncType'
+        source:
+          type: string
+        target:
+          type: string
+        tables:
+          type: array
+          items:
+            type: string
+        conflictResolution:
+          type: string
+          enum: [lastWriteWins, manual, merge]
+        options:
+          type: object
+          additionalProperties:
+            type: string
+
+  responses:
+    BadRequest:
+      description: Bad request
+      content:
+        application/json:
+          schema:
+            type: object
+            properties:
+              error:
+                type: object
+                properties:
+                  code:
+                    type: string
+                  message:
+                    type: string
+                  details:
+                    type: object
+
+    Unauthorized:
+      description: Unauthorized
+      content:
+        application/json:
+          schema:
+            type: object
+            properties:
+              error:
+                type: object
+                properties:
+                  code:
+                    type: string
+                  message:
+                    type: string
+
+    NotFound:
+      description: Resource not found
+      content:
+        application/json:
+          schema:
+            type: object
+            properties:
+              error:
+                type: object
+                properties:
+                  code:
+                    type: string
+                  message:
+                    type: string
+
+    InternalError:
+      description: Internal server error
+      content:
+        application/json:
+          schema:
+            type: object
+            properties:
+              error:
+                type: object
+                properties:
+                  code:
+                    type: string
+                  message:
+                    type: string
+
+  securitySchemes:
+    BearerAuth:
+      type: http
+      scheme: bearer
+      bearerFormat: JWT
+
+security:
+  - BearerAuth: []
