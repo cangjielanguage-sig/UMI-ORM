@@ -146,7 +146,7 @@ HarmonyOS生态的开源项目 rdbstore，https://github.com/bytedance/rdbStore
 - [安全配置](docs/security.md)
 
 ## 贡献
-
+本项目采用SDD方法论开发参考[spec-kit](https://github.com/github/spec-kit)和[openspec](https://github.com/Fission-AI/OpenSpec)，建议采用一致方法论开发和贡献    
 欢迎贡献！请查看 [CONTRIBUTING.md](CONTRIBUTING.md) 了解详细信息。
 
 ## 许可证

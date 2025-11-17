@@ -58,6 +58,9 @@ vite.config.ts.*
 .idea
 .qoder
 .codebuddy
+.vscode
+.qwen
+
 # .vscode
 *.suo
 *.ntvs*

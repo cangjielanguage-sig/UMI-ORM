@@ -27,26 +27,20 @@ description: "Task list template for feature implementation"
 
 <!-- 
   ============================================================================
-  重要说明：以下任务仅为示例，仅供参考。
+  IMPORTANT: The tasks below are SAMPLE TASKS for illustration purposes only.
   
-  /speckit.tasks 命令必须根据以下内容替换为实际任务：
-  - spec.md 中的用户故事（优先级 P1, P2, P3...）
-  - plan.md 中的功能需求
-  - data-model.md 中的实体
-  - contracts/ 中的端点
+  The /speckit.tasks command MUST replace these with actual tasks based on:
+  - User stories from spec.md (with their priorities P1, P2, P3...)
+  - Feature requirements from plan.md
+  - Entities from data-model.md
+  - Endpoints from contracts/
   
-  任务必须按用户故事组织，以便每个故事能够：
-  - 独立实现
-  - 独立测试
-  - 作为MVP增量交付
+  Tasks MUST be organized by user story so each story can be:
+  - Implemented independently
+  - Tested independently
+  - Delivered as an MVP increment
   
-  所有任务必须符合UMI-ORM宪章原则：
-  - 代码质量优先：可读性、可维护性、可扩展性
-  - 测试标准驱动：测试驱动开发，覆盖率要求
-  - 用户体验一致性：统一接口，可操作错误信息
-  - 性能要求约束：延迟、内存、吞吐量标准
-  
-  不要在生成的 tasks.md 文件中保留这些示例任务。
+  DO NOT keep these sample tasks in the generated tasks.md file.
   ============================================================================
 -->
 

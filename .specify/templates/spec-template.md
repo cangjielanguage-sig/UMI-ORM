@@ -1,10 +1,9 @@
-# 功能规格说明: [功能名称]
+# Feature Specification: [FEATURE NAME]
 
-**功能分支**: `[###-feature-name]`  
-**创建日期**: [日期]  
-**状态**: 草稿  
-**输入**: 用户描述: "$ARGUMENTS"
-**合规要求**: 必须遵循UMI-ORM宪章原则（代码质量、测试标准、用户体验一致性、性能要求）
+**Feature Branch**: `[###-feature-name]`  
+**Created**: [DATE]  
+**Status**: Draft  
+**Input**: User description: "$ARGUMENTS"
 
 ## User Scenarios & Testing *(mandatory)*
 

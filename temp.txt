@@ -2,3 +2,4 @@
 /speckit.constitution "制定以代码质量、测试标准、用户体验一致性及性能要求为核心的准则。包含治理机制，明确这些准则如何指导技术决策与实施选择。文档使用中文。"
 /speckit.specify "UMI-ORM是新一代AI驱动仓颉编程语言通用模型接口ORM。实现仓颉生态对多种类型数据库的便捷访问和编程，并集成高效的数据一致性同步API，实现可编程的ORM层分布式数据总线，面向AI代码生成友好，可有效提高AI代码生成的准确性和代码质量。"
 /speckit.plan "全部采用仓颉编程语言实现，不依赖其他编程语言，可以从仓颉第三方库中选择仓颉生态已有的第三方作为前置依赖，仓颉官方第三方库git地址https://gitcode.com/org/Cangjie-TPC/repos"
+QWEN_API_KEY=sk-025f7e910bce4231ab320fa4d838f426

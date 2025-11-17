@@ -79,15 +79,14 @@ graph TD
 - [X] T023 [US1] Create code generation engine in `src/core/generator/engine.cj` with template system
 - [X] T024 [US1] [P] Implement Cangjie code generator for model classes in `src/core/generator/cangjie_generator.cj`
 - [X] T025 [US1] Implement TypeScript code generator in `src/core/generator/typescript_generator.cj`
-- [ ] T026 [US1] Implement client code API in `src/client/orm_client.cj` with CRUD operations
 - [X] T026 [US1] Implement client code API in `src/client/orm_client.cj` with CRUD operations
 - [X] T027 [US1] Create CLI schema command in `src/cli/schema_commands.cj` for init, validate, generate operations
-- [ ] T027a [US1] Implement CLI query commands in `src/cli/query_commands.cj` for select, insert, update, delete operations
-- [ ] T027b [US1] Create CLI sync commands in `src/cli/sync_commands.cj` for data synchronization operations
-- [ ] T027c [US1] Implement CLI admin commands in `src/cli/admin_commands.cj` for configuration and monitoring
-- [ ] T027d [US1] Create CLI help system in `src/cli/help_system.cj` with comprehensive command documentation
-- [ ] T027e [US1] Add CLI configuration management in `src/cli/config_commands.cj` for settings management
-- [ ] T027f [US1] Write acceptance tests for full CLI functionality in `tests/acceptance/cli_full_coverage.cj`
+- [X] T027a [US1] Implement CLI query commands in `src/cli/query_commands.cj` for select, insert, update, delete operations
+- [X] T027b [US1] Create CLI sync commands in `src/cli/sync_commands.cj` for data synchronization operations
+- [X] T027c [US1] Implement CLI admin commands in `src/cli/admin_commands.cj` for configuration and monitoring
+- [X] T027d [US1] Create CLI help system in `src/cli/help_system.cj` with comprehensive command documentation
+- [X] T027e [US1] Add CLI configuration management in `src/cli/config_commands.cj` for settings management
+- [X] T027f [US1] Write acceptance tests for full CLI functionality in `tests/acceptance/cli_full_coverage.cj`
 - [ ] T028 [US1] Write unit tests for schema entities in `tests/unit/schema/` (requires T022 completion)
 - [ ] T029 [US1] Write unit tests for code generator in `tests/unit/generator/`
 - [ ] T030 [US1] Write integration tests for end-to-end schema to code workflow in `tests/integration/schema_codegen/`
@@ -111,13 +110,13 @@ graph TD
 - [X] T041 [US2] Create Oracle adapter implementation in `src/core/database/adapters/oracle_adapter.cj`
 - [X] T042 [US2] Create MSSQL adapter implementation in `src/core/database/adapters/mssql_adapter.cj`
 - [X] T043 [US2] Create MongoDB adapter implementation in `src/core/database/adapters/mongodb_adapter.cj`
-- [ ] T044 [US2] Implement database connection factory in `src/core/database/factory.cj` to create appropriate adapters
-- [ ] T045 [US2] Create query builder interface in `src/core/query/builder.cj` for constructing queries
-- [ ] T046 [US2] [P] Implement SQL query builder in `src/core/query/sql_builder.cj` using sql_builder dependency
-- [ ] T047 [US2] Implement NoSQL query builder in `src/core/query/nosql_builder.cj` for MongoDB
-- [ ] T048 [US2] Create unified ORM query interface in `src/core/orm/query.cj` that abstracts database differences
-- [ ] T049 [US2] Implement CRUD operations in `src/core/orm/operations.cj` with unified API
-- [ ] T050 [US2] Create database-specific query translation in `src/core/query/translator.cj`
+- [X] T044 [US2] Implement database connection factory in `src/core/database/factory.cj` to create appropriate adapters
+- [X] T045 [US2] Create query builder interface in `src/core/query/builder.cj` for constructing queries
+- [X] T046 [US2] [P] Implement SQL query builder in `src/core/query/sql_builder.cj` using sql_builder dependency
+- [X] T047 [US2] Implement NoSQL query builder in `src/core/query/nosql_builder.cj` for MongoDB
+- [X] T048 [US2] Create unified ORM query interface in `src/core/orm/query.cj` that abstracts database differences
+- [X] T049 [US2] Implement CRUD operations in `src/core/orm/operations.cj` with unified API
+- [X] T050 [US2] Create database-specific query translation in `src/core/orm/translator.cj`
 - [ ] T051 [US2] Write unit tests for each database adapter in `tests/unit/database/adapters/`
 - [ ] T052 [US2] [P] Write integration tests for cross-database compatibility in `tests/integration/multi_db/`
 - [ ] T053 [US2] Write acceptance test: Same business logic → different databases → identical results in `tests/acceptance/us2_multi_db.cj`
@@ -130,10 +129,10 @@ graph TD
 
 **Independent Test**: 在不同节点修改数据并验证同步操作的结果，确保数据最终一致性
 
-- [ ] T056 [US3] Create SyncOperation entity class in `src/core/sync/sync_operation.cj` with id, type, source, target, status
-- [ ] T057 [US3] Implement SyncType enumeration in `src/core/sync/sync_type.cj` with FullSync, IncrementalSync, RealTimeSync
-- [ ] T058 [US3] Create Conflict entity class in `src/core/sync/conflict.cj` with field, values, timestamp, severity
-- [ ] T059 [US3] [P] Implement conflict resolution strategies in `src/core/sync/conflict_resolver.cj` (Last-Write-Wins with timestamp)
+- [X] T056 [US3] Create SyncOperation entity class in `src/core/sync/sync_operation.cj` with id, type, source, target, status
+- [X] T057 [US3] Implement SyncType enumeration in `src/core/sync/sync_type.cj` with FullSync, IncrementalSync, RealTimeSync
+- [X] T058 [US3] Create Conflict entity class in `src/core/sync/conflict.cj` with field, values, timestamp, severity
+- [X] T059 [US3] [P] Implement conflict resolution strategies in `src/core/sync/conflict_resolver.cj` (Last-Write-Wins with timestamp)
 - [ ] T060 [US3] Create sync engine in `src/core/sync/engine.cj` to orchestrate synchronization operations
 - [ ] T061 [US3] Implement change data capture (CDC) in `src/core/sync/cdc.cj` to detect modifications
 - [ ] T062 [US3] Create sync scheduler in `src/core/sync/scheduler.cj` for periodic synchronization

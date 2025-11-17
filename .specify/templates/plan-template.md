@@ -27,33 +27,11 @@
 **Constraints**: [domain-specific, e.g., <200ms p95, <100MB memory, offline-capable or NEEDS CLARIFICATION]  
 **Scale/Scope**: [domain-specific, e.g., 10k users, 1M LOC, 50 screens or NEEDS CLARIFICATION]
 
-## 宪章检查
+## Constitution Check
 
-*门槛：必须在阶段0研究前通过。阶段1设计后重新检查。*
+*GATE: Must pass before Phase 0 research. Re-check after Phase 1 design.*
 
-### 代码质量合规性
-- [ ] 代码设计遵循可读性、可维护性和可扩展性原则
-- [ ] 公共API包含完整的类型注解和文档
-- [ ] 采用一致的命名约定和代码格式化标准
-- [ ] 复杂逻辑有详细注释和设计文档
-
-### 测试标准合规性
-- [ ] 遵循测试驱动开发(TDD)方法，先写失败的测试
-- [ ] 测试覆盖率达到90%以上，关键路径100%覆盖
-- [ ] 包含单元测试、集成测试和端到端测试
-- [ ] 性能关键代码有基准测试和回归检测
-
-### 用户体验一致性合规性
-- [ ] API设计遵循最小惊喜原则，接口模式一致
-- [ ] 错误信息清晰、可操作，包含解决建议
-- [ ] 响应格式在不同数据库间保持一致
-- [ ] 提供多语言支持，包含中文和英文
-
-### 性能要求合规性
-- [ ] 查询操作设计满足95%延迟小于200ms的要求
-- [ ] 内存使用保持在100MB以下的设计
-- [ ] 支持批量操作和高效处理高吞吐量场景
-- [ ] 包含性能监控和指标收集机制
+[Gates determined based on constitution file]
 
 ## Project Structure
 
