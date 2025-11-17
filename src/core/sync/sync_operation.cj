@@ -272,3 +272,39 @@ public enum SyncDirection {
     case TargetToSource    // Sync from target to source only
     case Bidirectional     // Sync in both directions
 }
+
+/// Change Type for incremental sync
+public enum ChangeType {
+    case Insert
+    case Update
+    case Delete
+}
+
+/// Change Record for incremental sync
+public class ChangeRecord {
+    public let tableName: String
+    public let recordId: String
+    public let changeType: ChangeType
+    public let oldValue: HashMap<String, Any>?
+    public let newValue: HashMap<String, Any>
+    public let timestamp: DateTime
+    public let sourceConnectionString: String
+
+    public init(
+        tableName: String,
+        recordId: String,
+        changeType: ChangeType,
+        newValue: HashMap<String, Any>,
+        sourceConnectionString: String,
+        oldValue: HashMap<String, Any>? = nil,
+        timestamp: DateTime = DateTime.now()
+    ) {
+        self.tableName = tableName
+        self.recordId = recordId
+        self.changeType = changeType
+        self.oldValue = oldValue
+        self.newValue = newValue
+        self.timestamp = timestamp
+        self.sourceConnectionString = sourceConnectionString
+    }
+}
