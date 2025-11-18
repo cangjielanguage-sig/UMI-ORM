@@ -17,8 +17,10 @@ import umi.orm.core.schema.*
 import umi.orm.core.codegen.*
 import std.string.*
 
-// Cangjie代码生成�?public class CangjieCodeGenerator : ICodeGenerator {
-    // 生成器信�?    private let info: GeneratorInfo
+// Cangjie代码生成器
+public class CangjieCodeGenerator : ICodeGenerator {
+    // 生成器信息
+    private let info: GeneratorInfo
     
     // 模板引擎
     private let templateEngine: TemplateEngine
@@ -60,7 +62,8 @@ import std.string.*
         return self.templateEngine.render(template: template, variables: variables)
     }
     
-    // 获取生成器信�?    public func getGeneratorInfo(): GeneratorInfo {
+    // 获取生成器信息
+    public func getGeneratorInfo(): GeneratorInfo {
         return self.info
     }
     
@@ -96,7 +99,8 @@ import std.string.*
             }
             fields.append("")
             
-            // 构造函数参�?            let paramType = getCangjieType(fieldType: field.type, nullable: true)
+            // 构造函数参数
+            let paramType = getCangjieType(fieldType: field.type, nullable: true)
             if field.nullable {
                 constructorParams.append("        \(fieldName): \(paramType)? = nil")
                 constructorInit.append("        self.\(fieldName) = \(fieldName)")
@@ -269,7 +273,8 @@ import std.string.*
             }
             fields.append("")
             
-            // 构造函数参�?            let paramType = getCangjieType(fieldType: field.type, nullable: true)
+            // 构造函数参数
+            let paramType = getCangjieType(fieldType: field.type, nullable: true)
             constructorParams.append("        \(fieldName): \(paramType)? = nil")
             
             if field.nullable {
@@ -327,7 +332,8 @@ import std.string.*
         return fieldObj?.type ?? FieldType.varchar
     }
     
-    // 获取默认�?    private func getDefaultValue(field: Field) -> String {
+    // 获取默认值
+    private func getDefaultValue(field: Field) -> String {
         if let defaultValue = field.defaultValue, !defaultValue.isEmpty {
             return "\"\(defaultValue)\""
         }

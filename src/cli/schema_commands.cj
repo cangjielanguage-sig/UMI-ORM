@@ -20,16 +20,21 @@ import std.string.*
 import std.io.*
 import std.fs.*
 
-// CLI命令处理�?public class SchemaCommands {
-    // ORM客户�?    private var ormClient: ORMClient?
+// CLI命令处理器
+public class SchemaCommands {
+    // ORM客户端
+    private var ormClient: ORMClient?
     
-    // 配置管理�?    private let configManager: ConfigManager
+    // 配置管理器
+    private let configManager: ConfigManager
     
-    // 构造函�?    public init() {
+    // 构造函数
+    public init() {
         self.configManager = ConfigManager()
     }
     
-    // 主入�?    public func execute(args: Array<String>) async throws {
+    // 主入口
+    public func execute(args: Array<String>) async throws {
         if args.isEmpty {
             showUsage()
             return
@@ -95,7 +100,8 @@ import std.fs.*
             }
         }
         
-        // 检查必要参�?        if projectName.isEmpty {
+        // 检查必要参数
+        if projectName.isEmpty {
             throw CLIError.missingArgument(argument: "project name")
         }
         
@@ -107,7 +113,7 @@ import std.fs.*
             overwrite: overwrite
         )
         
-        print("�?Schema project '\(projectName)' initialized successfully")
+        print("✓ Schema project '\(projectName)' initialized successfully")
         print("Database type: \(databaseType)")
         print("Output path: \(outputPath)")
     }
@@ -135,7 +141,8 @@ import std.fs.*
             }
         }
         
-        // 检查必要参�?        if schemaFile.isEmpty {
+        // 检查必要参数
+        if schemaFile.isEmpty {
             throw CLIError.missingArgument(argument: "schema file")
         }
         
@@ -147,9 +154,9 @@ import std.fs.*
         )
         
         if validation.isValid {
-            print("�?Schema validation passed")
+            print("✓ Schema validation passed")
         } else {
-            print("�?Schema validation failed")
+            print("✗ Schema validation failed")
             for error in validation.errors {
                 print("  Error: \(error)")
             }
@@ -197,7 +204,8 @@ import std.fs.*
             }
         }
         
-        // 检查必要参�?        if schemaFile.isEmpty {
+        // 检查必要参数
+        if schemaFile.isEmpty {
             throw CLIError.missingArgument(argument: "schema file")
         }
         
@@ -210,7 +218,7 @@ import std.fs.*
             overwrite: overwrite
         )
         
-        print("�?Code generation completed")
+        print("✓ Code generation completed")
         print("Language: \(targetLanguage)")
         print("Output path: \(outputPath)")
     }
@@ -267,7 +275,8 @@ import std.fs.*
             }
         }
         
-        // 检查必要参�?        if identifier.isEmpty {
+        // 检查必要参数
+        if identifier.isEmpty {
             throw CLIError.missingArgument(argument: "identifier")
         }
         
@@ -310,7 +319,8 @@ import std.fs.*
             }
         }
         
-        // 检查必要参�?        if sourceFile.isEmpty {
+        // 检查必要参数
+        if sourceFile.isEmpty {
             throw CLIError.missingArgument(argument: "source file")
         }
         
@@ -322,7 +332,7 @@ import std.fs.*
             mergeMode: mergeMode
         )
         
-        print("�?Schema import completed")
+        print("✓ Schema import completed")
     }
     
     // 处理export命令
@@ -356,7 +366,8 @@ import std.fs.*
             }
         }
         
-        // 检查必要参�?        if schemaName.isEmpty {
+        // 检查必要参数
+        if schemaName.isEmpty {
             throw CLIError.missingArgument(argument: "schema name")
         }
         
@@ -368,7 +379,7 @@ import std.fs.*
             includeData: includeData
         )
         
-        print("�?Schema export completed")
+        print("✓ Schema export completed")
     }
     
     // 处理diff命令
@@ -404,7 +415,8 @@ import std.fs.*
             }
         }
         
-        // 检查必要参�?        if sourceSchema.isEmpty || targetSchema.isEmpty {
+        // 检查必要参数
+        if sourceSchema.isEmpty || targetSchema.isEmpty {
             throw CLIError.missingArgument(argument: "source and target schemas")
         }
         
@@ -422,7 +434,7 @@ import std.fs.*
             try await saveDiffResult(diff: diff, outputFile: outputFile)
         }
         
-        print("�?Schema comparison completed")
+        print("✓ Schema comparison completed")
     }
     
     // 处理migrate命令
@@ -460,7 +472,8 @@ import std.fs.*
             }
         }
         
-        // 检查必要参�?        if sourceVersion.isEmpty || targetVersion.isEmpty {
+        // 检查必要参数
+        if sourceVersion.isEmpty || targetVersion.isEmpty {
             throw CLIError.missingArgument(argument: "source and target versions")
         }
         
@@ -473,7 +486,7 @@ import std.fs.*
             backup: backup
         )
         
-        print("�?Schema migration completed")
+        print("✓ Schema migration completed")
         print("Migration: \(sourceVersion) -> \(targetVersion)")
         if dryRun {
             print("(Dry run - no actual changes made)")
@@ -485,7 +498,8 @@ import std.fs.*
     private func createSchemaProject(name: String, databaseType: String, outputPath: String, overwrite: Bool) async throws {
         let projectPath = "\(outputPath)/\(name)"
         
-        // 检查目录是否存�?        if await fs.exists(path: projectPath) && !overwrite {
+        // 检查目录是否存在
+        if await fs.exists(path: projectPath) && !overwrite {
             throw CLIError.directoryExists(path: projectPath)
         }
         
@@ -532,7 +546,8 @@ import std.fs.*
         
         let engine = CodeGenerationEngine()
         
-        // 加载自定义模�?        if !templatesPath.isEmpty {
+        // 加载自定义模板
+        if !templatesPath.isEmpty {
             try await loadCustomTemplates(engine: engine, templatesPath: templatesPath)
         }
         
@@ -543,7 +558,8 @@ import std.fs.*
             throw CLIError.codeGenerationFailed(errors: result.errors)
         }
         
-        // 保存生成的文�?        for generatedFile in result.generatedFiles {
+        // 保存生成的文件
+        for generatedFile in result.generatedFiles {
             let filePath = "\(outputPath)/\(generatedFile.path)"
             
             if await fs.exists(path: filePath) && !overwrite {
@@ -565,7 +581,7 @@ import std.fs.*
         
         print("Available schemas:")
         for schema in schemas {
-            let indicator = schema.active ? "�? : "�?
+            let indicator = schema.active ? "●" : "○"
             print("  \(indicator) \(schema.name) - \(schema.version)")
             if !schema.description.isEmpty {
                 print("      \(schema.description)")
@@ -582,7 +598,7 @@ import std.fs.*
         
         print("Available tables:")
         for table in tables {
-            print("  �?\(table.name)")
+            print("  ● \(table.name)")
             if !table.comment.isEmpty {
                 print("      \(table.comment)")
             }
@@ -598,7 +614,7 @@ import std.fs.*
         
         print("Available fields:")
         for field in fields {
-            print("  �?\(field.name): \(field.type)")
+            print("  ● \(field.name): \(field.type)")
             if !field.comment.isEmpty {
                 print("      \(field.comment)")
             }
@@ -615,7 +631,7 @@ import std.fs.*
         print("Available indexes:")
         for index in indexes {
             let unique = index.unique ? "UNIQUE" : ""
-            print("  �?\(index.name) (\(unique))")
+            print("  ● \(index.name) (\(unique))")
             print("      Fields: \(index.fields.joined(separator: ", "))")
         }
     }
@@ -629,7 +645,7 @@ import std.fs.*
         
         print("Available constraints:")
         for constraint in constraints {
-            print("  �?\(constraint.name): \(constraint.type)")
+            print("  ● \(constraint.name): \(constraint.type)")
             if !constraint.expression.isEmpty {
                 print("      \(constraint.expression)")
             }
@@ -651,7 +667,7 @@ import std.fs.*
         if !schema.tables.isEmpty {
             print("\nTables:")
             for table in schema.tables {
-                print("  �?\(table.name)")
+                print("  ● \(table.name)")
                 print("    Fields: \(table.fields.length)")
                 print("    Indexes: \(table.indexes.length)")
                 print("    Constraints: \(table.constraints.length)")
@@ -672,7 +688,7 @@ import std.fs.*
         print("\nFields:")
         for field in table.fields {
             let nullable = field.nullable ? "NULL" : "NOT NULL"
-            print("  �?\(field.name): \(field.type) (\(nullable))")
+            print("  ● \(field.name): \(field.type) (\(nullable))")
             if !field.defaultValue.isEmpty {
                 print("    Default: \(field.defaultValue)")
             }
@@ -685,7 +701,7 @@ import std.fs.*
             print("\nIndexes:")
             for index in table.indexes {
                 let unique = index.unique ? "UNIQUE" : ""
-                print("  �?\(index.name) (\(unique))")
+                print("  ● \(index.name) (\(unique))")
                 print("    Fields: \(index.fields.joined(separator: ", "))")
             }
         }
@@ -693,7 +709,7 @@ import std.fs.*
         if !table.constraints.isEmpty {
             print("\nConstraints:")
             for constraint in table.constraints {
-                print("  �?\(constraint.name): \(constraint.type)")
+                print("  ● \(constraint.name): \(constraint.type)")
                 print("    \(constraint.expression)")
             }
         }
@@ -919,7 +935,8 @@ import std.fs.*
         var merged = existing
         merged.version = imported.version
         
-        // 合并表（避免重复�?        let existingTableNames = existing.tables.map { $0.name }
+        // 合并表（避免重复）
+        let existingTableNames = existing.tables.map { $0.name }
         for table in imported.tables {
             if !existingTableNames.contains(table.name) {
                 merged.tables.append(table)

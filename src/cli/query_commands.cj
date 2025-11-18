@@ -220,9 +220,9 @@ public class QueryCommands {
 
         // Output result
         if result != nil {
-            print("âœ?Insert successful")
+            print("âœ“ Insert successful")
         } else {
-            print("âœ?Insert failed")
+            print("âœ— Insert failed")
         }
     }
 
@@ -291,7 +291,7 @@ public class QueryCommands {
             condition: whereClause.isEmpty ? "1=1" : whereClause
         )
 
-        print("âœ?Updated \(updatedRows) rows in \(table)")
+        print("âœ“ Updated \(updatedRows) rows in \(table)")
     }
 
     // Handle delete command
@@ -341,7 +341,7 @@ public class QueryCommands {
             condition: condition
         )
 
-        print("âœ?Deleted \(deletedRows) rows from \(table)")
+        print("âœ“ Deleted \(deletedRows) rows from \(table)")
     }
 
     // Handle count command

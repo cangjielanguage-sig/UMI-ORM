@@ -346,8 +346,8 @@ public class LocalizationManager {
         var resources = HashMap<String, String>()
         
         // CLI command help texts
-        resources["cli.help.schema"] = "UMI-ORM的模式管理命�?
-        resources["cli.help.schema.init"] = "初始化一个新的模式项�?
+        resources["cli.help.schema"] = "UMI-ORM的模式管理命令"
+        resources["cli.help.schema.init"] = "初始化一个新的模式项目"
         resources["cli.help.schema.validate"] = "验证模式定义"
         resources["cli.help.schema.generate"] = "根据模式定义生成代码"
         resources["cli.help.query"] = "数据库查询和操作命令"
@@ -357,65 +357,65 @@ public class LocalizationManager {
         resources["cli.help.query.delete"] = "从数据库删除记录"
         resources["cli.help.sync"] = "数据同步操作"
         resources["cli.help.sync.start"] = "启动同步操作"
-        resources["cli.help.sync.status"] = "检查同步操作状�?
+        resources["cli.help.sync.status"] = "检查同步操作状态"
         resources["cli.help.sync.config"] = "配置同步设置"
-        resources["cli.help.admin"] = "管理和监控命�?
-        resources["cli.help.admin.config"] = "查看或修改系统配�?
+        resources["cli.help.admin"] = "管理和监控命令"
+        resources["cli.help.admin.config"] = "查看或修改系统配置"
         resources["cli.help.admin.stats"] = "显示系统统计信息"
-        resources["cli.help.admin.health"] = "检查系统健康状�?
+        resources["cli.help.admin.health"] = "检查系统健康状况"
         
         // CLI command usage texts
-        resources["cli.usage.schema.init"] = "umi-orm schema init --name <项目名称> --database <数据库类�?"
+        resources["cli.usage.schema.init"] = "umi-orm schema init --name <项目名称> --database <数据库类型>"
         resources["cli.usage.schema.validate"] = "umi-orm schema validate --file <模式文件> --strict"
         resources["cli.usage.schema.generate"] = "umi-orm schema generate --schema <模式文件> --lang <语言> --output <输出路径>"
         resources["cli.usage.query.select"] = "umi-orm query select --table <表名> --where <条件> --limit <数量>"
-        resources["cli.usage.query.insert"] = "umi-orm query insert --table <表名> --data <字段=�?...>"
-        resources["cli.usage.query.update"] = "umi-orm query update --table <表名> --set <字段=�?...> --where <条件>"
+        resources["cli.usage.query.insert"] = "umi-orm query insert --table <表名> --data <字段=值,...>"
+        resources["cli.usage.query.update"] = "umi-orm query update --table <表名> --set <字段=值,...> --where <条件>"
         resources["cli.usage.query.delete"] = "umi-orm query delete --table <表名> --where <条件>"
-        resources["cli.usage.sync.start"] = "umi-orm sync start --source <源数据库> --target <目标数据�? --strategy <策略>"
-        resources["cli.usage.admin.config"] = "umi-orm admin config --get <设置> | --set <设置> <�?"
+        resources["cli.usage.sync.start"] = "umi-orm sync start --source <源数据库> --target <目标数据库> --strategy <策略>"
+        resources["cli.usage.admin.config"] = "umi-orm admin config --get <设置> | --set <设置> <值>"
         resources["cli.usage.admin.stats"] = "umi-orm admin stats --type <统计类型> --format <输出格式>"
         
         // CLI command descriptions
         resources["cli.description.schema"] = "管理数据库模式并生成代码"
         resources["cli.description.query"] = "执行直接的数据库操作 (SELECT, INSERT, UPDATE, DELETE)"
-        resources["cli.description.sync"] = "在不同数据库或节点之间同步数�?
-        resources["cli.description.admin"] = "执行管理和监控操�?
+        resources["cli.description.sync"] = "在不同数据库或节点之间同步数据"
+        resources["cli.description.admin"] = "执行管理和监控操作"
         
         // Error messages
         resources["error.invalid_argument"] = "无效参数: $(0)"
-        resources["error.command_not_found"] = "未找到命�? $(0)"
+        resources["error.command_not_found"] = "未找到命令: $(0)"
         resources["error.missing_required_argument"] = "缺少必需参数: $(0)"
         resources["error.validation_failed"] = "验证失败: $(0)"
-        resources["error.database_connection_failed"] = "数据库连接失�? $(0)"
+        resources["error.database_connection_failed"] = "数据库连接失败: $(0)"
         resources["error.query_execution_failed"] = "查询执行失败: $(0)"
-        resources["error.schema_not_found"] = "未找到模�? $(0)"
+        resources["error.schema_not_found"] = "未找到模式: $(0)"
         resources["error.generation_failed"] = "代码生成失败: $(0)"
         resources["error.sync_failed"] = "同步失败: $(0)"
-        resources["error.resource_not_available"] = "资源不可�? $(0)"
-        resources["error.permission_denied"] = "权限被拒�? $(0)"
+        resources["error.resource_not_available"] = "资源不可用: $(0)"
+        resources["error.permission_denied"] = "权限被拒绝: $(0)"
         
         // Generic CLI messages
         resources["cli.success.operation_completed"] = "操作成功完成"
-        resources["cli.info.operation_started"] = "操作已开�? $(0)"
-        resources["cli.warning.deprecated_command"] = "警告: 命令'$(0)'已弃用，请使�?$(1)'"
+        resources["cli.info.operation_started"] = "操作已开始: $(0)"
+        resources["cli.warning.deprecated_command"] = "警告: 命令'$(0)'已弃用，请使用'$(1)'"
         resources["cli.error.required_option_missing"] = "缺少必需选项: $(0)"
-        resources["cli.error.invalid_option_value"] = "选项'$(0)'的值无�? '$(1)'"
+        resources["cli.error.invalid_option_value"] = "选项'$(0)'的值无效: '$(1)'"
         
         // Schema command messages
-        resources["cli.schema.init.success"] = "模式项目'$(0)'初始化成�?
-        resources["cli.schema.init.failed"] = "模式项目初始化失�? $(0)"
+        resources["cli.schema.init.success"] = "模式项目'$(0)'初始化成功"
+        resources["cli.schema.init.failed"] = "模式项目初始化失败: $(0)"
         resources["cli.schema.validate.success"] = "模式验证成功"
-        resources["cli.schema.validate.failed"] = "模式验证失败: 发现$(0)个错�?
+        resources["cli.schema.validate.failed"] = "模式验证失败: 发现$(0)个错误"
         resources["cli.schema.generate.success"] = "代码生成完成，输出到: $(0)"
         resources["cli.schema.generate.partial_success"] = "代码生成完成但有警告: $(0)"
         resources["cli.schema.generate.failed"] = "代码生成失败: $(0)"
         
         // Query command messages
-        resources["cli.query.select.found_records"] = "找到$(0)条记�?
-        resources["cli.query.insert.success"] = "成功插入$(0)条记�?
-        resources["cli.query.update.success"] = "成功更新$(0)条记�?
-        resources["cli.query.delete.success"] = "成功删除$(0)条记�?
+        resources["cli.query.select.found_records"] = "找到$(0)条记录"
+        resources["cli.query.insert.success"] = "成功插入$(0)条记录"
+        resources["cli.query.update.success"] = "成功更新$(0)条记录"
+        resources["cli.query.delete.success"] = "成功删除$(0)条记录"
         resources["cli.query.no_records_found"] = "未找到匹配条件的记录"
         resources["cli.query.executing"] = "正在执行查询: $(0)"
         resources["cli.query.error.no_table_specified"] = "查询操作未指定表"
@@ -423,27 +423,27 @@ public class LocalizationManager {
         
         // Sync command messages
         resources["cli.sync.start.success"] = "同步操作已启动，ID: $(0)"
-        resources["cli.sync.status.checking"] = "正在检查同步状�? $(0)"
+        resources["cli.sync.status.checking"] = "正在检查同步状态: $(0)"
         resources["cli.sync.status.completed"] = "同步操作成功完成"
-        resources["cli.sync.status.in_progress"] = "同步操作进行�?($(0)%)"
+        resources["cli.sync.status.in_progress"] = "同步操作进行中 ($(0)%)"
         resources["cli.sync.status.failed"] = "同步操作失败: $(0)"
-        resources["cli.sync.status.paused"] = "同步操作已暂�?
-        resources["cli.sync.error.no_source_specified"] = "同步操作未指定源数据�?
+        resources["cli.sync.status.paused"] = "同步操作已暂停"
+        resources["cli.sync.error.no_source_specified"] = "同步操作未指定源数据库"
         resources["cli.sync.error.no_target_specified"] = "同步操作未指定目标数据库"
         resources["cli.sync.error.conflict_detected"] = "同步过程中检测到数据冲突: $(0)"
         
         // Admin command messages
-        resources["cli.admin.config.view"] = "设置'$(0)'的当前配�? $(1)"
+        resources["cli.admin.config.view"] = "设置'$(0)'的当前配置: $(1)"
         resources["cli.admin.config.update_success"] = "配置设置'$(0)'已更新为: $(1)"
         resources["cli.admin.config.update_failed"] = "更新配置设置'$(0)'失败: $(1)"
-        resources["cli.admin.stats.displayed"] = "系统统计信息已显�?
+        resources["cli.admin.stats.displayed"] = "系统统计信息已显示"
         resources["cli.admin.health.healthy"] = "系统健康"
-        resources["cli.admin.health.issues"] = "系统健康检查发�?(0)个问�?
+        resources["cli.admin.health.issues"] = "系统健康检查发现$(0)个问题"
         
         // Welcome and general messages
         resources["cli.welcome"] = "欢迎使用UMI-ORM CLI - AI驱动的通用模型接口ORM"
         resources["cli.version_info"] = "UMI-ORM CLI 版本 $(0)"
-        resources["cli.help.instructions"] = "使用 'umi-orm help <命令>' 获取特定命令的详细信�?
+        resources["cli.help.instructions"] = "使用 'umi-orm help <命令>' 获取特定命令的详细信息"
         resources["cli.goodbye"] = "感谢使用UMI-ORM。再见！"
         
         return resources

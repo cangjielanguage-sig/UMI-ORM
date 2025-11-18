@@ -1,6 +1,6 @@
 [package]
 name = "umi-orm"
-version = "1.0.4"
+version = "0.0.1"
 description = "AI-Driven Universal Model Interface ORM for Cangjie"
 authors = ["UMI-ORM Team"]
 license = "MIT"

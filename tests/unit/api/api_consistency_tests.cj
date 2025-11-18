@@ -62,7 +62,7 @@ public class ApiConsistencyUnitTests {
         let limitQuery = whereQuery.limit(10)
         assertTrue(limitQuery is ApiQueryBuilder, message: "limit() should return ApiQueryBuilder")
         
-        print("âœ?Type annotations consistency test passed")
+        print("âœ“ Type annotations consistency test passed")
     }
     
     /// Test API consistency validator for predictable patterns
@@ -84,7 +84,7 @@ public class ApiConsistencyUnitTests {
         assertFalse(invalidResult.isValid, message: "Invalid API element should fail validation")
         assertFalse(invalidResult.errors.isEmpty, message: "Invalid API element should have errors")
         
-        print("âœ?API consistency validation test passed")
+        print("âœ“ API consistency validation test passed")
     }
     
     // MARK: - Error Response Consistency Tests
@@ -118,7 +118,7 @@ public class ApiConsistencyUnitTests {
         assertTrue(errorResponse2.hasField("details"), message: "Error response should have 'details' field")
         assertTrue(errorResponse2.hasField("resolutionHints"), message: "Error response should have 'resolutionHints' field")
         
-        print("âœ?Structured error response consistency test passed")
+        print("âœ“ Structured error response consistency test passed")
     }
     
     /// Test error response validation
@@ -151,7 +151,7 @@ public class ApiConsistencyUnitTests {
         assertFalse(invalidResult.isValid, message: "Invalid error response should fail validation")
         assertTrue(invalidResult.hasErrors(), message: "Invalid error response should have validation errors")
         
-        print("âœ?Error response validation test passed")
+        print("âœ“ Error response validation test passed")
     }
     
     // MARK: - Naming Convention Consistency Tests
@@ -175,7 +175,7 @@ public class ApiConsistencyUnitTests {
         assertFalse(namingValidator.isValid(methodName: "GetUser"), message: "GetUser should be invalid (not camelCase)")
         assertFalse(namingValidator.isValid(methodName: "getuser"), message: "getuser should be invalid (no capitalization)")
         
-        print("âœ?Method naming convention consistency test passed")
+        print("âœ“ Method naming convention consistency test passed")
     }
     
     /// Test field naming consistency
@@ -195,7 +195,7 @@ public class ApiConsistencyUnitTests {
         assertFalse(namingValidator.isValid(fieldName: "User_Id"), message: "User_Id should be invalid (mixed convention)")
         assertFalse(namingValidator.isValid(fieldName: "UserID"), message: "UserID should be invalid (PascalCase)")
         
-        print("âœ?Field naming convention consistency test passed")
+        print("âœ“ Field naming convention consistency test passed")
     }
     
     // MARK: - Response Format Consistency Tests
@@ -233,7 +233,7 @@ public class ApiConsistencyUnitTests {
         // Even partial responses should have basic structure validation
         assertTrue(partialResult.isValid, message: "Response with basic structure should pass validation")
         
-        print("âœ?API response structure consistency test passed")
+        print("âœ“ API response structure consistency test passed")
     }
     
     // MARK: - Schema API Consistency Tests
@@ -289,7 +289,7 @@ public class ApiConsistencyUnitTests {
         assertTrue(jsonRepresentation.has(key: "fields"), message: "JSON representation should have fields array")
         assertTrue(jsonRepresentation.has(key: "primaryKey"), message: "JSON representation should have primaryKey array")
         
-        print("âœ?Schema API response consistency test passed")
+        print("âœ“ Schema API response consistency test passed")
     }
     
     /// Test schema field consistency
@@ -326,7 +326,7 @@ public class ApiConsistencyUnitTests {
             }
         }
         
-        print("âœ?Schema field consistency test passed")
+        print("âœ“ Schema field consistency test passed")
     }
     
     // MARK: - Query Building Consistency Tests
@@ -359,7 +359,7 @@ public class ApiConsistencyUnitTests {
         assertTrue(queryStr.contains("ORDER BY"), message: "Query should contain ORDER BY")
         assertTrue(queryStr.contains("LIMIT"), message: "Query should contain LIMIT")
         
-        print("âœ?Fluent query consistency test passed")
+        print("âœ“ Fluent query consistency test passed")
     }
     
     /// Test query parameter consistency
@@ -403,7 +403,7 @@ public class ApiConsistencyUnitTests {
         assertTrue(insertParams > 0, message: "INSERT query should have parameter placeholders")
         assertTrue(updateParams > 0, message: "UPDATE query should have parameter placeholders")
         
-        print("âœ?Query parameter consistency test passed")
+        print("âœ“ Query parameter consistency test passed")
     }
     
     // MARK: - Type Conversion Tests
@@ -429,7 +429,7 @@ public class ApiConsistencyUnitTests {
         assertTrue(convertedDouble != None, message: "String should convert to Double")
         assertTrue(abs(convertedDouble! - 123.45) < 0.001, message: "Converted value should be 123.45")
         
-        print("âœ?Type conversion consistency test passed")
+        print("âœ“ Type conversion consistency test passed")
     }
     
     // MARK: - Analytics API Consistency Tests
@@ -462,7 +462,7 @@ public class ApiConsistencyUnitTests {
         let aiMetrics = analyticsService.getAIGenerationMetrics()
         assertTrue(aiMetrics.totalRequests >= 0, message: "AI metrics should be calculable")
         
-        print("âœ?Analytics API consistency test passed")
+        print("âœ“ Analytics API consistency test passed")
     }
     
     /// Test analytics event consistency
@@ -502,7 +502,7 @@ public class ApiConsistencyUnitTests {
         assertTrue(event2.duration.milliseconds > 0, message: "Event should have positive duration")
         assertTrue(event2.success == true, message: "Event should have correct success status")
         
-        print("âœ?Analytics event consistency test passed")
+        print("âœ“ Analytics event consistency test passed")
     }
     
     // MARK: - Performance Characteristic Tests
@@ -534,7 +534,7 @@ public class ApiConsistencyUnitTests {
         assertTrue(goodPerf.throughput > badPerf.throughput,
                    message: "Good performance should have higher throughput than bad performance")
         
-        print("âœ?Performance characteristics consistency test passed")
+        print("âœ“ Performance characteristics consistency test passed")
     }
     
     // MARK: - Helper Methods

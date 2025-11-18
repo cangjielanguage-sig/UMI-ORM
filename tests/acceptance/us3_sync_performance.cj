@@ -225,7 +225,7 @@ public class AutomatedSyncPerformanceAcceptanceTest {
             message: "Error rate must be <= 5%. Actual: \(actualErrorRate.formatted(to: 2))%"
         )
         
-        self.logger.info("âœ?Sync performance SLA validation PASSED")
+        self.logger.info("âœ“ Sync performance SLA validation PASSED")
     }
     
     /// Test performance under different data sizes
@@ -304,7 +304,7 @@ public class AutomatedSyncPerformanceAcceptanceTest {
             )
         }
         
-        self.logger.info("âœ?Performance under different data sizes test PASSED")
+        self.logger.info("âœ“ Performance under different data sizes test PASSED")
     }
     
     /// Test concurrent performance
@@ -421,7 +421,7 @@ public class AutomatedSyncPerformanceAcceptanceTest {
             }
         }
         
-        self.logger.info("âœ?Concurrent sync performance test PASSED")
+        self.logger.info("âœ“ Concurrent sync performance test PASSED")
     }
     
     /// Test performance degradation detection
@@ -509,7 +509,7 @@ public class AutomatedSyncPerformanceAcceptanceTest {
             message: "Even under load, compliance should be >= \(self.testConfig.minAcceptableCompliance)%, actual: \(loadCompliance.formatted(to: 2))%"
         )
         
-        self.logger.info("âœ?Performance degradation detection test PASSED")
+        self.logger.info("âœ“ Performance degradation detection test PASSED")
     }
     
     /// Test sync operation performance for different sync types
@@ -603,7 +603,7 @@ public class AutomatedSyncPerformanceAcceptanceTest {
             )
         }
         
-        self.logger.info("âœ?Different sync types performance test PASSED")
+        self.logger.info("âœ“ Different sync types performance test PASSED")
     }
     
     /// Test SLA violation alerting
@@ -656,7 +656,7 @@ public class AutomatedSyncPerformanceAcceptanceTest {
             message: "Alert should be triggered when SLA compliance is below threshold"
         )
         
-        self.logger.info("âœ?SLA violation alerting test PASSED")
+        self.logger.info("âœ“ SLA violation alerting test PASSED")
     }
     
     // MARK: - Helper Methods

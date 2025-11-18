@@ -212,9 +212,9 @@ public class AICodeGenerationQualityAcceptanceTest {
         let passed = hasRequiredImprovement && hasHighCompilationRate && hasHighRuntimeSuccess
         
         if passed {
-            self.logger.info("âœ?ACCEPTANCE TEST PASSED: AI code generation quality improved by \(averageMetrics.accuracyImprovement)% (required: \(targetImprovement)%)")
+            self.logger.info("âœ… ACCEPTANCE TEST PASSED: AI code generation quality improved by \(averageMetrics.accuracyImprovement)% (required: \(targetImprovement)%)")
         } else {
-            self.logger.error("â?ACCEPTANCE TEST FAILED:")
+            self.logger.error("âŒ ACCEPTANCE TEST FAILED:")
             if !hasRequiredImprovement {
                 self.logger.error("  - Accuracy improvement too low: \(averageMetrics.accuracyImprovement)% (required: \(targetImprovement)%)")
             }
@@ -828,7 +828,7 @@ public class AICodeGenerationQualityAcceptanceTest {
         print("  Compilation Success Rate: \(metrics.compilationSuccessRate)%")
         print("  Runtime Success Rate: \(metrics.runtimeSuccessRate)%")
         print("")
-        print("TARGET: 40% accuracy improvement - \(metrics.accuracyImprovement >= 40.0 ? "âœ?ACHIEVED" : "âœ?NOT ACHIEVED")")
+        print("TARGET: 40% accuracy improvement - \(metrics.accuracyImprovement >= 40.0 ? "âœ“ ACHIEVED" : "âœ— NOT ACHIEVED")")
         print("==========================================\n")
     }
     

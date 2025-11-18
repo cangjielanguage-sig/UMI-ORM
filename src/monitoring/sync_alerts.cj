@@ -1,7 +1,7 @@
 /*
  * UMI-ORM - User Story 1 Acceptance Test
  *
- * Acceptance test for: Simple schema â†?generate code â†?compile â†?CRUD operations verify
+ * Acceptance test for: Simple schema â†’ generate code â†’ compile â†’ CRUD operations verify
  * Validating that the schema-to-code-to-operation workflow functions as expected.
  */
 
@@ -78,17 +78,17 @@ public class UserStory1AcceptanceTest {
         self.logger.info("User Story 1 acceptance test teardown complete")
     }
     
-    /// Main acceptance test: Simple schema â†?generate code â†?compile â†?CRUD operations verify
+    /// Main acceptance test: Simple schema â†’ generate code â†’ compile â†’ CRUD operations verify
     @Test
     public func testSimpleSchemaCodeGenerationCRUDOperations() async throws {
-        self.logger.info("Starting main acceptance test: Simple schema â†?generate code â†?compile â†?CRUD operations")
+        self.logger.info("Starting main acceptance test: Simple schema â†’ generate code â†’ compile â†’ CRUD operations")
         
         // Step 1: Define a simple schema
         let startTime = DateTime.now()
         let simpleSchema = self.createSimpleUserSchema()
         let schemaCreationTime = DateTime.now().timeIntervalSince(startTime)
         
-        self.logger.info("âœ?Step 1: Simple schema defined in \(schemaCreationTime.milliseconds)ms")
+        self.logger.info("âœ“ Step 1: Simple schema defined in \(schemaCreationTime.milliseconds)ms")
         
         // Step 2: Validate the schema
         let validationStartTime = DateTime.now()
@@ -100,7 +100,7 @@ public class UserStory1AcceptanceTest {
             message: "Schema validation should pass for simple schema: \(validationResult.errors.joined(separator: ", "))"
         )
         
-        self.logger.info("âœ?Step 2: Schema validated in \(validationTime.milliseconds)ms with \(validationResult.errors.size) errors, \(validationResult.warnings.size) warnings")
+        self.logger.info("âœ“ Step 2: Schema validated in \(validationTime.milliseconds)ms with \(validationResult.errors.size) errors, \(validationResult.warnings.size) warnings")
         
         // Step 3: Generate code from the schema
         let generationStartTime = DateTime.now()
@@ -120,7 +120,7 @@ public class UserStory1AcceptanceTest {
             message: "Code generation should succeed: \(generationResult.errors.joined(separator: ", "))"
         )
         
-        self.logger.info("âœ?Step 3: Code generated in \(generationTime.milliseconds)ms, \(generationResult.generatedFiles.size) files created")
+        self.logger.info("âœ“ Step 3: Code generated in \(generationTime.milliseconds)ms, \(generationResult.generatedFiles.size) files created")
         
         // Step 4: Verify the generated code structure (simulating compilation)
         let compilationStartTime = DateTime.now()
@@ -132,14 +132,14 @@ public class UserStory1AcceptanceTest {
             message: "Generated code should have valid structure: \(compilationResult.errors.joined(separator: ", "))"
         )
         
-        self.logger.info("âœ?Step 4: Generated code structure verified in \(compilationTime.milliseconds)ms")
+        self.logger.info("âœ“ Step 4: Generated code structure verified in \(compilationTime.milliseconds)ms")
         
         // Step 5: Apply the schema to the database
         let schemaApplicationStartTime = DateTime.now()
         try self.applySchemaToDatabase(schema: simpleSchema)
         let schemaApplicationTime = DateTime.now().timeIntervalSince(schemaApplicationStartTime)
         
-        self.logger.info("âœ?Step 5: Schema applied to database in \(schemaApplicationTime.milliseconds)ms")
+        self.logger.info("âœ“ Step 5: Schema applied to database in \(schemaApplicationTime.milliseconds)ms")
         
         // Step 6: Perform CRUD operations using the generated code model
         let crudStartTime = DateTime.now()
@@ -166,7 +166,7 @@ public class UserStory1AcceptanceTest {
             message: "DELETE operation should succeed"
         )
         
-        self.logger.info("âœ?Step 6: CRUD operations completed in \(crudTime.milliseconds)ms - Create:\(crudResult.createSuccess ? 1 : 0) Read:\(crudResult.readSuccess ? 1 : 0) Update:\(crudResult.updateSuccess ? 1 : 0) Delete:\(crudResult.deleteSuccess ? 1 : 0)")
+        self.logger.info("âœ“ Step 6: CRUD operations completed in \(crudTime.milliseconds)ms - Create:\(crudResult.createSuccess ? 1 : 0) Read:\(crudResult.readSuccess ? 1 : 0) Update:\(crudResult.updateSuccess ? 1 : 0) Delete:\(crudResult.deleteSuccess ? 1 : 0)")
         
         // Step 7: Verify data integrity after operations
         let verificationStartTime = DateTime.now()
@@ -178,7 +178,7 @@ public class UserStory1AcceptanceTest {
             message: "Data integrity should be maintained: \(verificationResult.errors.joined(separator: ", "))"
         )
         
-        self.logger.info("âœ?Step 7: Data integrity verified in \(verificationTime.milliseconds)ms with \(verificationResult.errors.size) integrity errors")
+        self.logger.info("âœ“ Step 7: Data integrity verified in \(verificationTime.milliseconds)ms with \(verificationResult.errors.size) integrity errors")
         
         // Step 8: Validate that the entire workflow completed within acceptable time
         let totalTime = DateTime.now().timeIntervalSince(startTime)
@@ -189,7 +189,7 @@ public class UserStory1AcceptanceTest {
             message: "Entire workflow should complete in <= \(maxAcceptableTime.minutes) minutes, actual: \(totalTime.seconds / 60.0) minutes"
         )
         
-        self.logger.info("âœ?Step 8: Total workflow completed in \(totalTime.milliseconds)ms (â‰¤\(maxAcceptableTime.minutes) min target)")
+        self.logger.info("âœ“ Step 8: Total workflow completed in \(totalTime.milliseconds)ms (â‰¤\(maxAcceptableTime.minutes) min target)")
         
         // Report overall result
         let overallTime = DateTime.now().timeIntervalSince(startTime)
@@ -204,7 +204,7 @@ public class UserStory1AcceptanceTest {
         self.logger.info("TOTAL TIME: \(overallTime.milliseconds)ms")
         self.logger.info("=========================================")
         
-        print("âœ?User Story 1 acceptance test PASSED: Simple schema â†?generate code â†?compile â†?CRUD operations verify")
+        print("âœ… User Story 1 acceptance test PASSED: Simple schema â†’ generate code â†’ compile â†’ CRUD operations verify")
     }
     
     /// Test end-to-end schema definition to CRUD with more complex schema
@@ -245,7 +245,7 @@ public class UserStory1AcceptanceTest {
         let integrityResult = try await self.verifyDataIntegrity(schema: complexSchema)
         assertTrue(integrityResult.isValid, message: "Complex schema data integrity should be maintained")
         
-        self.logger.info("âœ?Complex schema end-to-end CRUD test passed")
+        self.logger.info("âœ“ Complex schema end-to-end CRUD test passed")
     }
     
     /// Test schema validation with constraints
@@ -281,7 +281,7 @@ public class UserStory1AcceptanceTest {
         
         assertTrue(hasValidation, message: "Generated code should contain validation logic")
         
-        self.logger.info("âœ?Schema validation with constraints test passed")
+        self.logger.info("âœ“ Schema validation with constraints test passed")
     }
     
     /// Test code generation performance against targets
@@ -316,7 +316,7 @@ public class UserStory1AcceptanceTest {
                 message: "\(sizeName) schema generation should complete in <= \(maxTime.seconds) seconds, actual: \(duration.seconds.formatted(to: 2)) seconds"
             )
             
-            self.logger.info("âœ?\(sizeName) schema generated in \(duration.milliseconds)ms")
+            self.logger.info("âœ“ \(sizeName) schema generated in \(duration.milliseconds)ms")
         }
     }
     
@@ -361,7 +361,7 @@ public class UserStory1AcceptanceTest {
             message: "DateTime field types should map to DateTime"
         )
         
-        self.logger.info("âœ?Data types correctly mapped in generated code")
+        self.logger.info("âœ“ Data types correctly mapped in generated code")
     }
     
     /// Test that generated code includes proper documentation
@@ -387,7 +387,7 @@ public class UserStory1AcceptanceTest {
         
         assertTrue(hasDocumentation, message: "Generated code should include documentation")
         
-        self.logger.info("âœ?Generated code includes proper documentation")
+        self.logger.info("âœ“ Generated code includes proper documentation")
     }
     
     /// Test code generation error handling
@@ -416,7 +416,7 @@ public class UserStory1AcceptanceTest {
             assertTrue(false, message: "Should have thrown error for invalid schema")
         } catch {
             // This is expected behavior - invalid schema should cause error
-            self.logger.info("âœ?Correctly handled error for invalid schema: \(error)")
+            self.logger.info("âœ“ Correctly handled error for invalid schema: \(error)")
         }
         
         // Test with valid schema but invalid language
@@ -434,7 +434,7 @@ public class UserStory1AcceptanceTest {
             assertTrue(result.success, message: "Cangjie code generation should succeed for valid schema")
         }
         
-        self.logger.info("âœ?Code generation error handling test passed")
+        self.logger.info("âœ“ Code generation error handling test passed")
     }
     
     /// Test multiple target language generation
@@ -471,10 +471,10 @@ public class UserStory1AcceptanceTest {
                 message: "Generated code should include files for \(language)"
             )
             
-            self.logger.info("âœ?\(language) code generated successfully in \(duration.milliseconds)ms")
+            self.logger.info("âœ“ \(language) code generated successfully in \(duration.milliseconds)ms")
         }
         
-        self.logger.info("âœ?Multiple language code generation test passed")
+        self.logger.info("âœ“ Multiple language code generation test passed")
     }
     
     /// Test CRUD operations with different data sets
@@ -506,7 +506,7 @@ public class UserStory1AcceptanceTest {
             message: "Large data set operations should complete within reasonable time, actual: \(largeResult.duration.milliseconds)ms"
         )
         
-        self.logger.info("âœ?CRUD operations with different data sets test passed")
+        self.logger.info("âœ“ CRUD operations with different data sets test passed")
     }
     
     /// Test data integrity after operations
@@ -554,7 +554,7 @@ public class UserStory1AcceptanceTest {
         let finalIntegrity = try await self.verifyDataIntegrity(schema: schema)
         assertTrue(finalIntegrity.isValid, message: "Data integrity should be maintained after operations")
         
-        self.logger.info("âœ?Data integrity maintained after operations test passed")
+        self.logger.info("âœ“ Data integrity maintained after operations test passed")
     }
     
     // MARK: - Private Helper Methods

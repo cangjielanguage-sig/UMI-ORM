@@ -15,7 +15,8 @@ import umi.orm.core.schema.*
 import umi.orm.core.codegen.*
 import std.string.*
 
-// Schema测试�?public class SchemaTests {
+// Schema测试类
+public class SchemaTests {
     // 测试模式创建
     @Test
     public func testSchemaCreation() {
@@ -25,12 +26,14 @@ import std.string.*
         schema.version = "1.0.0"
         schema.description = "Test schema for unit testing"
         
-        // 添加�?        let table = Table()
+        // 添加表
+        let table = Table()
         table.name = "users"
         table.comment = "User accounts"
         schema.addTable(table: table)
         
-        // 验证模式属�?        assertEqual(expected: "test_schema", actual: schema.name, message: "Schema name should be set correctly")
+        // 验证模式属性
+        assertEqual(expected: "test_schema", actual: schema.name, message: "Schema name should be set correctly")
         assertEqual(expected: "1.0.0", actual: schema.version, message: "Schema version should be set correctly")
         assertEqual(expected: "User accounts", actual: table.comment, message: "Table comment should be preserved")
         assertEqual(expected: 1, actual: schema.tables.length, message: "Schema should have one table")
@@ -51,7 +54,8 @@ import std.string.*
         assertEqual(expected: "Schema name cannot be empty", actual: result.errors[0].message, message: "Should have correct error message")
     }
     
-    // 测试模式添加�?    @Test
+    // 测试模式添加表
+    @Test
     public func testAddTableToSchema() {
         let schema = Schema()
         let table1 = Table()
@@ -66,13 +70,15 @@ import std.string.*
         schema.addTable(table: table2)
         assertEqual(expected: 2, actual: schema.tables.length, message: "Should add second table")
         
-        // 测试表名重复检�?        let table3 = Table()
+        // 测试表名重复检查
+        let table3 = Table()
         table3.name = "users"
         schema.addTable(table: table3)
         assertEqual(expected: 2, actual: schema.tables.length, message: "Should not add duplicate table")
     }
     
-    // 测试模式查找�?    @Test
+    // 测试模式查找表
+    @Test
     public func testFindTableInSchema() {
         let schema = Schema()
         let table = Table()
@@ -128,8 +134,10 @@ import std.string.*
     }
 }
 
-// Table测试�?public class TableTests {
-    // 测试表创�?    @Test
+// Table测试类
+public class TableTests {
+    // 测试表创建
+    @Test
     public func testTableCreation() {
         let table = Table()
         table.name = "users"
@@ -151,13 +159,15 @@ import std.string.*
         field2.unique = true
         table.addField(field: field2)
         
-        // 验证表属�?        assertEqual(expected: "users", actual: table.name, message: "Table name should be set correctly")
+        // 验证表属性
+        assertEqual(expected: "users", actual: table.name, message: "Table name should be set correctly")
         assertEqual(expected: 2, actual: table.fields.length, message: "Table should have two fields")
         assertEqual(expected: field1, actual: table.fields[0], message: "First field should be id field")
         assertEqual(expected: field2, actual: table.fields[1], message: "Second field should be username field")
     }
     
-    // 测试表字段验�?    @Test
+    // 测试表字段验证
+    @Test
     public func testTableFieldValidation() {
         let table = Table()
         let field = Field()
@@ -194,7 +204,8 @@ import std.string.*
         assertEqual(expected: "id", actual: table.primaryKey[0], message: "First primary key should be id")
         assertEqual(expected: "uuid", actual: table.primaryKey[1], message: "Second primary key should be uuid")
         
-        // 测试单主�?        table.setPrimaryKey(fields: ["id"])
+        // 测试单主键
+        table.setPrimaryKey(fields: ["id"])
         assertEqual(expected: 1, actual: table.primaryKey.length, message: "Should have single primary key")
         assertEqual(expected: "id", actual: table.primaryKey[0], message: "Primary key should be id")
         
@@ -264,7 +275,8 @@ import std.string.*
     }
 }
 
-// Field测试�?public class FieldTests {
+// Field测试类
+public class FieldTests {
     // 测试字段创建
     @Test
     public func testFieldCreation() {
@@ -291,7 +303,8 @@ import std.string.*
         field.name = "invalid_type_field"
         field.type = FieldType.custom(name: "invalid_type", params: [])
         
-        // 测试自定义类型验�?        let validator = SchemaValidator()
+        // 测试自定义类型验证
+        let validator = SchemaValidator()
         let result = validator.validateField(field: field, table: Table(), schema: Schema())
         
         // 根据实际实现调整断言
@@ -300,7 +313,8 @@ import std.string.*
         }
     }
     
-    // 测试字符串字�?    @Test
+    // 测试字符串字段
+    @Test
     public func testStringField() {
         let field = Field()
         field.name = "title"
@@ -309,12 +323,14 @@ import std.string.*
         field.nullable = true
         field.defaultValue = "Untitled"
         
-        // 测试字符串属�?        assertEqual(expected: 100, actual: field.length, message: "String field length should be set correctly")
+        // 测试字符串属性
+        assertEqual(expected: 100, actual: field.length, message: "String field length should be set correctly")
         assertTrue(field.nullable, message: "String field should be nullable")
         assertEqual(expected: "Untitled", actual: field.defaultValue, message: "Default value should be preserved")
     }
     
-    // 测试数值字�?    @Test
+    // 测试数值字段
+    @Test
     public func testNumericField() {
         let field = Field()
         field.name = "price"
@@ -324,7 +340,8 @@ import std.string.*
         field.nullable = false
         field.unsigned = true
         
-        // 测试数值属�?        assertEqual(expected: 10, actual: field.precision, message: "Decimal field precision should be set correctly")
+        // 测试数值属性
+        assertEqual(expected: 10, actual: field.precision, message: "Decimal field precision should be set correctly")
         assertEqual(expected: 2, actual: field.scale, message: "Decimal field scale should be set correctly")
         assertFalse(field.nullable, message: "Numeric field should not be nullable")
         assertTrue(field.unsigned, message: "Decimal field should be unsigned")
@@ -355,7 +372,8 @@ import std.string.*
     }
 }
 
-// Index测试�?public class IndexTests {
+// Index测试类
+public class IndexTests {
     // 测试索引创建
     @Test
     public func testIndexCreation() {
@@ -426,7 +444,8 @@ import std.string.*
     }
 }
 
-// Constraint测试�?public class ConstraintTests {
+// Constraint测试类
+public class ConstraintTests {
     // 测试主键约束
     @Test
     public func testPrimaryKeyConstraint() {
@@ -475,7 +494,8 @@ import std.string.*
         assertEqual(expected: "Unique constraint on email field", actual: constraint.comment, message: "Constraint comment should be preserved")
     }
     
-    // 测试检查约�?    @Test
+    // 测试检查约束
+    @Test
     public func testCheckConstraint() {
         let constraint = Constraint()
         constraint.name = "ck_users_age"
@@ -506,7 +526,8 @@ import std.string.*
     }
 }
 
-// 测试运行�?public class SchemaTestRunner {
+// 测试运行器
+public class SchemaTestRunner {
     // 运行所有Schema测试
     public static func runAllTests() {
         print("Running Schema Tests...")
@@ -552,6 +573,6 @@ import std.string.*
         constraintTests.testCheckConstraint()
         constraintTests.testCompositeConstraint()
         
-        print("All Schema Tests Completed! �?)
+        print("All Schema Tests Completed! ✓")
     }
 }

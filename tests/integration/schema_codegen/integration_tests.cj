@@ -20,27 +20,30 @@ import std.string.*
 import std.fs.*
 import std.io.*
 
-// 集成测试�?public class SchemaCodegenIntegrationTests {
+// 集成测试类
+public class SchemaCodegenIntegrationTests {
     // 临时测试目录
     private static let TEST_DIR = "./test_temp"
     
-    // 主入�?    public static func runAllTests() {
+    // 主入口
+    public static func runAllTests() {
         print("Running Schema & Code Generation Integration Tests...")
         
         try {
             // 清理测试环境
             try setupTestEnvironment()
             
-            // 运行所有测�?            testCompleteWorkflow()
+            // 运行所有测试
+            testCompleteWorkflow()
             testSchemaValidation()
             testCodeGeneration()
             testGeneratedCodeCompiles()
             testGeneratedCodeFunctionality()
             
-            print("�?All Schema & Code Generation Integration Tests Passed!")
+            print("✓ All Schema & Code Generation Integration Tests Passed!")
             
         } catch error {
-            print("�?Integration test failed: \(error)")
+            print("✗ Integration test failed: \(error)")
         } finally {
             // 清理测试环境
             try cleanupTestEnvironment()
@@ -68,7 +71,8 @@ import std.io.*
         }
     }
     
-    // 测试完整工作�?    @Test
+    // 测试完整工作流
+    @Test
     public static func testCompleteWorkflow() {
         print("Testing complete schema definition to code generation workflow...")
         
@@ -92,12 +96,13 @@ import std.io.*
         assertTrue(result.isSuccess, message: "Code generation should succeed")
         assertTrue(result.getGeneratedFiles().length > 0, message: "Should generate code files")
         
-        // 4. 保存生成的文�?        for generatedFile in result.getGeneratedFiles() {
+        // 4. 保存生成的文件
+        for generatedFile in result.getGeneratedFiles() {
             let outputPath = "\(TEST_DIR)/generated/\(generatedFile.path)"
             try await fs.writeFile(path: outputPath, content: generatedFile.content)
         }
         
-        print("�?Complete workflow test passed")
+        print("✓ Complete workflow test passed")
     }
     
     // 测试模式验证
@@ -105,13 +110,15 @@ import std.io.*
     public static func testSchemaValidation() {
         print("Testing schema validation...")
         
-        // 创建有效的模�?        let validSchema = createValidTestSchema()
+        // 创建有效的模式
+        let validSchema = createValidTestSchema()
         let validator = SchemaValidator()
         let validResult = validator.validateSchema(schema: validSchema)
         
         assertTrue(validResult.isValid, message: "Valid schema should pass validation")
         
-        // 创建无效的模�?        let invalidSchema = createInvalidTestSchema()
+        // 创建无效的模式
+        let invalidSchema = createInvalidTestSchema()
         let invalidResult = validator.validateSchema(schema: invalidSchema)
         
         assertFalse(invalidResult.isValid, message: "Invalid schema should fail validation")
@@ -141,7 +148,8 @@ import std.io.*
         assertTrue(typescriptResult.contains(": id:"), message: "TypeScript model should have id field")
     }
     
-    // 测试生成的代码编�?    @Test
+    // 测试生成的代码编译
+    @Test
     public static func testGeneratedCodeCompiles() {
         print("Testing generated code compilation...")
         
@@ -153,7 +161,8 @@ import std.io.*
         // 模拟编译检查（实际需要Cangjie编译器）
         for generatedFile in result.getGeneratedFiles() {
             if generatedFile.fileType == FileType.model {
-                // 检查基本语法结�?                assertTrue(generatedFile.content.contains("public class"), message: "Generated file should contain class definition")
+                // 检查基本语法结构
+                assertTrue(generatedFile.content.contains("public class"), message: "Generated file should contain class definition")
                 assertTrue(generatedFile.content.contains("OrmEntity"), message: "Generated file should contain entity annotation")
                 
                 // 检查基本CRUD操作
@@ -162,7 +171,8 @@ import std.io.*
         }
     }
     
-    // 测试生成的代码功�?    @Test
+    // 测试生成的代码功能
+    @Test
     public static func testGeneratedCodeFunctionality() {
         print("Testing generated code functionality...")
         
@@ -173,13 +183,15 @@ import std.io.*
         
         try await fs.writeFile(path: schemaFilePath, content: schemaJson)
         
-        // 解析模式并生成代�?        let parser = SchemaParserManager()
+        // 解析模式并生成代码
+        let parser = SchemaParserManager()
         let parsedSchema = try await parser.parseFile(filePath: schemaFilePath)
         
         let engine = CodeGenerationEngine()
         let result = engine.generateCode(schema: parsedSchema, language: "cangjie")
         
-        // 检查生成的代码包含必要的方法和属�?        for generatedFile in result.getGeneratedFiles() {
+        // 检查生成的代码包含必要的方法和属性
+        for generatedFile in result.getGeneratedFiles() {
             if generatedFile.fileType == FileType.model {
                 // 检查CRUD操作方法
                 assertTrue(generatedFile.content.contains("insert"), message: "Generated model should have insert methods")
@@ -190,11 +202,12 @@ import std.io.*
                 // 检查类型安全的字段访问
                 assertTrue(generatedFile.content.contains("public var"), message: "Generated model should have public properties")
                 
-                // 检查主键支�?                assertTrue(generatedFile.content.contains("id:"), message: "Generated model should have primary key support")
+                // 检查主键支持
+                assertTrue(generatedFile.content.contains("id:"), message: "Generated model should have primary key support")
             }
         }
         
-        print("�?Generated code functionality test passed")
+        print("✓ Generated code functionality test passed")
     }
     
     // 创建测试模式
@@ -204,13 +217,15 @@ import std.io.*
         schema.version = "1.0.0"
         schema.description = "Test schema for integration testing"
         
-        // 创建用户�?        let userTable = createTestUserTable()
+        // 创建用户表
+        let userTable = createTestUserTable()
         schema.addTable(table: userTable)
         
         return schema
     }
     
-    // 创建有效的测试模�?    private static func createValidTestSchema() -> Schema {
+    // 创建有效的测试模式
+    private static func createValidTestSchema() -> Schema {
         let schema = Schema()
         schema.name = "valid_schema"
         schema.version = "1.0.0"
@@ -242,7 +257,8 @@ import std.io.*
         return schema
     }
     
-    // 创建无效的测试模�?    private static func createInvalidTestSchema() -> Schema {
+    // 创建无效的测试模式
+    private static func createInvalidTestSchema() -> Schema {
         let schema = Schema()
         schema.name = "" // 无效的空名称
         schema.version = "1.0.0"
@@ -253,14 +269,17 @@ import std.io.*
         
         // 添加无效字段
         let invalidField = Field()
-        invalidField.name = "" // 无效的空字段�?        invalidField.type = FieldType.custom(name: "invalid_type", params: []) // 无效的类�?        table.addField(field: invalidField)
+        invalidField.name = "" // 无效的空字段名
+        invalidField.type = FieldType.custom(name: "invalid_type", params: []) // 无效的类型
+        table.addField(field: invalidField)
         
         schema.addTable(table: table)
         
         return schema
     }
     
-    // 创建测试用户�?    private static func createTestUserTable() -> Table {
+    // 创建测试用户表
+    private static func createTestUserTable() -> Table {
         let table = Table()
         table.name = "users"
         table.comment = "User accounts"
@@ -274,7 +293,8 @@ import std.io.*
         idField.comment = "Primary key identifier"
         table.addField(field: idField)
         
-        // 用户名字�?        let usernameField = Field()
+        // 用户名字段
+        let usernameField = Field()
         usernameField.name = "username"
         usernameField.type = FieldType.varchar
         usernameField.length = 50
@@ -417,8 +437,10 @@ import std.io.*
     }
 }
 
-// 测试运行�?public class IntegrationTestRunner {
-    // 主入�?    public static func run() {
+// 测试运行器
+public class IntegrationTestRunner {
+    // 主入口
+    public static func run() {
         print("Starting UMI-ORM Schema & Code Generation Integration Tests")
         print("=" * 50)
         
@@ -430,10 +452,10 @@ import std.io.*
             SchemaCodegenIntegrationTests.runAllTests()
             
             print("=" * 50)
-            print("�?All Integration Tests Passed Successfully!")
+            print("✓ All Integration Tests Passed Successfully!")
             
         } catch error {
-            print("�?Integration Tests Failed: \(error)")
+            print("✗ Integration Tests Failed: \(error)")
         } finally {
             // 清理测试环境
             cleanupTestEnvironment()

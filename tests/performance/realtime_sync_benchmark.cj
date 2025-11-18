@@ -1156,9 +1156,9 @@ public class PerformanceBenchmarkRunner {
         report += "Passed: \(passedCount)/\(totalCount) benchmarks\n"
         
         if passedCount == totalCount {
-            report += "‚ú?All benchmarks PASSED - Performance targets met!\n"
+            report += "‚úÖ All benchmarks PASSED - Performance targets met!\n"
         } else {
-            report += "‚ù?\(totalCount - passedCount) benchmarks FAILED - Performance optimization needed\n"
+            report += "‚ùå \(totalCount - passedCount) benchmarks FAILED - Performance optimization needed\n"
         }
         
         return report

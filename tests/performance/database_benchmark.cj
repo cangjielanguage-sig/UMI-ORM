@@ -1027,9 +1027,9 @@ public class DatabasePerformanceBenchmark : PerformanceBenchmark {
         report += "Passed: \(passedCount)/\(results.size) benchmarks\n"
         
         if passedCount == results.size {
-            report += "‚ú?All benchmarks PASSED - Performance targets met!\n"
+            report += "‚úÖ All benchmarks PASSED - Performance targets met!\n"
         } else {
-            report += "‚ù?\(results.size - passedCount) benchmarks FAILED - Performance optimization needed\n"
+            report += "‚ùå \(results.size - passedCount) benchmarks FAILED - Performance optimization needed\n"
         }
         
         // Add recommendations

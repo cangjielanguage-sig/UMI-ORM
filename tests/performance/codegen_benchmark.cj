@@ -44,7 +44,7 @@ public class CodeGenerationBenchmark {
         self.logger.info("Code generation benchmarks finalized")
     }
     
-    /// Main performance benchmark: Generate schema â†?compile code â†?execute CRUD operations
+    /// Main performance benchmark: Generate schema â†’ compile code â†’ execute CRUD operations
     @Test
     public func testCodeGenerationPerformance() throws {
         self.logger.info("Starting code generation performance benchmark")
@@ -158,7 +158,7 @@ public class CodeGenerationBenchmark {
         self.logger.info("Status: \(totalDuration <= self.benchmarkConfig.totalGenerationTimeLimit ? 'PASS' : 'FAIL')")
         self.logger.info("=================================================")
         
-        print("âœ?Code generation performance benchmark passed")
+        print("âœ“ Code generation performance benchmark passed")
     }
     
     /// Test generation performance with varying complexity levels
@@ -208,7 +208,7 @@ public class CodeGenerationBenchmark {
             )
         }
         
-        print("âœ?Generation performance by complexity test passed")
+        print("âœ“ Generation performance by complexity test passed")
     }
     
     /// Test throughput of code generation (how many schemas can be generated per unit time)
@@ -259,7 +259,7 @@ public class CodeGenerationBenchmark {
             message: "Code generation throughput should be >= \(self.benchmarkConfig.minThroughput) ops/sec, actual: \(throughput.formatted(to: 2)) ops/sec"
         )
         
-        print("âœ?Code generation throughput test passed")
+        print("âœ“ Code generation throughput test passed")
     }
     
     /// Test generation performance for different target languages
@@ -326,7 +326,7 @@ public class CodeGenerationBenchmark {
             }
         }
         
-        print("âœ?Generation performance by language test passed")
+        print("âœ“ Generation performance by language test passed")
     }
     
     /// Test memory usage during generation
@@ -366,7 +366,7 @@ public class CodeGenerationBenchmark {
             message: "Code generation should use <= \(self.benchmarkConfig.maxMemoryUsageMB) MB, actual: \(memoryUsed.formatted(to: 2)) MB"
         )
         
-        print("âœ?Memory usage test passed")
+        print("âœ“ Memory usage test passed")
     }
     
     /// Test that generation scales appropriately with schema size
@@ -425,7 +425,7 @@ public class CodeGenerationBenchmark {
             }
         }
         
-        print("âœ?Generation scalability test passed")
+        print("âœ“ Generation scalability test passed")
     }
     
     /// Test generation with different configuration options
@@ -473,7 +473,7 @@ public class CodeGenerationBenchmark {
             )
         }
         
-        print("âœ?Generation with options test passed")
+        print("âœ“ Generation with options test passed")
     }
     
     /// Test generation error handling and recovery
@@ -521,7 +521,7 @@ public class CodeGenerationBenchmark {
             self.logger.info("Correctly handled error for invalid schema: \(error)")
         }
         
-        print("âœ?Generation error handling test passed")
+        print("âœ“ Generation error handling test passed")
     }
     
     // MARK: - Helper Methods

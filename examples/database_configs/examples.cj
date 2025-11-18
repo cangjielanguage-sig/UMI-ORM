@@ -493,11 +493,11 @@ public class ConfigExampleUsage {
         
         // Initialize the ORM with the configuration
         let ormClient = try ORMClient(config: config)
-        print("âœ?PostgreSQL configuration loaded and validated")
+        print("âœ“ PostgreSQL configuration loaded and validated")
         
         // Test the connection
         let connected = try ormClient.testConnection()
-        print("âœ?Connection test result: \(connected ? 'SUCCESS' : 'FAILED')")
+        print("âœ“ Connection test result: \(connected ? 'SUCCESS' : 'FAILED')")
     }
     
     /// Example: Initialize ORM with multi-database setup
@@ -510,7 +510,7 @@ public class ConfigExampleUsage {
         for (dbName, config) in configs {
             let client = try ORMClient(config: config)
             clients[dbName] = client
-            print("âœ?Initialized \(dbName) database client")
+            print("âœ“ Initialized \(dbName) database client")
         }
         
         // Use specific clients for operations
@@ -531,14 +531,14 @@ public class ConfigExampleUsage {
             try? client.close()
         }
         
-        print("âœ?Multi-database setup completed")
+        print("âœ“ Multi-database setup completed")
     }
     
     /// Example: Load configuration from environment
     public static func useEnvironmentConfig() throws {
         if let config = ConfigValidationUtils.loadConfigFromEnv() {
             let sanitizedConfig = ConfigValidationUtils.sanitizeConfigForLogging(config: config)
-            print("âœ?Configuration loaded from environment: \(sanitizedConfig)")
+            print("âœ“ Configuration loaded from environment: \(sanitizedConfig)")
             
             // Validate the loaded config
             let validation = ConfigValidationUtils.validateConfig(config: config)
@@ -565,7 +565,7 @@ public class ConfigExampleUsage {
         
         // Initialize client with custom config
         let client = try ORMClient(config: customConfig)
-        print("âœ?Custom configuration applied successfully")
+        print("âœ“ Custom configuration applied successfully")
     }
 }
 

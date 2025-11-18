@@ -15,7 +15,8 @@ import umi.orm.core.schema.*
 import umi.orm.core.codegen.*
 import std.string.*
 
-// Code Generation测试�?public class CodeGenTests {
+// Code Generation测试类
+public class CodeGenTests {
     // 测试代码生成引擎
     @Test
     public func testCodeGenerationEngine() {
@@ -24,13 +25,15 @@ import std.string.*
         // 创建测试模式
         let schema = createTestSchema()
         
-        // 注册生成�?        let cangjieGenerator = CangjieCodeGenerator()
+        // 注册生成器
+        let cangjieGenerator = CangjieCodeGenerator()
         let typescriptGenerator = TypeScriptCodeGenerator()
         
         engine.registerGenerator(language: "cangjie", generator: cangjieGenerator)
         engine.registerGenerator(language: "typescript", generator: typescriptGenerator)
         
-        // 验证生成器注�?        assertNotNull(engine.getGenerator(language: "cangjie"), message: "Should find Cangjie generator")
+        // 验证生成器注册
+        assertNotNull(engine.getGenerator(language: "cangjie"), message: "Should find Cangjie generator")
         assertNotNull(engine.getGenerator(language: "typescript"), message: "Should find TypeScript generator")
         
         // 测试代码生成
@@ -43,12 +46,14 @@ import std.string.*
         assertTrue(typescriptResult.getGeneratedFiles().length > 0, message: "Should generate TypeScript files")
     }
     
-    // 测试Cangjie代码生成�?    @Test
+    // 测试Cangjie代码生成器
+    @Test
     public func testCangjieCodeGenerator() {
         let generator = CangjieCodeGenerator()
         let info = generator.getGeneratorInfo()
         
-        // 验证生成器信�?        assertEqual(expected: "Cangjie ORM Generator", actual: info.name, message: "Generator name should match")
+        // 验证生成器信息
+        assertEqual(expected: "Cangjie ORM Generator", actual: info.name, message: "Generator name should match")
         assertEqual(expected: "cangjie", actual: info.targetLanguage, message: "Target language should match")
         assertTrue(info.supportedVersions.contains("0.53.4"), message: "Should support Cangjie 0.53.4")
         assertEqual(expected: "cj", actual: info.fileExtension, message: "File extension should be cj")
@@ -63,12 +68,14 @@ import std.string.*
         assertTrue(result.contains("public var username: String"), message: "Should include username field")
     }
     
-    // 测试TypeScript代码生成�?    @Test
+    // 测试TypeScript代码生成器
+    @Test
     public func testTypeScriptCodeGenerator() {
         let generator = TypeScriptCodeGenerator()
         let info = generator.getGeneratorInfo()
         
-        // 验证生成器信�?        assertEqual(expected: "TypeScript ORM Generator", actual: info.name, message: "Generator name should match")
+        // 验证生成器信息
+        assertEqual(expected: "TypeScript ORM Generator", actual: info.name, message: "Generator name should match")
         assertEqual(expected: "typescript", actual: info.targetLanguage, message: "Target language should match")
         assertTrue(info.supportedVersions.contains("4.5"), message: "Should support TypeScript 4.5")
         assertEqual(expected: "ts", actual: info.fileExtension, message: "File extension should be ts")
@@ -119,7 +126,8 @@ export class {{className}} {
     public func testCodeGenerationResult() {
         let result = CodeGenerationResult()
         
-        // 初始状态应该是有效�?        assertTrue(result.isSuccess, message: "Initial result should be valid")
+        // 初始状态应该是有效的
+        assertTrue(result.isSuccess, message: "Initial result should be valid")
         assertEqual(expected: 0, actual: result.getErrorCount(), message: "Should have no errors initially")
         
         // 添加错误
@@ -129,7 +137,8 @@ export class {{className}} {
         assertFalse(result.isSuccess, message: "Result with errors should not be valid")
         assertEqual(expected: 2, actual: result.getErrorCount(), message: "Should have two errors")
         
-        // 添加生成的文�?        let generatedFile = GeneratedFile(
+        // 添加生成的文件
+        let generatedFile = GeneratedFile(
             path: "./generated/UserModel.cj",
             content: "Generated content",
             fileType: FileType.model,
@@ -145,7 +154,8 @@ export class {{className}} {
         assertEqual(expected: 2, actual: summary.errorCount, message: "Summary should show error count")
     }
     
-    // 测试生成的文�?    @Test
+    // 测试生成的文件
+    @Test
     public func testGeneratedFile() {
         let file = GeneratedFile(
             path: "./generated/UserModel.cj",
@@ -223,8 +233,10 @@ export class {{className}} {
     }
 }
 
-// 测试运行�?public class CodeGenTestRunner {
-    // 运行所有代码生成测�?    public static func runAllTests() {
+// 测试运行器
+public class CodeGenTestRunner {
+    // 运行所有代码生成测试
+    public static func runAllTests() {
         print("Running Code Generation Tests...")
         
         let codeGenTests = CodeGenTests()
@@ -235,6 +247,6 @@ export class {{className}} {
         codeGenTests.testCodeGenerationResult()
         codeGenTests.testGeneratedFile()
         
-        print("All Code Generation Tests Completed! �?)
+        print("All Code Generation Tests Completed! ✓")
     }
 }

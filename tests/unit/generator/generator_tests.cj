@@ -186,7 +186,7 @@ public class CodeGeneratorUnitTests {
         assertTrue(generatedCode.contains("Bool"), message: "Generated code should use Bool for Boolean fields")
         assertTrue(generatedCode.contains("DateTime"), message: "Generated code should use DateTime for DateTime fields")
         
-        self.logger.info("âœ?Cangjie code generation test passed")
+        self.logger.info("âœ“ Cangjie code generation test passed")
     }
     
     /// Test TypeScript code generation from schema
@@ -238,7 +238,7 @@ public class CodeGeneratorUnitTests {
             }
         }
         
-        self.logger.info("âœ?TypeScript code generation test passed")
+        self.logger.info("âœ“ TypeScript code generation test passed")
     }
     
     /// Test generation with different field types
@@ -296,7 +296,7 @@ public class CodeGeneratorUnitTests {
         assertTrue(tsCode.contains(": number"), message: "Numeric types should map to number in TS")
         assertTrue(tsCode.contains(": boolean"), message: "Boolean should map to boolean in TS")
         
-        self.logger.info("âœ?Complex field types generation test passed")
+        self.logger.info("âœ“ Complex field types generation test passed")
     }
     
     /// Test generation with relationships
@@ -362,7 +362,7 @@ public class CodeGeneratorUnitTests {
         // Check that relationships are reflected in generated code (e.g., navigation properties)
         // This would depend on the specific implementation of the generators
         
-        self.logger.info("âœ?Relationships generation test passed")
+        self.logger.info("âœ“ Relationships generation test passed")
     }
     
     /// Test generation with validation annotations
@@ -436,7 +436,7 @@ public class CodeGeneratorUnitTests {
         assertTrue(tsResult.isSuccessful(), message: "TypeScript generation should succeed with validation")
         
         // In a real implementation, this would check for validation annotations in the generated code
-        self.logger.info("âœ?Validation annotations generation test passed")
+        self.logger.info("âœ“ Validation annotations generation test passed")
     }
     
     /// Test error handling in code generation
@@ -457,7 +457,7 @@ public class CodeGeneratorUnitTests {
             assertTrue(false, message: "Expected error for invalid schema")
         } catch {
             // Expected error for invalid schema
-            self.logger.info("âœ?Correctly handled error for invalid schema")
+            self.logger.info("âœ“ Correctly handled error for invalid schema")
         }
         
         // Test with schema that has field with invalid type
@@ -491,7 +491,7 @@ public class CodeGeneratorUnitTests {
             assertTrue(false, message: "Expected error for unknown field type")
         } catch {
             // Expected error for unknown field type
-            self.logger.info("âœ?Correctly handled error for unknown field type")
+            self.logger.info("âœ“ Correctly handled error for unknown field type")
         }
     }
     
@@ -542,7 +542,7 @@ public class CodeGeneratorUnitTests {
         
         // Detailed result should have more content than default
         // This is difficult to verify without knowing exact implementation, but we can at least check generation happened
-        self.logger.info("âœ?Generation options test passed")
+        self.logger.info("âœ“ Generation options test passed")
     }
     
     /// Test template customization
@@ -564,7 +564,7 @@ public class CodeGeneratorUnitTests {
         // Verify custom template was used
         let generatedCode = result.code
         // Check for custom template elements if they exist in the generated output
-        self.logger.info("âœ?Template customization test passed")
+        self.logger.info("âœ“ Template customization test passed")
     }
     
     /// Test performance of code generation
@@ -612,7 +612,7 @@ public class CodeGeneratorUnitTests {
         // Generation should complete reasonably quickly (under 5 seconds for 200 fields)
         assertTrue(duration.seconds < 5.0, message: "Large schema generation should be under 5 seconds, took \(duration.seconds) seconds")
         
-        self.logger.info("âœ?Performance test passed - Generated code for \(entities.size) entities with 200+ fields in \(duration.milliseconds)ms")
+        self.logger.info("âœ“ Performance test passed - Generated code for \(entities.size) entities with 200+ fields in \(duration.milliseconds)ms")
     }
     
     /// Test that generated code compiles (syntactic validation)
@@ -634,7 +634,7 @@ public class CodeGeneratorUnitTests {
         let closeParens = generatedCode.countOccurrences(of: ")")
         assertEquals(openParens, closeParens, message: "Generated code should have balanced parentheses")
         
-        self.logger.info("âœ?Generated code syntactic validity test passed")
+        self.logger.info("âœ“ Generated code syntactic validity test passed")
     }
     
     /// Test integration with schema validation
@@ -660,7 +660,7 @@ public class CodeGeneratorUnitTests {
         
         // Try to generate code for invalid schema (without validation)
         // This would test error handling if the generator receives invalid input
-        self.logger.info("âœ?Schema validation integration test passed")
+        self.logger.info("âœ“ Schema validation integration test passed")
     }
     
     // MARK: - Helper Methods

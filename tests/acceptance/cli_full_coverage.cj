@@ -57,19 +57,19 @@ public class CLIFullCoverageAcceptanceTests {
         assert(await fs.exists(path: "./test-schemas/testapp/schemas"))
         assert(await fs.exists(path: "./test-schemas/testapp/models"))
         
-        print("âœ?Schema initialization test passed")
+        print("âœ“ Schema initialization test passed")
         
         // Test schema validation
         let validationArgs = ["validate", "--file", "./test-schemas/testapp/schemas/testapp.json", "--quiet"]
         try await schemaCmd.execute(args: validationArgs)
-        print("âœ?Schema validation test passed")
+        print("âœ“ Schema validation test passed")
         
         // Test schema generation
         let generationArgs = ["generate", "--schema", "./test-schemas/testapp/schemas/testapp.json", 
                              "--lang", "cangjie", "--output", "./test-generated", "--overwrite"]
         try await schemaCmd.execute(args: generationArgs)
         assert(await fs.exists(path: "./test-generated"))
-        print("âœ?Schema generation test passed")
+        print("âœ“ Schema generation test passed")
     }
     
     // Test query CLI commands
@@ -91,27 +91,27 @@ public class CLIFullCoverageAcceptanceTests {
         // Test insert command
         let insertArgs = ["insert", "--table", "users", "--data", "name=Test User,email=test@example.com"]
         try await queryCmd.execute(args: insertArgs)
-        print("âœ?Query insert test passed")
+        print("âœ“ Query insert test passed")
         
         // Test select command
         let selectArgs = ["select", "--table", "users", "--format", "json"]
         try await queryCmd.execute(args: selectArgs)
-        print("âœ?Query select test passed")
+        print("âœ“ Query select test passed")
         
         // Test update command
         let updateArgs = ["update", "--table", "users", "--set", "email=updated@example.com", "--where", "name='Test User'"]
         try await queryCmd.execute(args: updateArgs)
-        print("âœ?Query update test passed")
+        print("âœ“ Query update test passed")
         
         // Test count command
         let countArgs = ["count", "--table", "users"]
         try await queryCmd.execute(args: countArgs)
-        print("âœ?Query count test passed")
+        print("âœ“ Query count test passed")
         
         // Test delete command
         let deleteArgs = ["delete", "--table", "users", "--where", "name='Test User'", "--force"]
         try await queryCmd.execute(args: deleteArgs)
-        print("âœ?Query delete test passed")
+        print("âœ“ Query delete test passed")
     }
     
     // Test sync CLI commands
@@ -129,17 +129,17 @@ public class CLIFullCoverageAcceptanceTests {
         try await syncCmd.execute(args: createArgs)
         
         assert(await fs.exists(path: "./test-sync-config.json"))
-        print("âœ?Sync configuration creation test passed")
+        print("âœ“ Sync configuration creation test passed")
         
         // Test sync status
         let statusArgs = ["status"]
         try await syncCmd.execute(args: statusArgs)
-        print("âœ?Sync status test passed")
+        print("âœ“ Sync status test passed")
         
         // Test listing sync operations
         let listArgs = ["list"]
         try await syncCmd.execute(args: listArgs)
-        print("âœ?Sync list operations test passed")
+        print("âœ“ Sync list operations test passed")
     }
     
     // Test admin CLI commands
@@ -152,22 +152,22 @@ public class CLIFullCoverageAcceptanceTests {
         // Test config command
         let configArgs = ["config", "--get", "database.type"]
         try await adminCmd.execute(args: configArgs)
-        print("âœ?Admin config test passed")
+        print("âœ“ Admin config test passed")
         
         // Test stats command
         let statsArgs = ["stats"]
         try await adminCmd.execute(args: statsArgs)
-        print("âœ?Admin stats test passed")
+        print("âœ“ Admin stats test passed")
         
         // Test health command
         let healthArgs = ["health"]
         try await adminCmd.execute(args: healthArgs)
-        print("âœ?Admin health test passed")
+        print("âœ“ Admin health test passed")
         
         // Test version command
         let versionArgs = ["version"]
         try await adminCmd.execute(args: versionArgs)
-        print("âœ?Admin version test passed")
+        print("âœ“ Admin version test passed")
     }
     
     // Test config CLI commands
@@ -197,22 +197,22 @@ public class CLIFullCoverageAcceptanceTests {
         // Test show command
         let showArgs = ["show", "--config", "./test-config.json"]
         try await configCmd.execute(args: showArgs)
-        print("âœ?Config show test passed")
+        print("âœ“ Config show test passed")
         
         // Test validate command
         let validateArgs = ["validate", "--config", "./test-config.json"]
         try await configCmd.execute(args: validateArgs)
-        print("âœ?Config validation test passed")
+        print("âœ“ Config validation test passed")
         
         // Test get command
         let getArgs = ["get", "--key", "database.type", "--config", "./test-config.json"]
         try await configCmd.execute(args: getArgs)
-        print("âœ?Config get test passed")
+        print("âœ“ Config get test passed")
         
         // Test list command
         let listArgs = ["list"]
         try await configCmd.execute(args: listArgs)
-        print("âœ?Config list test passed")
+        print("âœ“ Config list test passed")
     }
     
     // Test help system
@@ -224,14 +224,14 @@ public class CLIFullCoverageAcceptanceTests {
         
         // Test main help
         try await helpSystem.execute(args: [])
-        print("âœ?Main help test passed")
+        print("âœ“ Main help test passed")
         
         // Test specific help topics
         try await helpSystem.execute(args: ["overview"])
         try await helpSystem.execute(args: ["schema"])
         try await helpSystem.execute(args: ["query"])
         try await helpSystem.execute(args: ["sync"])
-        print("âœ?Help topics test passed")
+        print("âœ“ Help topics test passed")
     }
     
     // Test end-to-end workflow
@@ -290,7 +290,7 @@ public class CLIFullCoverageAcceptanceTests {
         try await schemaCmd.execute(args: generateArgs)
         
         // 5. Test the generated schema by running some queries (simulated)
-        print("âœ?End-to-end workflow test passed")
+        print("âœ“ End-to-end workflow test passed")
     }
     
     // Test error handling
@@ -305,7 +305,7 @@ public class CLIFullCoverageAcceptanceTests {
             try await queryCmd.execute(args: ["select"])  // Missing table argument
             assert(false, message: "Expected error for missing argument")
         } catch {
-            print("âœ?Correctly caught error for missing argument")
+            print("âœ“ Correctly caught error for missing argument")
         }
         
         // Test unknown command error
@@ -313,10 +313,10 @@ public class CLIFullCoverageAcceptanceTests {
             try await queryCmd.execute(args: ["invalidcommand"])
             assert(false, message: "Expected error for unknown command")
         } catch {
-            print("âœ?Correctly caught error for unknown command")
+            print("âœ“ Correctly caught error for unknown command")
         }
         
-        print("âœ?Error handling test passed")
+        print("âœ“ Error handling test passed")
     }
     
     // Test command chaining and complex operations
@@ -356,7 +356,7 @@ public class CLIFullCoverageAcceptanceTests {
         let getArgs = ["get", "--key", "database.poolSize", "--config", "./complex-config.json"]
         try await configCmd.execute(args: getArgs)
         
-        print("âœ?Complex operations test passed")
+        print("âœ“ Complex operations test passed")
     }
     
     // Helper method to create test table

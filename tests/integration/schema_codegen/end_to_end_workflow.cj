@@ -138,7 +138,7 @@ public class SchemaToCodeIntegrationTest {
             message: "Schema to code generation should complete in < \(maxGenerationTime.milliseconds)ms, actual: \(duration.milliseconds)ms"
         )
         
-        print("âœ?End-to-end schema to code workflow integration test passed")
+        print("âœ“ End-to-end schema to code workflow integration test passed")
     }
     
     /// Test schema validation before code generation
@@ -186,7 +186,7 @@ public class SchemaToCodeIntegrationTest {
         // Even if generation proceeds, validation should catch the issue
         self.logger.info("Generated code for invalid schema, but schema validation caught the issue properly")
         
-        print("âœ?Schema validation before generation test passed")
+        print("âœ“ Schema validation before generation test passed")
     }
     
     /// Test code generation for different target languages
@@ -243,7 +243,7 @@ public class SchemaToCodeIntegrationTest {
         // For now, just make sure both have some content
         self.logger.info("Generated code for \(targetLanguages.size) languages completed successfully")
         
-        print("âœ?Multiple language code generation test passed")
+        print("âœ“ Multiple language code generation test passed")
     }
     
     /// Test that generated code has proper validation annotations
@@ -282,7 +282,7 @@ public class SchemaToCodeIntegrationTest {
             message: "Generated code should contain validation annotations or methods"
         )
         
-        print("âœ?Generated code validation annotations test passed")
+        print("âœ“ Generated code validation annotations test passed")
     }
     
     /// Test that generated code includes documentation
@@ -321,7 +321,7 @@ public class SchemaToCodeIntegrationTest {
             message: "Generated code should contain documentation comments"
         )
         
-        print("âœ?Generated code documentation test passed")
+        print("âœ“ Generated code documentation test passed")
     }
     
     /// Test relationship generation in code
@@ -360,7 +360,7 @@ public class SchemaToCodeIntegrationTest {
             message: "Generated code should contain relationship-related elements"
         )
         
-        print("âœ?Relationship generation in code test passed")
+        print("âœ“ Relationship generation in code test passed")
     }
     
     /// Test performance of code generation
@@ -412,12 +412,12 @@ public class SchemaToCodeIntegrationTest {
         } / Int64(max(1, generationResult.generatedFiles.size))
         
         self.logger.info(
-            "Performance test completed: \(complexSchema.entities.size) entities â†?" +
+            "Performance test completed: \(complexSchema.entities.size) entities â†’ " +
             "\(generationResult.generatedFiles.size) files in \(generationTime.milliseconds)ms, " +
             "avg file size: \(avgFileSize) chars"
         )
         
-        print("âœ?Code generation performance test passed")
+        print("âœ“ Code generation performance test passed")
     }
     
     /// Test code generation with different complexity levels
@@ -480,7 +480,7 @@ public class SchemaToCodeIntegrationTest {
         // This is a basic performance expectation
         self.logger.info("Simple schema: \(simpleDuration.milliseconds)ms, Complex schema: \(complexDuration.milliseconds)ms")
         
-        print("âœ?Code generation complexity variations test passed")
+        print("âœ“ Code generation complexity variations test passed")
     }
     
     /// Test error handling during code generation
@@ -507,7 +507,7 @@ public class SchemaToCodeIntegrationTest {
             self.logger.info("Code generation with empty schema threw expected error: \(error)")
         }
         
-        print("âœ?Code generation error handling test passed")
+        print("âœ“ Code generation error handling test passed")
     }
     
     /// Test schema round-trip (generate code, create new schema from it if possible)
@@ -548,7 +548,7 @@ public class SchemaToCodeIntegrationTest {
         
         self.logger.info("Schema round-trip test verified \(originalSchema.entities.size) entities and their fields in generated code")
         
-        print("âœ?Schema round-trip test passed")
+        print("âœ“ Schema round-trip test passed")
     }
     
     // MARK: - Helper Methods

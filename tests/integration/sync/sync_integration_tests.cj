@@ -145,7 +145,7 @@ public class SyncIntegrationTests {
             message: "Records should be identical after full sync"
         )
         
-        self.logger.info("âœ?Full sync integration test passed - \(sourceCount) records synchronized successfully")
+        self.logger.info("âœ“ Full sync integration test passed - \(sourceCount) records synchronized successfully")
     }
     
     /// Test incremental synchronization
@@ -209,7 +209,7 @@ public class SyncIntegrationTests {
             assertTrue(false, message: "Could not find record with id=1 in both databases")
         }
         
-        self.logger.info("âœ?Incremental sync integration test passed - changes synchronized successfully")
+        self.logger.info("âœ“ Incremental sync integration test passed - changes synchronized successfully")
     }
     
     /// Test real-time synchronization (simulated)
@@ -242,7 +242,7 @@ public class SyncIntegrationTests {
             message: "Record counts should be nearly equal after real-time sync (diff: \(countDiff), max allowed: 2)"
         )
         
-        self.logger.info("âœ?Real-time sync integration test passed - near real-time synchronization verified")
+        self.logger.info("âœ“ Real-time sync integration test passed - near real-time synchronization verified")
     }
     
     /// Test sync operation with conflicts
@@ -295,7 +295,7 @@ public class SyncIntegrationTests {
             assertEquals("Conflicting Name in Source", record["name"] as? String)
         }
         
-        self.logger.info("âœ?Sync with conflicts integration test passed - conflicts resolved successfully")
+        self.logger.info("âœ“ Sync with conflicts integration test passed - conflicts resolved successfully")
     }
     
     /// Test performance of sync operations
@@ -344,7 +344,7 @@ public class SyncIntegrationTests {
         
         assertEquals(sourceCount, targetCount, message: "Performance test record counts should match after sync")
         
-        self.logger.info("âœ?Sync performance test passed - \(testRecordCount) records synchronized in \(actualDurationMs)ms (\(throughput.formatted(to: 2)) ops/sec)")
+        self.logger.info("âœ“ Sync performance test passed - \(testRecordCount) records synchronized in \(actualDurationMs)ms (\(throughput.formatted(to: 2)) ops/sec)")
     }
     
     /// Test sync operation with different data types
@@ -428,7 +428,7 @@ public class SyncIntegrationTests {
             }
         }
         
-        self.logger.info("âœ?Sync with different data types test passed")
+        self.logger.info("âœ“ Sync with different data types test passed")
     }
     
     /// Test error handling during sync
@@ -475,7 +475,7 @@ public class SyncIntegrationTests {
             self.logger.info("Sync error was properly thrown as expected: \(error)")
         }
         
-        self.logger.info("âœ?Sync error handling test passed")
+        self.logger.info("âœ“ Sync error handling test passed")
     }
     
     /// Test sync cancellation
@@ -521,7 +521,7 @@ public class SyncIntegrationTests {
         let cancelledOp = try syncManager.getOperation(operationId: operationId)
         assertEquals(.Cancelled, cancelledOp.status, message: "Cancelled operation should have cancelled status")
         
-        self.logger.info("âœ?Sync cancellation test passed")
+        self.logger.info("âœ“ Sync cancellation test passed")
     }
     
     /// Test sync status tracking
@@ -551,7 +551,7 @@ public class SyncIntegrationTests {
         assertTrue(progress.completedRecords >= progress.totalRecords, 
                   message: "Completed records should equal or exceed total records for successful sync")
         
-        self.logger.info("âœ?Sync status tracking test passed")
+        self.logger.info("âœ“ Sync status tracking test passed")
     }
     
     /// Test multiple simultaneous sync operations
@@ -609,7 +609,7 @@ public class SyncIntegrationTests {
             message: "Multiple operations should have high success rate: \(successCount)/\(totalCount) = \(successRate)%"
         )
         
-        self.logger.info("âœ?Multiple simultaneous sync operations test passed - \(successCount)/\(totalCount) ops succeeded (\(successRate.formatted(to: 2))%)")
+        self.logger.info("âœ“ Multiple simultaneous sync operations test passed - \(successCount)/\(totalCount) ops succeeded (\(successRate.formatted(to: 2))%)")
     }
     
     // MARK: - Private Helper Methods

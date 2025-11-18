@@ -27,18 +27,23 @@ public interface ICodeGenerator {
     // 生成数据传输对象
     func generateDTO(schema: Schema, table: Table): String
     
-    // 获取生成器信�?    func getGeneratorInfo(): GeneratorInfo
+    // 获取生成器信息
+    func getGeneratorInfo(): GeneratorInfo
 }
 
-// 生成器信�?public class GeneratorInfo {
-    // 生成器名�?    public var name: String
+// 生成器信息
+public class GeneratorInfo {
+    // 生成器名称
+    public var name: String
     
     // 目标语言
     public var targetLanguage: String
     
-    // 支持的版�?    public var supportedVersions: Array<String>
+    // 支持的版本
+    public var supportedVersions: Array<String>
     
-    // 文件扩展�?    public var fileExtension: String
+    // 文件扩展名
+    public var fileExtension: String
     
     // 模板版本
     public var templateVersion: String
@@ -72,11 +77,13 @@ public class TemplateVariables {
         return self.variables[key]
     }
     
-    // 检查变量是否存�?    public func contains(key: String): Bool {
+    // 检查变量是否存在
+    public func contains(key: String): Bool {
         return self.variables.contains(key)
     }
     
-    // 获取所有变�?    public func getAll(): HashMap<String, Any> {
+    // 获取所有变量
+    public func getAll(): HashMap<String, Any> {
         return self.variables.clone()
     }
     
@@ -111,7 +118,8 @@ public class TemplateEngine {
                 break
             }
             
-            // 添加开始标记前的内�?            result.append(template.substring(currentPosition, startPos))
+            // 添加开始标记前的内容
+            result.append(template.substring(currentPosition, startPos))
             
             let endPos = template.indexOf("}}", startPosition: startPos)
             if endPos == -1 {
@@ -119,7 +127,8 @@ public class TemplateEngine {
                 break
             }
             
-            // 提取变量�?            let variableName = template.substring(startPos + 2, endPos).trim()
+            // 提取变量名
+            let variableName = template.substring(startPos + 2, endPos).trim()
             
             // 替换变量
             if let value = variables.get(key: variableName) {
@@ -156,7 +165,8 @@ public class TemplateEngine {
 
 // 代码生成结果
 public class CodeGenerationResult {
-    // 生成的文�?    public var generatedFiles: Array<GeneratedFile>
+    // 生成的文件
+    public var generatedFiles: Array<GeneratedFile>
     
     // 错误信息
     public var errors: Array<String>
@@ -170,7 +180,8 @@ public class CodeGenerationResult {
         self.warnings = Array<String>()
     }
     
-    // 添加生成的文�?    public func addGeneratedFile(file: GeneratedFile) {
+    // 添加生成的文件
+    public func addGeneratedFile(file: GeneratedFile) {
         self.generatedFiles.append(file)
     }
     
@@ -199,7 +210,8 @@ public class CodeGenerationResult {
     }
 }
 
-// 生成的文�?public class GeneratedFile {
+// 生成的文件
+public class GeneratedFile {
     // 文件路径
     public var path: String
     
@@ -365,11 +377,13 @@ public class CodeGenerationEngine {
         self.config = config
     }
     
-    // 注册生成�?    public func registerGenerator(language: String, generator: ICodeGenerator) {
+    // 注册生成器
+    public func registerGenerator(language: String, generator: ICodeGenerator) {
         self.generators[language] = generator
     }
     
-    // 获取生成�?    public func getGenerator(language: String): ICodeGenerator? {
+    // 获取生成器
+    public func getGenerator(language: String): ICodeGenerator? {
         return self.generators[language]
     }
     
@@ -441,7 +455,8 @@ public class CodeGenerationEngine {
         return result
     }
     
-    // 获取文件�?    private func getFileName(table: Table, suffix: String, extension: String): String {
+    // 获取文件名
+    private func getFileName(table: Table, suffix: String, extension: String): String {
         let tableName = self.config.namingConvention.convert(text: table.name)
         return "\(tableName)\(suffix).\(extension)"
     }
@@ -473,14 +488,17 @@ public interface ICodeGenPlugin {
     // 插件描述
     func getDescription(): String
     
-    // 初始化插�?    func initialize(engine: CodeGenerationEngine)
+    // 初始化插件
+    func initialize(engine: CodeGenerationEngine)
     
     // 清理插件
     func cleanup()
 }
 
-// 插件管理�?public class PluginManager {
-    // 注册的插�?    private var plugins: HashMap<String, ICodeGenPlugin>
+// 插件管理器
+public class PluginManager {
+    // 注册的插件
+    private var plugins: HashMap<String, ICodeGenPlugin>
     
     public init() {
         self.plugins = HashMap<String, ICodeGenPlugin>()
@@ -496,13 +514,15 @@ public interface ICodeGenPlugin {
         return self.plugins[name]
     }
     
-    // 初始化所有插�?    public func initializeAll(engine: CodeGenerationEngine) {
+    // 初始化所有插件
+    public func initializeAll(engine: CodeGenerationEngine) {
         for plugin in self.plugins.values {
             plugin.initialize(engine: engine)
         }
     }
     
-    // 清理所有插�?    public func cleanupAll() {
+    // 清理所有插件
+    public func cleanupAll() {
         for plugin in self.plugins.values {
             plugin.cleanup()
         }

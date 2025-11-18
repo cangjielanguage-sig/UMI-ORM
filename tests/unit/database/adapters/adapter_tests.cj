@@ -129,7 +129,7 @@ public class DatabaseAdapterUnitTests {
         let version = mysqlAdapter.getVersion()
         assertFalse(version.isEmpty(), message: "MySQL adapter should return a version")
         
-        print("âœ?MySQL adapter test passed")
+        print("âœ“ MySQL adapter test passed")
     }
     
     /// Test PostgreSQL adapter
@@ -147,7 +147,7 @@ public class DatabaseAdapterUnitTests {
         let version = pgAdapter.getVersion()
         assertFalse(version.isEmpty(), message: "PostgreSQL adapter should return a version")
         
-        print("âœ?PostgreSQL adapter test passed")
+        print("âœ“ PostgreSQL adapter test passed")
     }
     
     /// Test SQLite adapter
@@ -165,7 +165,7 @@ public class DatabaseAdapterUnitTests {
         let version = sqliteAdapter.getVersion()
         assertFalse(version.isEmpty(), message: "SQLite adapter should return a version")
         
-        print("âœ?SQLite adapter test passed")
+        print("âœ“ SQLite adapter test passed")
     }
     
     /// Test Oracle adapter
@@ -182,7 +182,7 @@ public class DatabaseAdapterUnitTests {
         let version = oracleAdapter.getVersion()
         assertFalse(version.isEmpty(), message: "Oracle adapter should return a version")
         
-        print("âœ?Oracle adapter test passed")
+        print("âœ“ Oracle adapter test passed")
     }
     
     /// Test MSSQL adapter
@@ -199,7 +199,7 @@ public class DatabaseAdapterUnitTests {
         let version = mssqlAdapter.getVersion()
         assertFalse(version.isEmpty(), message: "MSSQL adapter should return a version")
         
-        print("âœ?MSSQL adapter test passed")
+        print("âœ“ MSSQL adapter test passed")
     }
     
     /// Test MongoDB adapter
@@ -216,7 +216,7 @@ public class DatabaseAdapterUnitTests {
         let version = mongoAdapter.getVersion()
         assertFalse(version.isEmpty(), message: "MongoDB adapter should return a version")
         
-        print("âœ?MongoDB adapter test passed")
+        print("âœ“ MongoDB adapter test passed")
     }
     
     /// Test adapter configuration interface
@@ -250,7 +250,7 @@ public class DatabaseAdapterUnitTests {
             }
         }
         
-        print("âœ?Adapter configuration interface test passed")
+        print("âœ“ Adapter configuration interface test passed")
     }
     
     /// Test adapter connection methods
@@ -280,7 +280,7 @@ public class DatabaseAdapterUnitTests {
             assertTrue(dbType != None, message: "Adapter should return a valid database type")
         }
         
-        print("âœ?Adapter connection interface test passed")
+        print("âœ“ Adapter connection interface test passed")
     }
     
     /// Test query building compatibility
@@ -328,7 +328,7 @@ public class DatabaseAdapterUnitTests {
             }
         }
         
-        print("âœ?Adapter query compatibility test passed")
+        print("âœ“ Adapter query compatibility test passed")
     }
     
     /// Test that all adapters have proper error handling
@@ -358,7 +358,7 @@ public class DatabaseAdapterUnitTests {
             assertTrue(validation.isValid, message: "Test configuration should be valid for \(dbType!)") 
         }
         
-        print("âœ?Adapter error handling test passed")
+        print("âœ“ Adapter error handling test passed")
     }
     
     /// Test adapter features matrix
@@ -385,7 +385,7 @@ public class DatabaseAdapterUnitTests {
             assertTrue(capabilities.supportsJSON != None, message: "\(name) adapter should specify JSON support")
         }
         
-        print("âœ?Adapter features matrix test passed")
+        print("âœ“ Adapter features matrix test passed")
     }
     
     /// Test that adapters implement proper resource cleanup
@@ -419,7 +419,7 @@ public class DatabaseAdapterUnitTests {
         // Explicitly clear the adapters array
         adapters = []
         
-        print("âœ?Adapter resource cleanup test passed")
+        print("âœ“ Adapter resource cleanup test passed")
     }
     
     /// Test adapter interface compliance
@@ -451,7 +451,7 @@ public class DatabaseAdapterUnitTests {
             // but we can at least verify the methods exist and are callable
         }
         
-        print("âœ?Adapter interface compliance test passed")
+        print("âœ“ Adapter interface compliance test passed")
     }
     
     /// Test adapter configuration validation
@@ -487,7 +487,7 @@ public class DatabaseAdapterUnitTests {
             assertTrue(invalidValidation.errors.size >= 2, message: "Invalid configuration should have at least 2 errors")
         }
         
-        print("âœ?Adapter configuration validation test passed")
+        print("âœ“ Adapter configuration validation test passed")
     }
     
     // MARK: - Helper Methods

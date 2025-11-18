@@ -41,9 +41,9 @@ public class SchemaCodeGenQuickstart {
         let validation = try self.schemaManager!.validate(schema: userSchema)
         
         if validation.isValid {
-            self.logger.info("‚ú?Schema validation passed - \(validation.warnings.size) warnings, \(validation.errors.size) errors")
+            self.logger.info("‚úì Schema validation passed - \(validation.warnings.size) warnings, \(validation.errors.size) errors")
         } else {
-            self.logger.error("‚ú?Schema validation failed: \(validation.errors.joined(separator: ", "))")
+            self.logger.error("‚úó Schema validation failed: \(validation.errors.joined(separator: ", "))")
             throw QuickstartError.schemaValidationFailed(errors: validation.errors)
         }
         
@@ -63,9 +63,9 @@ public class SchemaCodeGenQuickstart {
         )
         
         if generationResult.success {
-            self.logger.info("‚ú?Code generation successful - \(generationResult.generatedFiles.size) files generated")
+            self.logger.info("‚úì Code generation successful - \(generationResult.generatedFiles.size) files generated")
         } else {
-            self.logger.error("‚ú?Code generation failed: \(generationResult.errors.joined(separator: ", "))")
+            self.logger.error("‚úó Code generation failed: \(generationResult.errors.joined(separator: ", "))")
             throw QuickstartError.codeGenerationFailed(errors: generationResult.errors)
         }
         
@@ -77,7 +77,7 @@ public class SchemaCodeGenQuickstart {
         self.logger.info("Step 5: Using generated code for database operations")
         try await self.runDatabaseOperations(userSchema: userSchema)
         
-        self.logger.info("‚ú?Quickstart completed successfully!")
+        self.logger.info("‚úÖ Quickstart completed successfully!")
     }
     
     /// Define the User schema
@@ -620,20 +620,20 @@ public func runQuickstartExample() async throws {
         let validation = try await quickstart.validateQuickstart()
         
         if validation.isValid {
-            print("‚ú?UMI-ORM Quickstart completed successfully!")
+            print("‚úÖ UMI-ORM Quickstart completed successfully!")
             
             if validation.hasWarnings() {
                 print("‚ö†Ô∏è  Warnings: \(validation.getWarningSummary())")
             }
             
             if validation.hasErrors() {
-                print("‚ù?Errors: \(validation.getErrorSummary())")
+                print("‚ùå Errors: \(validation.getErrorSummary())")
             }
         } else {
-            print("‚ù?Quickstart validation failed: \(validation.getErrorSummary())")
+            print("‚ùå Quickstart validation failed: \(validation.getErrorSummary())")
         }
     } catch error {
-        print("‚ù?Quickstart execution failed: \(error)")
+        print("‚ùå Quickstart execution failed: \(error)")
         throw error
     }
 }

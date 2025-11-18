@@ -138,20 +138,20 @@ public class AdminCommands {
                     throw CLIError.missingArgument(argument: "key and value")
                 }
                 try await setConfigValue(key: key!, value: value!, configFile: configFile)
-                print("âœ?Configuration updated: \(key!) = \(value!)")
+                print("âœ“ Configuration updated: \(key!) = \(value!)")
             }
             case "validate" => {
                 let config = try self.configManager.loadConfig()
                 let isValid = validateConfig(config: config)
                 if isValid {
-                    print("âœ?Configuration is valid")
+                    print("âœ“ Configuration is valid")
                 } else {
-                    print("âœ?Configuration validation failed")
+                    print("âœ— Configuration validation failed")
                 }
             }
             case "reset" => {
                 try await resetConfig(configFile: configFile)
-                print("âœ?Configuration reset to default values")
+                print("âœ“ Configuration reset to default values")
             }
             case _ => {
                 print("Unknown config action: \(action)")
@@ -256,22 +256,22 @@ public class AdminCommands {
 
         // Check database connectivity
         let dbHealth = await checkDatabaseHealth()
-        healthChecks.append("Database: \(dbHealth ? 'âœ?OK' : 'âœ?FAILED')")
+        healthChecks.append("Database: \(dbHealth ? 'âœ“ OK' : 'âœ— FAILED')")
         if !dbHealth { overallHealth = false }
 
         // Check configuration
         let configHealth = checkConfigHealth()
-        healthChecks.append("Configuration: \(configHealth ? 'âœ?OK' : 'âœ?FAILED')")
+        healthChecks.append("Configuration: \(configHealth ? 'âœ“ OK' : 'âœ— FAILED')")
         if !configHealth { overallHealth = false }
 
         // Check schema validation
         let schemaHealth = await checkSchemaHealth()
-        healthChecks.append("Schema: \(schemaHealth ? 'âœ?OK' : 'âœ?FAILED')")
+        healthChecks.append("Schema: \(schemaHealth ? 'âœ“ OK' : 'âœ— FAILED')")
         if !schemaHealth { overallHealth = false }
 
         // Check basic operations
         let basicOpsHealth = await checkBasicOperations()
-        healthChecks.append("Basic Operations: \(basicOpsHealth ? 'âœ?OK' : 'âœ?FAILED')")
+        healthChecks.append("Basic Operations: \(basicOpsHealth ? 'âœ“ OK' : 'âœ— FAILED')")
         if !basicOpsHealth { overallHealth = false }
 
         // Print health summary
@@ -281,9 +281,9 @@ public class AdminCommands {
         }
 
         if overallHealth {
-            print("\nâœ?System is healthy")
+            print("\nâœ“ System is healthy")
         } else {
-            print("\nâœ?System has health issues")
+            print("\nâœ— System has health issues")
         }
 
         if detailed {
@@ -334,7 +334,7 @@ public class AdminCommands {
             }
             case "clear", "flush" => {
                 client.clearCache()
-                print("âœ?All caches cleared")
+                print("âœ“ All caches cleared")
             }
             case _ => {
                 print("Unknown cache action: \(action)")
@@ -384,11 +384,11 @@ public class AdminCommands {
             }
             case "clear", "flush" => {
                 try await clearLogs(file: logFile)
-                print("âœ?Logs cleared")
+                print("âœ“ Logs cleared")
             }
             case "rotate" => {
                 try await rotateLogs(file: logFile)
-                print("âœ?Logs rotated")
+                print("âœ“ Logs rotated")
             }
             case _ => {
                 print("Unknown log action: \(action)")
@@ -495,7 +495,7 @@ public class AdminCommands {
                     print("Dry run - would run migrations")
                 } else {
                     try await runMigrations(path: migrationPath, toVersion: version)
-                    print("âœ?Migrations applied")
+                    print("âœ“ Migrations applied")
                 }
             }
             case "down", "rollback" => {
@@ -503,14 +503,14 @@ public class AdminCommands {
                     print("Dry run - would rollback migrations")
                 } else {
                     try await rollbackMigrations(path: migrationPath, toVersion: version)
-                    print("âœ?Migrations rolled back")
+                    print("âœ“ Migrations rolled back")
                 }
             }
             case "status", "check", "list" => {
                 let migrations = try await checkMigrationStatus(path: migrationPath)
                 print("Migration Status:")
                 for migration in migrations {
-                    let status = migration.applied ? "âœ? : "â—?
+                    let status = migration.applied ? "âœ“" : "â—‹"
                     print("  \(status) \(migration.name) - \(migration.version)")
                 }
             }
@@ -519,7 +519,7 @@ public class AdminCommands {
                     throw CLIError.missingArgument(argument: "version for new migration")
                 }
                 try await createMigration(path: migrationPath, version: version!)
-                print("âœ?Migration created: \(version!)")
+                print("âœ“ Migration created: \(version!)")
             }
             case _ => {
                 print("Unknown migration action: \(action)")
@@ -574,7 +574,7 @@ public class AdminCommands {
             compress: compress
         )
 
-        print("âœ?Backup created: \(backupFile)")
+        print("âœ“ Backup created: \(backupFile)")
     }
 
     // Handle restore command
@@ -615,7 +615,7 @@ public class AdminCommands {
             print("Dry run - would restore from: \(backupFile!)")
         } else {
             try await restoreFromBackup(file: backupFile!, database: databaseName ?? "default")
-            print("âœ?Database restored from: \(backupFile!)")
+            print("âœ“ Database restored from: \(backupFile!)")
         }
     }
 
@@ -643,7 +643,7 @@ public class AdminCommands {
 
         let cleanDir = try await performCleanup(type: cleanupType, olderThanDays: olderThanDays)
         
-        print("âœ?Cleanup completed")
+        print("âœ“ Cleanup completed")
         print("  Type: \(cleanupType)")
         print("  Files processed: \(cleanDir.filesProcessed)")
         print("  Files removed: \(cleanDir.filesRemoved)")

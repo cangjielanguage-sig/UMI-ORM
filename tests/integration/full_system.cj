@@ -5,23 +5,23 @@
  * the entire system works as expected in an integrated environment.
  */
 
-package umi_orm.tests.integration.full_system
+package umi.orm.tests.integration.full_system
 
 import std.collections.*
 import std.string.*
 import std.convert.*
 import std.time.*
 import std.unittest.*
-import umi_orm.core.*
-import umi_orm.core.database.*
-import umi_orm.core.schema.*
-import umi_orm.core.query.*
-import umi_orm.core.sync.*
-import umi_orm.core.orm.*
-import umi_orm.core.generator.*
-import umi_orm.core.security.*
-import umi_orm.core.api.*
-import umi_orm.utils.*
+import umi.orm.core.*
+import umi.orm.core.database.*
+import umi.orm.core.schema.*
+import umi.orm.core.query.*
+import umi.orm.core.sync.*
+import umi.orm.core.orm.*
+import umi.orm.core.generator.*
+import umi.orm.core.security.*
+import umi.orm.core.api.*
+import umi.orm.utils.*
 
 @TestClass
 public class FullSystemIntegrationTests {
