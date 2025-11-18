@@ -5,13 +5,13 @@
  * conflicts detected during data synchronization operations.
  */
 
-package umi_orm.core.sync
+package umi.orm.core.sync
 
 import std.collections.*
 import std.string.*
 import std.convert.*
 import std.time.*
-import umi_orm.core.*
+import umi.orm.core.*
 
 /// Conflict Severity
 /// Represents the severity of conflicts detected during synchronization

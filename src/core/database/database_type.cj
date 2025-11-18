@@ -1,7 +1,7 @@
-package umi_orm.core.database
+package umi.orm.core.database
 
-import umi_orm.core.*
-import umi_orm.utils.*
+import umi.orm.core.*
+import umi.orm.utils.*
 import std.time.*
 import std.collections.*
 import std.convert.*
@@ -363,7 +363,7 @@ public class PostgreSQLConfig : DatabaseConfig {
         username: String = "postgres",
         password: String = "",
         schema: String = "public",
-        applicationName: String = "umi_orm",
+        applicationName: String = "umi.orm",
         sslMode: SslMode = SslMode.Prefer,
         binaryMessages: Bool = true,
         preparedStatementCacheQueries: Int32 = 256,

@@ -5,16 +5,16 @@
  * to enhance predictability and improve AI code generation quality.
  */
 
-package umi_orm.api.types
+package umi.orm.api.types
 
 import std.collections.*
 import std.string.*
 import std.convert.*
 import std.time.*
-import umi_orm.core.*
-import umi_orm.core.database.*
-import umi_orm.core.schema.*
-import umi_orm.core.sync.*
+import umi.orm.core.*
+import umi.orm.core.database.*
+import umi.orm.core.schema.*
+import umi.orm.core.sync.*
 
 // MARK: - Core Type Definitions
 

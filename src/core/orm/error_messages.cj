@@ -5,17 +5,17 @@
  * appropriate error messages based on the current locale (Chinese or English).
  */
 
-package umi_orm.i18n
+package umi.orm.i18n
 
 import std.collections.*
 import std.string.*
 import std.convert.*
 import std.time.*
 import std.json.*
-import umi_orm.core.*
-import umi_orm.core.database.*
-import umi_orm.core.schema.*
-import umi_orm.utils.*
+import umi.orm.core.*
+import umi.orm.core.database.*
+import umi.orm.core.schema.*
+import umi.orm.utils.*
 
 /// Locale-Aware Error Message Interface
 public interface LocaleAwareErrorMessage {
@@ -335,45 +335,45 @@ public class ErrorMessageLocalizer : LocaleAwareErrorMessage {
     private func initializeErrorTranslations() {
         // Chinese translations
         var zhTranslations = HashMap<String, String>()
-        zhTranslations["database.connection_failed"] = "数据库连接失败"
-        zhTranslations["database.query_timeout"] = "查询超时 - 查询在 $(duration) 毫秒后仍未完成"
-        zhTranslations["database.constraint_violation"] = "约束违反 - $(constraint) 约束被违反"
+        zhTranslations["database.connection_failed"] = "数据库连接失�?
+        zhTranslations["database.query_timeout"] = "查询超时 - 查询�?$(duration) 毫秒后仍未完�?
+        zhTranslations["database.constraint_violation"] = "约束违反 - $(constraint) 约束被违�?
         zhTranslations["database.transaction_failed"] = "事务执行失败"
-        zhTranslations["database.data_integrity_error"] = "数据完整性错误 - $(details)"
-        zhTranslations["database.deadlock_detected"] = "数据库死锁检测到 - 请重试操作"
-        zhTranslations["database.network_error"] = "数据库网络错误 - 检查网络连接和防火墙设置"
-        zhTranslations["database.serialization_error"] = "数据序列化错误 - $(details)"
+        zhTranslations["database.data_integrity_error"] = "数据完整性错�?- $(details)"
+        zhTranslations["database.deadlock_detected"] = "数据库死锁检测到 - 请重试操�?
+        zhTranslations["database.network_error"] = "数据库网络错�?- 检查网络连接和防火墙设�?
+        zhTranslations["database.serialization_error"] = "数据序列化错�?- $(details)"
         
-        zhTranslations["validation.required_field_missing"] = "必填字段缺失 - '$(field)' 字段是必需的"
-        zhTranslations["validation.invalid_format"] = "无效格式 - '$(field)' 字段格式不符合要求: $(expected_format)"
-        zhTranslations["validation.length_exceeded"] = "字段长度超出限制 - '$(field)' 字段最多允许 $(max_length) 个字符，但提供了 $(actual_length) 个"
-        zhTranslations["validation.length_below_minimum"] = "字段长度不足 - '$(field)' 字段至少需要 $(min_length) 个字符，但只提供了 $(actual_length) 个"
-        zhTranslations["validation.value_out_of_range"] = "值超出范围 - '$(field)' 字段的值必须在 $(min_value) 到 $(max_value) 之间"
-        zhTranslations["validation.invalid_type"] = "无效类型 - '$(field)' 字段需要 $(expected_type) 类型，但收到了 $(actual_type) 类型"
-        zhTranslations["validation.unique_constraint_violation"] = "唯一性约束违反 - '$(field)' 字段的值 '$(value)' 已存在"
-        zhTranslations["validation.foreign_key_constraint_violation"] = "外键约束违反 - '$(field)' 字段引用的 '$(referenced_value)' 在 $(referenced_table) 表中不存在"
+        zhTranslations["validation.required_field_missing"] = "必填字段缺失 - '$(field)' 字段是必需�?
+        zhTranslations["validation.invalid_format"] = "无效格式 - '$(field)' 字段格式不符合要�? $(expected_format)"
+        zhTranslations["validation.length_exceeded"] = "字段长度超出限制 - '$(field)' 字段最多允�?$(max_length) 个字符，但提供了 $(actual_length) �?
+        zhTranslations["validation.length_below_minimum"] = "字段长度不足 - '$(field)' 字段至少需�?$(min_length) 个字符，但只提供�?$(actual_length) �?
+        zhTranslations["validation.value_out_of_range"] = "值超出范�?- '$(field)' 字段的值必须在 $(min_value) �?$(max_value) 之间"
+        zhTranslations["validation.invalid_type"] = "无效类型 - '$(field)' 字段需�?$(expected_type) 类型，但收到�?$(actual_type) 类型"
+        zhTranslations["validation.unique_constraint_violation"] = "唯一性约束违�?- '$(field)' 字段的�?'$(value)' 已存�?
+        zhTranslations["validation.foreign_key_constraint_violation"] = "外键约束违反 - '$(field)' 字段引用�?'$(referenced_value)' �?$(referenced_table) 表中不存�?
         
-        zhTranslations["sync.latency_exceeded"] = "同步延迟超标 - 操作耗时 $(actual_duration) 毫秒，超过了 $(target_duration) 毫秒的目标"
-        zhTranslations["sync.data_conflict"] = "数据同步冲突 - 在 '$(field)' 字段上检测到冲突，源: $(source_value)，目标: $(target_value)"
-        zhTranslations["sync.connection_lost"] = "同步连接丢失 - 无法连接到 $(target_endpoint)"
+        zhTranslations["sync.latency_exceeded"] = "同步延迟超标 - 操作耗时 $(actual_duration) 毫秒，超过了 $(target_duration) 毫秒的目�?
+        zhTranslations["sync.data_conflict"] = "数据同步冲突 - �?'$(field)' 字段上检测到冲突，源: $(source_value)，目�? $(target_value)"
+        zhTranslations["sync.connection_lost"] = "同步连接丢失 - 无法连接�?$(target_endpoint)"
         zhTranslations["sync.resource_exhausted"] = "同步资源耗尽 - $(resource_type) 资源不足"
         zhTranslations["sync.performance_degradation"] = "同步性能下降 - 性能比基线降低了 $(degradation_percent)%"
-        zhTranslations["sync.consistency_error"] = "同步一致性错误 - 数据在各节点之间不一致"
-        zhTranslations["sync.network_resilience_error"] = "网络弹性错误 - 网络问题导致同步失败，已尝试恢复"
+        zhTranslations["sync.consistency_error"] = "同步一致性错�?- 数据在各节点之间不一�?
+        zhTranslations["sync.network_resilience_error"] = "网络弹性错�?- 网络问题导致同步失败，已尝试恢复"
         
-        zhTranslations["security.authentication_failed"] = "身份验证失败 - 无法验证提供的凭据"
+        zhTranslations["security.authentication_failed"] = "身份验证失败 - 无法验证提供的凭�?
         zhTranslations["security.authorization_failed"] = "授权失败 - 您没有权限执行此操作"
-        zhTranslations["security.token_expired"] = "令牌已过期 - 请获取新的认证令牌"
-        zhTranslations["security.token_invalid"] = "令牌无效 - 提供的认证令牌无法验证"
-        zhTranslations["security.insufficient_permissions"] = "权限不足 - 您需要 $(required_permission) 权限才能执行此操作"
-        zhTranslations["security.account_locked"] = "账户被锁定 - 账户暂时被锁定直到 $(unlock_time)"
-        zhTranslations["security.invalid_credentials"] = "无效凭据 - 用户名或密码不正确"
-        zhTranslations["security.account_inactive"] = "账户未激活 - 请联系管理员激活您的账户"
+        zhTranslations["security.token_expired"] = "令牌已过�?- 请获取新的认证令�?
+        zhTranslations["security.token_invalid"] = "令牌无效 - 提供的认证令牌无法验�?
+        zhTranslations["security.insufficient_permissions"] = "权限不足 - 您需�?$(required_permission) 权限才能执行此操�?
+        zhTranslations["security.account_locked"] = "账户被锁�?- 账户暂时被锁定直�?$(unlock_time)"
+        zhTranslations["security.invalid_credentials"] = "无效凭据 - 用户名或密码不正�?
+        zhTranslations["security.account_inactive"] = "账户未激�?- 请联系管理员激活您的账�?
         
         zhTranslations["generic_error_template"] = "发生错误"
         zhTranslations["unknown_error"] = "未知错误"
         zhTranslations["operation_failed"] = "操作失败"
-        zhTranslations["try_again_later"] = "请稍后重试"
+        zhTranslations["try_again_later"] = "请稍后重�?
         
         self.errorTranslations["zh-CN"] = zhTranslations
         self.errorTranslations["zh"] = zhTranslations  // Language fallback
@@ -756,13 +756,13 @@ public class ErrorMessageUtils {
         var mappings = HashMap<String, String>()
         
         if localeCode.contains("zh") {
-            mappings["username"] = "用户名"
+            mappings["username"] = "用户�?
             mappings["email"] = "邮箱"
             mappings["password"] = "密码"
             mappings["name"] = "姓名"
             mappings["age"] = "年龄"
             mappings["id"] = "ID"
-            mappings["value"] = "值"
+            mappings["value"] = "�?
             mappings["field"] = "字段"
             mappings["required"] = "必填"
             mappings["length"] = "长度"

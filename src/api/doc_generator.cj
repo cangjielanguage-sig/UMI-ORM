@@ -6,18 +6,18 @@
  * and understanding of the API structure.
  */
 
-package umi_orm.api.doc_generator
+package umi.orm.api.doc_generator
 
 import std.collections.*
 import std.string.*
 import std.convert.*
 import std.time.*
 import std.json.*
-import umi_orm.core.*
-import umi_orm.core.database.*
-import umi_orm.core.schema.*
-import umi_orm.core.query.*
-import umi_orm.utils.*
+import umi.orm.core.*
+import umi.orm.core.database.*
+import umi.orm.core.schema.*
+import umi.orm.core.query.*
+import umi.orm.utils.*
 
 /// Documentation Format for AI Consumption
 public enum DocumentationFormat {
@@ -1219,7 +1219,7 @@ public class ApiDocumentationGenerator : DocumentationGenerator {
     private func generateProtobufDocumentation(components: Array<DocumentationComponent>, config: DocumentationConfig) -> String {
         var proto = "// Auto-generated protobuf schema for UMI-ORM\n"
         proto += "syntax = \"proto3\";\n\n"
-        proto += "package umi_orm_api;\n\n"
+        proto += "package umi.orm_api;\n\n"
         
         // Add models as messages
         let models = components.filter { $0.type == .Model }

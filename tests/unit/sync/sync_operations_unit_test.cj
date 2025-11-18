@@ -5,16 +5,16 @@
  * functionality and performance of the synchronization system.
  */
 
-package umi_orm.tests.unit.sync
+package umi.orm.tests.unit.sync
 
 import std.collections.*
 import std.string.*
 import std.convert.*
 import std.time.*
 import std.unittest.*
-import umi_orm.core.*
-import umi_orm.core.sync.*
-import umi_orm.core.database.*
+import umi.orm.core.*
+import umi.orm.core.sync.*
+import umi.orm.core.database.*
 
 /// Sync Operations Unit Tests
 @TestClass

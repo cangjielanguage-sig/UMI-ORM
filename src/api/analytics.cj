@@ -5,15 +5,15 @@
  * and provide insights for improving the AI-friendliness of the API.
  */
 
-package umi_orm.api.analytics
+package umi.orm.api.analytics
 
 import std.collections.*
 import std.string.*
 import std.convert.*
 import std.time.*
-import umi_orm.core.*
-import umi_orm.core.database.*
-import umi_orm.utils.*
+import umi.orm.core.*
+import umi.orm.core.database.*
+import umi.orm.utils.*
 
 /// API Usage Event
 public class ApiUsageEvent {

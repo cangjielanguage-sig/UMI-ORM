@@ -1,6 +1,6 @@
-package umi_orm.core
+package umi.orm.core
 
-import umi_orm.utils.*
+import umi.orm.utils.*
 import std.time.*
 import std.collections.*
 

@@ -5,12 +5,12 @@
  * Contains translations for error messages, success messages, and UI elements.
  */
 
-package umi_orm.i18n.en_US
+package umi.orm.i18n.en_US
 
 import std.collections.*
 import std.string.*
 import std.convert.*
-import umi_orm.i18n.*
+import umi.orm.i18n.*
 
 /// English Localization Resources for User-Facing Messages
 public class EnUsLocalizationResources {

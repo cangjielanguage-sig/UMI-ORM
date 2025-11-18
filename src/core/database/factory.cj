@@ -5,14 +5,14 @@
  * appropriate adapters based on database type configuration.
  */
 
-package umi_orm.core.database
+package umi.orm.core.database
 
 import std.collections.*
 import std.string.*
 import std.convert.*
 import std.time.*
-import umi_orm.core.*
-import umi_orm.core.schema.*
+import umi.orm.core.*
+import umi.orm.core.schema.*
 
 /// Database Adapter Factory Interface
 public interface DatabaseAdapterFactory {

@@ -5,17 +5,17 @@
  * language detection and localization support with Chinese and English resources.
  */
 
-package umi_orm.i18n
+package umi.orm.i18n
 
 import std.collections.*
 import std.string.*
 import std.convert.*
 import std.time.*
 import std.json.*
-import umi_orm.core.*
-import umi_orm.core.database.*
-import umi_orm.core.schema.*
-import umi_orm.utils.*
+import umi.orm.core.*
+import umi.orm.core.database.*
+import umi.orm.core.schema.*
+import umi.orm.utils.*
 
 /// Supported Languages
 public enum SupportedLanguage {
@@ -424,7 +424,7 @@ public class I18nManager : I18nManagerProtocol {
         let pattern = if options.localeAware {
             switch locale.language {
                 case .ChineseCN:
-                    return date.format("yyyy年MM月dd日 HH:mm:ss")
+                    return date.format("yyyy年MM月dd�?HH:mm:ss")
                 case .EnglishUS:
                     return date.format(options.formatPattern)
                 case .Custom(_):
@@ -491,18 +491,18 @@ public class I18nManager : I18nManagerProtocol {
         
         // Set up Chinese translations
         var zhTranslations = HashMap<String, String>()
-        zhTranslations["error.connection_failed"] = "数据库连接失败"
+        zhTranslations["error.connection_failed"] = "数据库连接失�?
         zhTranslations["error.query_timeout"] = "查询执行超时，超过\(0)毫秒"
         zhTranslations["error.validation_failed"] = "字段验证失败: \(0)"
         zhTranslations["success.operation_completed"] = "操作成功完成"
-        zhTranslations["info.sync_started"] = "开始同步操作: \(0)"
+        zhTranslations["info.sync_started"] = "开始同步操�? \(0)"
         zhTranslations["warning.high_latency"] = "操作延迟较高: \(0)毫秒，超过目标\(1)毫秒"
         zhTranslations["error.constraint_violation"] = "约束违规: \(0)"
         zhTranslations["error.data_type_mismatch"] = "数据类型不匹配，字段\(0): 期望\(1)，得到\(2)"
-        zhTranslations["error.resource_not_found"] = "资源未找到: \(0)"
-        zhTranslations["success.sync_completed"] = "同步操作完成，耗时\(0)毫秒，处理了\(1)条记录"
-        zhTranslations["info.generating_code"] = "正在为实体生成代码: \(0)"
-        zhTranslations["success.code_generated"] = "成功为\(0)个实体生成代码"
+        zhTranslations["error.resource_not_found"] = "资源未找�? \(0)"
+        zhTranslations["success.sync_completed"] = "同步操作完成，耗时\(0)毫秒，处理了\(1)条记�?
+        zhTranslations["info.generating_code"] = "正在为实体生成代�? \(0)"
+        zhTranslations["success.code_generated"] = "成功为\(0)个实体生成代�?
         zhTranslations["error.code_generation_failed"] = "代码生成失败: \(0)"
         zhTranslations["message.confirm_delete"] = "确定要删除\(0)吗？"
         zhTranslations["info.searching_for"] = "搜索匹配记录: \(0)"

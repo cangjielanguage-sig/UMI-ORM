@@ -5,18 +5,18 @@
  * when latency exceeds the 500ms target, as specified in the requirements.
  */
 
-package umi_orm.monitoring
+package umi.orm.monitoring
 
 import std.collections.*
 import std.string.*
 import std.convert.*
 import std.time.*
 import std.json.*
-import umi_orm.core.*
-import umi_orm.core.database.*
-import umi_orm.core.sync.*
-import umi_orm.core.schema.*
-import umi_orm.utils.*
+import umi.orm.core.*
+import umi.orm.core.database.*
+import umi.orm.core.sync.*
+import umi.orm.core.schema.*
+import umi.orm.utils.*
 
 /// Alert Level
 public enum AlertLevel {
@@ -867,15 +867,15 @@ extension AlertLevel {
  * This file implements continuous sync performance reporting for monitoring.
  */
 
-package umi_orm.monitoring.performance
+package umi.orm.monitoring.performance
 
 import std.collections.*
 import std.string.*
 import std.time.*
 import std.json.*
-import umi_orm.core.*
-import umi_orm.core.sync.*
-import umi_orm.utils.*
+import umi.orm.core.*
+import umi.orm.core.sync.*
+import umi.orm.utils.*
 
 /// Performance Report
 public class PerformanceReport {

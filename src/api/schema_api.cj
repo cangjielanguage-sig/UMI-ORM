@@ -6,18 +6,18 @@
  * standardized formats.
  */
 
-package umi_orm.api.schema
+package umi.orm.api.schema
 
 import std.collections.*
 import std.string.*
 import std.convert.*
 import std.time.*
 import std.json.*
-import umi_orm.core.*
-import umi_orm.core.database.*
-import umi_orm.core.schema.*
-import umi_orm.core.query.*
-import umi_orm.utils.*
+import umi.orm.core.*
+import umi.orm.core.database.*
+import umi.orm.core.schema.*
+import umi.orm.core.query.*
+import umi.orm.utils.*
 
 /// Schema Entity Definition
 public class SchemaEntity {
@@ -913,7 +913,7 @@ public class SchemaApiImpl : SchemaApi {
         var proto = "// UMI-ORM Protocol Buffers Schema\n"
         proto += "// Auto-generated for AI consumption\n\n"
         proto += "syntax = \"proto3\";\n\n"
-        proto += "package umi_orm;\n\n"
+        proto += "package umi.orm;\n\n"
         
         var importsAdded = false
         

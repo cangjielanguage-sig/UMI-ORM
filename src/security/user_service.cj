@@ -1,7 +1,7 @@
-package umi_orm.security
+package umi.orm.security
 
-import umi_orm.core.*
-import umi_orm.utils.*
+import umi.orm.core.*
+import umi.orm.utils.*
 import std.time.*
 import std.collections.*
 import std.convert.*

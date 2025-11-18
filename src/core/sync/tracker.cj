@@ -5,14 +5,14 @@
  * for synchronization operations.
  */
 
-package umi_orm.core.sync
+package umi.orm.core.sync
 
 import std.collections.*
 import std.string.*
 import std.convert.*
 import std.time.*
-import umi_orm.core.*
-import umi_orm.utils.*
+import umi.orm.core.*
+import umi.orm.utils.*
 
 /// Sync Status Tracker Interface
 /// Defines the interface for tracking sync operation status and progress

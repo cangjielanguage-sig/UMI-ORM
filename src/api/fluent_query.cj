@@ -5,15 +5,15 @@
  * to make the API more AI-friendly and predictable for code generation.
  */
 
-package umi_orm.api
+package umi.orm.api
 
 import std.collections.*
 import std.string.*
 import std.convert.*
 import std.time.*
-import umi_orm.core.*
-import umi_orm.core.database.*
-import umi_orm.core.schema.*
+import umi.orm.core.*
+import umi.orm.core.database.*
+import umi.orm.core.schema.*
 
 /// Fluent Query Interface
 /// Provides a fluent, chainable API for building database queries

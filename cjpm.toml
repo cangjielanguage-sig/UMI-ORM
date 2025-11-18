@@ -1,30 +1,30 @@
 [package]
 name = "umi-orm"
-version = "1.0.0"
+version = "1.0.4"
 description = "AI-Driven Universal Model Interface ORM for Cangjie"
 authors = ["UMI-ORM Team"]
 license = "MIT"
-repository = "https://gitcode.com/umi-orm/umi-orm"
-homepage = "https://umi-orm.dev"
+repository = "https://gitcode.com/Cangjie-SIG/UMI-ORM"
+homepage = "https://gitcode.com/Cangjie-SIG/UMI-ORM"
 
 [dependencies]
-sql_builder = "^0.53.4"
-httpclient4cj = "^0.53.4"
-std = "^0.53.4"
-crypto = "^0.53.4"
-base64 = "^0.53.4"
-async = "^0.53.4"
-concurrent = "^0.53.4"
-regex = "^0.53.4"
-net = "^0.53.4"
-io = "^0.53.4"
-time = "^0.53.4"
-json = "^0.53.4"
-unittest = "^0.53.4"
+sql_builder = "^1.0.4"
+httpclient4cj = "^1.0.4"
+std = "^1.0.4"
+crypto = "^1.0.4"
+base64 = "^1.0.4"
+async = "^1.0.4"
+concurrent = "^1.0.4"
+regex = "^1.0.4"
+net = "^1.0.4"
+io = "^1.0.4"
+time = "^1.0.4"
+json = "^1.0.4"
+unittest = "^1.0.4"
 # Additional dependencies from Cangjie TPC will be added as needed
 
 [dev-dependencies]
-cjtest = "^0.53.4"
+cjtest = "^1.0.4"
 
 [build]
 targets = ["cjpm"]

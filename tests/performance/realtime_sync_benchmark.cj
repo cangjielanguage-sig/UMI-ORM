@@ -5,15 +5,15 @@
  * that latency stays under the 500ms target.
  */
 
-package umi_orm.core.sync
+package umi.orm.core.sync
 
 import std.collections.*
 import std.string.*
 import std.convert.*
 import std.time.*
-import umi_orm.core.*
-import umi_orm.core.database.*
-import umi_orm.utils.*
+import umi.orm.core.*
+import umi.orm.core.database.*
+import umi.orm.utils.*
 
 /// Performance Benchmark Interface
 /// Defines the interface for sync performance benchmarking
@@ -1156,9 +1156,9 @@ public class PerformanceBenchmarkRunner {
         report += "Passed: \(passedCount)/\(totalCount) benchmarks\n"
         
         if passedCount == totalCount {
-            report += "‚úÖ All benchmarks PASSED - Performance targets met!\n"
+            report += "‚ú?All benchmarks PASSED - Performance targets met!\n"
         } else {
-            report += "‚ùå \(totalCount - passedCount) benchmarks FAILED - Performance optimization needed\n"
+            report += "‚ù?\(totalCount - passedCount) benchmarks FAILED - Performance optimization needed\n"
         }
         
         return report

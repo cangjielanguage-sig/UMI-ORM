@@ -18,16 +18,13 @@ import std.string.*
 import std.json.*
 import std.regex.*
 
-// 模式解析器接口
-public interface ISchemaParser {
-    // 解析字符串内容
-    func parse(content: String): Schema
+// 模式解析器接�?public interface ISchemaParser {
+    // 解析字符串内�?    func parse(content: String): Schema
     
     // 解析文件内容
     func parseFile(filePath: String): Schema
     
-    // 获取支持的格式
-    func getSupportedFormat(): SchemaFormat
+    // 获取支持的格�?    func getSupportedFormat(): SchemaFormat
     
     // 验证格式
     func validate(content: String): ValidationResult
@@ -59,8 +56,7 @@ public enum SchemaFormat {
 
 // 解析结果
 public class ParseResult {
-    // 解析的模式
-    public var schema: Schema?
+    // 解析的模�?    public var schema: Schema?
     
     // 错误信息
     public var errors: Array<String>
@@ -105,17 +101,14 @@ public class ParseResult {
     }
 }
 
-// JSON 模式解析器
-public class JsonSchemaParser : ISchemaParser {
-    // JSON解析器配置
-    private var config: ParserConfig
+// JSON 模式解析�?public class JsonSchemaParser : ISchemaParser {
+    // JSON解析器配�?    private var config: ParserConfig
     
     public init(config: ParserConfig = ParserConfig()) {
         self.config = config
     }
     
-    // 解析JSON字符串
-    public func parse(content: String): Schema {
+    // 解析JSON字符�?    public func parse(content: String): Schema {
         let result = ParseResult()
         
         // 解析JSON
@@ -132,8 +125,7 @@ public class JsonSchemaParser : ISchemaParser {
         return parse(content: content)
     }
     
-    // 获取支持的格式
-    public func getSupportedFormat(): SchemaFormat {
+    // 获取支持的格�?    public func getSupportedFormat(): SchemaFormat {
         return SchemaFormat.json
     }
     
@@ -178,13 +170,11 @@ public class JsonSchemaParser : ISchemaParser {
             schema.description = description
         }
         
-        // 解析数据库配置
-        if let databaseJson = root["database"]?.objectValue {
+        // 解析数据库配�?        if let databaseJson = root["database"]?.objectValue {
             schema.databaseConfig = parseDatabaseConfig(json: databaseJson, result: result)
         }
         
-        // 解析表
-        if let tablesArray = root["tables"]?.arrayValue {
+        // 解析�?        if let tablesArray = root["tables"]?.arrayValue {
             for tableJson in tablesArray {
                 if let tableObject = tableJson.objectValue {
                     let table = parseTable(json: tableObject, result: result)
@@ -206,8 +196,7 @@ public class JsonSchemaParser : ISchemaParser {
         return schema
     }
     
-    // 解析数据库配置
-    private func parseDatabaseConfig(json: JsonObject, result: ParseResult): DatabaseConfig {
+    // 解析数据库配�?    private func parseDatabaseConfig(json: JsonObject, result: ParseResult): DatabaseConfig {
         let config = DatabaseConfig()
         
         if let type = json["type"]?.stringValue {
@@ -245,8 +234,7 @@ public class JsonSchemaParser : ISchemaParser {
         return config
     }
     
-    // 解析表
-    private func parseTable(json: JsonObject, result: ParseResult): Table {
+    // 解析�?    private func parseTable(json: JsonObject, result: ParseResult): Table {
         let table = Table()
         
         if let name = json["name"]?.stringValue {
@@ -500,16 +488,14 @@ public class JsonSchemaParser : ISchemaParser {
     }
 }
 
-// YAML 模式解析器
-public class YamlSchemaParser : ISchemaParser {
+// YAML 模式解析�?public class YamlSchemaParser : ISchemaParser {
     private var jsonParser: JsonSchemaParser
     
     public init(config: ParserConfig = ParserConfig()) {
         self.jsonParser = JsonSchemaParser(config: config)
     }
     
-    // 解析YAML字符串
-    public func parse(content: String): Schema {
+    // 解析YAML字符�?    public func parse(content: String): Schema {
         // 将YAML转换为JSON然后解析
         let jsonContent = convertYamlToJson(yaml: content)
         return self.jsonParser.parse(content: jsonContent)
@@ -521,8 +507,7 @@ public class YamlSchemaParser : ISchemaParser {
         return parse(content: content)
     }
     
-    // 获取支持的格式
-    public func getSupportedFormat(): SchemaFormat {
+    // 获取支持的格�?    public func getSupportedFormat(): SchemaFormat {
         return SchemaFormat.yaml
     }
     
@@ -535,8 +520,7 @@ public class YamlSchemaParser : ISchemaParser {
     // 简单的YAML到JSON转换
     private func convertYamlToJson(yaml: String): String {
         // 这里实现一个简单的YAML到JSON转换
-        // 在实际项目中，建议使用专门的YAML解析库
-        
+        // 在实际项目中，建议使用专门的YAML解析�?        
         var json = String()
         var lines = yaml.split(keepEmpty: false) { $0 == "\n" }
         var indentLevel = 0
@@ -559,8 +543,7 @@ public class YamlSchemaParser : ISchemaParser {
                 }
             }
             
-            // 处理数组项
-            if content.startsWith("- ") {
+            // 处理数组�?            if content.startsWith("- ") {
                 if !inArray {
                     json.append("[\n")
                     inArray = true
@@ -606,19 +589,16 @@ public class YamlSchemaParser : ISchemaParser {
     }
 }
 
-// 解析器配置
-public class ParserConfig {
+// 解析器配�?public class ParserConfig {
     // 是否严格模式
     public var strictMode: Bool
     
     // 是否允许未知字段
     public var allowUnknownFields: Bool
     
-    // 是否验证引用完整性
-    public var validateReferences: Bool
+    // 是否验证引用完整�?    public var validateReferences: Bool
     
-    // 最大嵌套深度
-    public var maxNestingDepth: Int
+    // 最大嵌套深�?    public var maxNestingDepth: Int
     
     public init() {
         self.strictMode = true
@@ -628,10 +608,8 @@ public class ParserConfig {
     }
 }
 
-// 模式解析器工厂
-public class SchemaParserFactory {
-    // 创建解析器
-    public static func createParser(format: SchemaFormat, config: ParserConfig = ParserConfig()): ISchemaParser {
+// 模式解析器工�?public class SchemaParserFactory {
+    // 创建解析�?    public static func createParser(format: SchemaFormat, config: ParserConfig = ParserConfig()): ISchemaParser {
         match format {
             case SchemaFormat.json => return JsonSchemaParser(config: config)
             case SchemaFormat.yaml => return YamlSchemaParser(config: config)
@@ -639,16 +617,13 @@ public class SchemaParserFactory {
         }
     }
     
-    // 从文件扩展名创建解析器
-    public static func createParserFromFileExtension(extension: String, config: ParserConfig = ParserConfig()): ISchemaParser {
+    // 从文件扩展名创建解析�?    public static func createParserFromFileExtension(extension: String, config: ParserConfig = ParserConfig()): ISchemaParser {
         let format = SchemaFormat.fromString(format: extension)
         return createParser(format: format, config: config)
     }
     
-    // 自动检测格式并创建解析器
-    public static func createAutoParser(content: String, config: ParserConfig = ParserConfig()): ISchemaParser {
-        // 简单的格式检测
-        if content.trim().startsWith("{") && content.trim().endsWith("}") {
+    // 自动检测格式并创建解析�?    public static func createAutoParser(content: String, config: ParserConfig = ParserConfig()): ISchemaParser {
+        // 简单的格式检�?        if content.trim().startsWith("{") && content.trim().endsWith("}") {
             return JsonSchemaParser(config: config)
         } else {
             return YamlSchemaParser(config: config)
@@ -668,28 +643,23 @@ public class SchemaParserManager {
         self.parsers = HashMap<String, ISchemaParser>()
         self.defaultConfig = defaultConfig
         
-        // 注册默认解析器
-        registerDefaultParsers()
+        // 注册默认解析�?        registerDefaultParsers()
     }
     
-    // 注册默认解析器
-    private func registerDefaultParsers() {
+    // 注册默认解析�?    private func registerDefaultParsers() {
         registerParser(format: "json", parser: JsonSchemaParser(config: defaultConfig))
         registerParser(format: "yaml", parser: YamlSchemaParser(config: defaultConfig))
     }
     
-    // 注册解析器
-    public func registerParser(format: String, parser: ISchemaParser) {
+    // 注册解析�?    public func registerParser(format: String, parser: ISchemaParser) {
         self.parsers[format] = parser
     }
     
-    // 获取解析器
-    public func getParser(format: String): ISchemaParser? {
+    // 获取解析�?    public func getParser(format: String): ISchemaParser? {
         return self.parsers[format]
     }
     
-    // 解析字符串
-    public func parse(content: String, format: String): Schema {
+    // 解析字符�?    public func parse(content: String, format: String): Schema {
         guard let parser = self.getParser(format: format) else {
             throw UMIError.invalidInput("No parser found for format: \(format)")
         }
@@ -721,8 +691,7 @@ public class SchemaParserManager {
         return parser.validate(content: content)
     }
     
-    // 获取支持的格式
-    public func getSupportedFormats(): Array<String> {
+    // 获取支持的格�?    public func getSupportedFormats(): Array<String> {
         var formats = Array<String>()
         for (format, _) in self.parsers {
             formats.append(format)

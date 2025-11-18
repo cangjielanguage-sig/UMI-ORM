@@ -5,18 +5,18 @@
  * different database types to ensure consistent performance characteristics.
  */
 
-package umi_orm.tests.performance
+package umi.orm.tests.performance
 
 import std.collections.*
 import std.string.*
 import std.convert.*
 import std.time.*
 import std.unittest.*
-import umi_orm.core.*
-import umi_orm.core.database.*
-import umi_orm.core.schema.*
-import umi_orm.core.orm.*
-import umi_orm.utils.*
+import umi.orm.core.*
+import umi.orm.core.database.*
+import umi.orm.core.schema.*
+import umi.orm.core.orm.*
+import umi.orm.utils.*
 
 /// Performance Benchmark Result
 public class BenchmarkResult {
@@ -1027,9 +1027,9 @@ public class DatabasePerformanceBenchmark : PerformanceBenchmark {
         report += "Passed: \(passedCount)/\(results.size) benchmarks\n"
         
         if passedCount == results.size {
-            report += "‚úÖ All benchmarks PASSED - Performance targets met!\n"
+            report += "‚ú?All benchmarks PASSED - Performance targets met!\n"
         } else {
-            report += "‚ùå \(results.size - passedCount) benchmarks FAILED - Performance optimization needed\n"
+            report += "‚ù?\(results.size - passedCount) benchmarks FAILED - Performance optimization needed\n"
         }
         
         // Add recommendations

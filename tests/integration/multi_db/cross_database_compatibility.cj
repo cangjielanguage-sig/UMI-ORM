@@ -6,19 +6,19 @@
  * identical results on different databases.
  */
 
-package umi_orm.tests.integration.multi_db
+package umi.orm.tests.integration.multi_db
 
 import std.collections.*
 import std.string.*
 import std.convert.*
 import std.time.*
 import std.unittest.*
-import umi_orm.core.*
-import umi_orm.core.database.*
-import umi_orm.core.schema.*
-import umi_orm.core.query.*
-import umi_orm.core.orm.*
-import umi_orm.utils.*
+import umi.orm.core.*
+import umi.orm.core.database.*
+import umi.orm.core.schema.*
+import umi.orm.core.query.*
+import umi.orm.core.orm.*
+import umi.orm.utils.*
 
 @TestClass
 public class CrossDatabaseCompatibilityIntegrationTests {
@@ -120,7 +120,7 @@ public class CrossDatabaseCompatibilityIntegrationTests {
                 )
             }
             
-            self.logger.info("âœ“ All databases produced equivalent results for identical operations")
+            self.logger.info("âœ?All databases produced equivalent results for identical operations")
         } else {
             throw TestError.insufficientDatabaseTypes(count: self.testAdapters.size)
         }
@@ -153,7 +153,7 @@ public class CrossDatabaseCompatibilityIntegrationTests {
             XCTAssertTrue(deletedResult, message: "Delete operation should succeed for \(dbType)")
         }
         
-        self.logger.info("âœ“ CRUD operations are consistent across all databases")
+        self.logger.info("âœ?CRUD operations are consistent across all databases")
     }
     
     /// Test query operations consistency
@@ -204,7 +204,7 @@ public class CrossDatabaseCompatibilityIntegrationTests {
             )
         }
         
-        self.logger.info("âœ“ Query operations are consistent across databases")
+        self.logger.info("âœ?Query operations are consistent across databases")
     }
     
     /// Test transaction consistency across databases
@@ -245,7 +245,7 @@ public class CrossDatabaseCompatibilityIntegrationTests {
             }
         }
         
-        self.logger.info("âœ“ Transaction consistency verified across all databases")
+        self.logger.info("âœ?Transaction consistency verified across all databases")
     }
     
     /// Test relationship handling consistency across databases
@@ -271,7 +271,7 @@ public class CrossDatabaseCompatibilityIntegrationTests {
             self.logger.info("Reference query result for \(dbType): \(result.size) records")
         }
         
-        self.logger.info("âœ“ Relationship consistency verified across database types")
+        self.logger.info("âœ?Relationship consistency verified across database types")
     }
     
     /// Test that all databases can be initialized with the same schema
@@ -286,7 +286,7 @@ public class CrossDatabaseCompatibilityIntegrationTests {
                 message: "Schema initialization should succeed for \(dbType)"
             )
             
-            self.logger.info("âœ“ Schema initialized successfully in \(dbType)")
+            self.logger.info("âœ?Schema initialized successfully in \(dbType)")
         }
     }
     
@@ -321,7 +321,7 @@ public class CrossDatabaseCompatibilityIntegrationTests {
             }
         }
         
-        self.logger.info("âœ“ Data type mapping consistency verified across databases")
+        self.logger.info("âœ?Data type mapping consistency verified across databases")
     }
     
     /// Test performance characteristics consistency
@@ -353,7 +353,7 @@ public class CrossDatabaseCompatibilityIntegrationTests {
             )
         }
         
-        self.logger.info("âœ“ Performance consistency verified across all databases")
+        self.logger.info("âœ?Performance consistency verified across all databases")
     }
     
     // MARK: - Helper Methods

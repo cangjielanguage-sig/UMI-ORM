@@ -5,15 +5,15 @@
  * and capabilities of the UMI-ORM schema definition system.
  */
 
-package umi_orm.examples.schemas
+package umi.orm.examples.schemas
 
 import std.collections.*
 import std.string.*
 import std.convert.*
 import std.time.*
-import umi_orm.core.*
-import umi_orm.core.schema.*
-import umi_orm.core.database.*
+import umi.orm.core.*
+import umi.orm.core.schema.*
+import umi.orm.core.database.*
 
 /// Example Schema Manager
 public class ExampleSchemaManager {

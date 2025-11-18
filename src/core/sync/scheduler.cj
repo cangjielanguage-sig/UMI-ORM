@@ -4,15 +4,15 @@
  * This file implements the sync scheduler for periodic synchronization operations.
  */
 
-package umi_orm.core.sync
+package umi.orm.core.sync
 
 import std.collections.*
 import std.string.*
 import std.convert.*
 import std.time.*
-import umi_orm.core.*
-import umi_orm.core.database.*
-import umi_orm.utils.*
+import umi.orm.core.*
+import umi.orm.core.database.*
+import umi.orm.utils.*
 
 /// Sync Scheduler Interface
 /// Defines the interface for scheduling synchronization operations

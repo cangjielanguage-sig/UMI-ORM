@@ -5,18 +5,18 @@
  * specifically for AI systems to learn from and generate similar code patterns.
  */
 
-package umi_orm.examples.ai_friendly
+package umi.orm.examples.ai_friendly
 
 import std.collections.*
 import std.string.*
 import std.convert.*
 import std.time.*
 import std.json.*
-import umi_orm.core.*
-import umi_orm.core.database.*
-import umi_orm.core.schema.*
-import umi_orm.core.query.*
-import umi_orm.client.*
+import umi.orm.core.*
+import umi.orm.core.database.*
+import umi.orm.core.schema.*
+import umi.orm.core.query.*
+import umi.orm.client.*
 
 // MARK: - Basic Examples
 
@@ -39,9 +39,9 @@ public func example1_BasicConnection() {
     // Initialize the client (handle potential errors)
     do {
         try await client.initialize()
-        print("âœ“ Database connection established")
+        print("âœ?Database connection established")
     } catch {
-        print("âœ— Connection failed: \(error)")
+        print("âœ?Connection failed: \(error)")
     }
     
     // Close client when done
@@ -136,7 +136,7 @@ public func example2_EntityDefinition() {
         ]
     )
     
-    print("âœ“ User entity defined with \(userEntity.fields.size) fields, \(userEntity.indexes.size) indexes, and \(userEntity.constraints.size) constraints")
+    print("âœ?User entity defined with \(userEntity.fields.size) fields, \(userEntity.indexes.size) indexes, and \(userEntity.constraints.size) constraints")
 }
 
 /// Example 3: Creating a schema and generating code
@@ -166,9 +166,9 @@ public func example3_SchemaGeneration() {
     // Validate schema
     let validationResult = schemaManager.validateSchema(schema: userSchema)
     if validationResult.isValid {
-        print("âœ“ Schema validated successfully")
+        print("âœ?Schema validated successfully")
     } else {
-        print("âœ— Schema validation failed:")
+        print("âœ?Schema validation failed:")
         for error in validationResult.errors {
             print("  - \(error)")
         }
@@ -189,7 +189,7 @@ public func example3_SchemaGeneration() {
     // Write generated code to file
     try await fs.writeFile(path: "./generated/UserModels.cj", content: generatedCode)
     
-    print("âœ“ Code generated from schema and saved to file")
+    print("âœ?Code generated from schema and saved to file")
 }
 
 // MARK: - Query Examples
@@ -298,19 +298,19 @@ public func example6_CRUDOperations(client: ORMClient) {
     ]
     
     let userId = try await client.insert(table: "users", data: newUser)
-    print("âœ“ Created user with ID: \(userId)")
+    print("âœ?Created user with ID: \(userId)")
     
     // READ
     let user = try await client.findById(table: "users", id: userId)
     if let userData = user {
-        print("âœ“ Retrieved user: \(userData["username"] as? String ?? "Unknown")")
+        print("âœ?Retrieved user: \(userData["username"] as? String ?? "Unknown")")
     }
     
     // UPDATE
     let updateData = ["last_name": "Updated", "updated_at": DateTime.now().toISOString()]
     let updated = try await client.update(table: "users", id: userId, data: updateData)
     if updated {
-        print("âœ“ Updated user \(userId)")
+        print("âœ?Updated user \(userId)")
     }
     
     // Conditional update
@@ -321,7 +321,7 @@ public func example6_CRUDOperations(client: ORMClient) {
         .build()
     
     let updateResult = try await client.execute(query: conditionalUpdate)
-    print("âœ“ Updated login time for user \(userId), affected rows: \(updateResult.affectedRows)")
+    print("âœ?Updated login time for user \(userId), affected rows: \(updateResult.affectedRows)")
     
     // DELETE (soft delete example)
     let softDelete = try await client.update(
@@ -331,12 +331,12 @@ public func example6_CRUDOperations(client: ORMClient) {
     )
     
     if softDelete {
-        print("âœ“ Soft deleted user \(userId)")
+        print("âœ?Soft deleted user \(userId)")
     }
     
     // DELETE (hard delete option)
     // let hardDelete = try await client.delete(table: "users", id: userId)
-    // print("âœ“ Hard deleted user \(userId)")
+    // print("âœ?Hard deleted user \(userId)")
 }
 
 /// Example 7: Batch operations
@@ -349,7 +349,7 @@ public func example7_BatchOperations(client: ORMClient) {
     ]
     
     let insertedIds = try await client.batchInsert(table: "users", data: usersToInsert)
-    print("âœ“ Batch inserted \(insertedIds.size) users: \(insertedIds)")
+    print("âœ?Batch inserted \(insertedIds.size) users: \(insertedIds)")
     
     // Batch update
     let updateConditions = [
@@ -363,7 +363,7 @@ public func example7_BatchOperations(client: ORMClient) {
         field: "username"
     )
     
-    print("âœ“ Batch updated \(updateCount) users")
+    print("âœ?Batch updated \(updateCount) users")
     
     // Batch delete
     let usersToDelete = ["user1", "user2", "user3"]
@@ -373,7 +373,7 @@ public func example7_BatchOperations(client: ORMClient) {
         values: usersToDelete
     )
     
-    print("âœ“ Batch deleted \(deleteCount) users")
+    print("âœ?Batch deleted \(deleteCount) users")
 }
 
 // MARK: - Transaction Examples
@@ -402,11 +402,11 @@ public func example8_TransactionManagement(client: ORMClient) {
             ]
         )
         
-        print("âœ“ Created user and profile in transaction")
+        print("âœ?Created user and profile in transaction")
         return userId
     }
     
-    print("âœ“ Transaction completed successfully, user ID: \(transactionResult)")
+    print("âœ?Transaction completed successfully, user ID: \(transactionResult)")
     
     // Transaction with error handling and rollback
     do {
@@ -434,9 +434,9 @@ public func example8_TransactionManagement(client: ORMClient) {
             return userId
         }
         
-        print("âœ— Transaction should have failed but didn't")
+        print("âœ?Transaction should have failed but didn't")
     } catch {
-        print("âœ“ Transaction rolled back as expected due to constraint violation: \(error)")
+        print("âœ?Transaction rolled back as expected due to constraint violation: \(error)")
     }
     
     // Transaction with savepoint
@@ -468,11 +468,11 @@ public func example8_TransactionManagement(client: ORMClient) {
         // In this example, we'll continue without rolling back
         // But if we wanted to rollback: try await tx.rollbackToSavepoint(name: "after_first_insert")
         
-        print("âœ“ Transaction with savepoint: created users \(user1Id) and \(user2Id)")
+        print("âœ?Transaction with savepoint: created users \(user1Id) and \(user2Id)")
         return (user1Id, user2Id)
     }
     
-    print("âœ“ Transaction with savepoint completed successfully")
+    print("âœ?Transaction with savepoint completed successfully")
 }
 
 // MARK: - Synchronization Examples
@@ -517,7 +517,7 @@ public func example9_DataSynchronization() {
     // Start synchronization
     let syncResult = try await syncManager.executeSync(operation: syncOperation)
     
-    print("âœ“ Sync completed: \(syncResult.success ? 'SUCCESS' : 'FAILURE')")
+    print("âœ?Sync completed: \(syncResult.success ? 'SUCCESS' : 'FAILURE')")
     print("  Processed: \(syncResult.recordsProcessed)")
     print("  Synced: \(syncResult.recordsSynced)")
     print("  Failed: \(syncResult.recordsFailed)")
@@ -556,7 +556,7 @@ public func example10_ConflictResolution() {
         strategyName: "last_write_wins"
     )
     
-    print("âœ“ Conflict resolved: \(resolutionResult.resolvedValue as? String ?? "Unknown")")
+    print("âœ?Conflict resolved: \(resolutionResult.resolvedValue as? String ?? "Unknown")")
     print("  Using strategy: \(resolutionResult.strategyUsed)")
     print("  Resolution notes: \(resolutionResult.notes)")
 }
@@ -570,27 +570,27 @@ public func example11_ErrorHandling(client: ORMClient) {
         let result = try await client.findById(table: "nonexistent_table", id: 123)
         
         if result == None {
-            print("âœ“ Expected result: no record found")
+            print("âœ?Expected result: no record found")
         } else {
             print("Found record: \(result!)")
         }
     } catch DatabaseError.ConnectionFailed(let message) {
-        print("âœ— Connection failed: \(message)")
+        print("âœ?Connection failed: \(message)")
         // Handle connection failure - maybe retry or use fallback
     } catch DatabaseError.QueryFailed(let query, let message) {
-        print("âœ— Query failed: \(message) for query: \(query)")
+        print("âœ?Query failed: \(message) for query: \(query)")
         // Handle query failure - possibly validate input or check SQL
     } catch DatabaseError.ConstraintViolation(let constraint, let message) {
-        print("âœ— Constraint violation: \(message) in constraint: \(constraint)")
+        print("âœ?Constraint violation: \(message) in constraint: \(constraint)")
         // Handle constraint violation - might need to adjust data
     } catch DatabaseError.Timeout(let timeout) {
-        print("âœ— Operation timed out after \(timeout)")
+        print("âœ?Operation timed out after \(timeout)")
         // Handle timeout - maybe increase timeout or implement retry logic
     } catch let error as DatabaseError {
-        print("âœ— Database error: \(error)")
+        print("âœ?Database error: \(error)")
         // Handle other database errors
     } catch {
-        print("âœ— Unexpected error: \(error)")
+        print("âœ?Unexpected error: \(error)")
         // Handle other unexpected errors
     }
     
@@ -598,13 +598,13 @@ public func example11_ErrorHandling(client: ORMClient) {
     do {
         let validationResult = validateUserData(userData: ["email": "invalid-email"])
         if !validationResult.isValid {
-            print("âœ— Validation failed:")
+            print("âœ?Validation failed:")
             for error in validationResult.errors {
                 print("  - \(error)")
             }
         }
     } catch {
-        print("âœ— Validation error during processing: \(error)")
+        print("âœ?Validation error during processing: \(error)")
     }
 }
 
@@ -625,7 +625,7 @@ public func example12_ErrorRecoveryAndRetry(client: ORMClient) {
         for attempt in 0..<retryConfig.maxRetries {
             do {
                 let result = try await operation()
-                print("âœ“ Operation succeeded on attempt \(attempt + 1)")
+                print("âœ?Operation succeeded on attempt \(attempt + 1)")
                 return result
             } catch error {
                 lastError = error
@@ -644,7 +644,7 @@ public func example12_ErrorRecoveryAndRetry(client: ORMClient) {
             }
         }
         
-        print("âœ— All \(retryConfig.maxRetries) retry attempts failed")
+        print("âœ?All \(retryConfig.maxRetries) retry attempts failed")
         throw lastError!  // Throw the last error
     }
     
@@ -653,9 +653,9 @@ public func example12_ErrorRecoveryAndRetry(client: ORMClient) {
         let result = try await executeWithRetry {
             return try await client.findById(table: "users", id: 123)
         }
-        print("âœ“ Successfully retrieved user after potential retries")
+        print("âœ?Successfully retrieved user after potential retries")
     } catch {
-        print("âœ— Final operation failed after all retries: \(error)")
+        print("âœ?Final operation failed after all retries: \(error)")
     }
 }
 
@@ -664,7 +664,7 @@ public func example12_ErrorRecoveryAndRetry(client: ORMClient) {
 /// Example 13: Performance optimization techniques
 public func example13_PerformanceOptimization(client: ORMClient) {
     // Use connection pooling (configured automatically in client)
-    print("âœ“ Using connection pooling for performance")
+    print("âœ?Using connection pooling for performance")
     
     // Implement query optimization
     let optimizedQuery = client.createQuery()
@@ -680,7 +680,7 @@ public func example13_PerformanceOptimization(client: ORMClient) {
     let endTime = DateTime.now()
     
     let duration = endTime.timeIntervalSince(startTime)
-    print("âœ“ Query executed in \(duration.milliseconds)ms, returned \(result.size) records")
+    print("âœ?Query executed in \(duration.milliseconds)ms, returned \(result.size) records")
     
     // Batch operations for better performance
     let batchData = Array(1...1000).map { i in
@@ -692,7 +692,7 @@ public func example13_PerformanceOptimization(client: ORMClient) {
     let batchEnd = DateTime.now()
     
     let batchDuration = batchEnd.timeIntervalSince(batchStart)
-    print("âœ“ Batch inserted 1000 records in \(batchDuration.milliseconds)ms")
+    print("âœ?Batch inserted 1000 records in \(batchDuration.milliseconds)ms")
     
     // Use prepared statements for repeated queries
     let preparedQuery = try await client.prepare(query: "SELECT * FROM users WHERE username = ?")
@@ -703,11 +703,11 @@ public func example13_PerformanceOptimization(client: ORMClient) {
     }
     
     try await client.closePrepared(queryId: preparedQuery)
-    print("âœ“ Used prepared statements for performance")
+    print("âœ?Used prepared statements for performance")
     
     // Enable caching if available
     client.enableCaching(enabled: true)
-    print("âœ“ Caching enabled for repeated queries")
+    print("âœ?Caching enabled for repeated queries")
 }
 
 /// Example 14: Caching strategies
@@ -718,7 +718,7 @@ public func example14_CachingStrategies(client: ORMClient) {
     let cachedSchema = schemaCache.get(entityName: "User")
     
     if cachedSchema != None {
-        print("âœ“ Schema retrieved from cache")
+        print("âœ?Schema retrieved from cache")
     }
     
     // Query result caching
@@ -726,17 +726,17 @@ public func example14_CachingStrategies(client: ORMClient) {
     let queryKey = "active_users_list"
     
     if let cachedResult = resultCache.get(key: queryKey) as? Array<HashMap<String, Any>> {
-        print("âœ“ Query result retrieved from cache: \(cachedResult.size) records")
+        print("âœ?Query result retrieved from cache: \(cachedResult.size) records")
     } else {
         // Execute query and cache result
         let freshResult = try await client.findAll(table: "users", condition: "active = true")
         resultCache.set(key: queryKey, value: freshResult, ttl: Duration.minutes(5))
-        print("âœ“ Query result cached with 5-minute TTL: \(freshResult.size) records")
+        print("âœ?Query result cached with 5-minute TTL: \(freshResult.size) records")
     }
     
     // Enable client-side caching for frequently accessed data
     client.enableQueryCaching(enabled: true, ttl: Duration.minutes(10))
-    print("âœ“ Client-side query caching enabled with 10-minute TTL")
+    print("âœ?Client-side query caching enabled with 10-minute TTL")
 }
 
 // MARK: - AI-Specific Usage Examples
@@ -745,14 +745,14 @@ public func example14_CachingStrategies(client: ORMClient) {
 public func example15_AIFriendlyAPIMethods(client: ORMClient) {
     // Use predictable method names for AI generation
     let users = try await getUsers(activeOnly: true, limit: 100)
-    print("âœ“ Used predictable method name for AI recognition")
+    print("âœ?Used predictable method name for AI recognition")
     
     // Consistent error response format
     let apiResponse = wrapInApiFormat {
         return try await client.findAll(table: "users", condition: "active = true")
     }
     
-    print("âœ“ Wrapped result in consistent API response format")
+    print("âœ?Wrapped result in consistent API response format")
     
     // Use descriptive parameter names for AI understanding
     let filteredUsers = try await getUsersWithFilters(
@@ -763,7 +763,7 @@ public func example15_AIFriendlyAPIMethods(client: ORMClient) {
         includeProfile: true
     )
     
-    print("âœ“ Used descriptive parameters for clear AI understanding")
+    print("âœ?Used descriptive parameters for clear AI understanding")
     
     // Provide structured metadata
     let resultWithMeta = getResultWithMetadata(
@@ -773,7 +773,7 @@ public func example15_AIFriendlyAPIMethods(client: ORMClient) {
         query: "SELECT * FROM users WHERE active = true AND age BETWEEN 18 AND 65"
     )
     
-    print("âœ“ Added structured metadata for AI consumption")
+    print("âœ?Added structured metadata for AI consumption")
 }
 
 /// Example 16: Type annotations for AI learning
@@ -802,7 +802,7 @@ public func example16_TypeAnnotations(client: ORMClient) {
     let result: QueryResult = try await client.execute(query: query)
     let users: Array<HashMap<String, Any>> = result.data
     
-    print("âœ“ Used explicit type annotations to help AI understand data types")
+    print("âœ?Used explicit type annotations to help AI understand data types")
     
     // Type-safe operations
     for user: HashMap<String, Any> in users {
@@ -852,14 +852,14 @@ public func example17_DocumentationForAI(client: ORMClient) {
         endDate: DateTime.now()
     )
     
-    print("âœ“ Generated AI-friendly documentation for method")
+    print("âœ?Generated AI-friendly documentation for method")
     
     // Use consistent naming conventions that AI can learn
     let normalizedUserData = normalizeInputData(rawData: getRawUserData())
     let validatedUserModel = validateUserModel(input: normalizedUserData)
     let processedUserEntity = try await processUserEntity(model: validatedUserModel)
     
-    print("âœ“ Used consistent, predictable naming patterns")
+    print("âœ?Used consistent, predictable naming patterns")
 }
 
 // MARK: - Helper Functions

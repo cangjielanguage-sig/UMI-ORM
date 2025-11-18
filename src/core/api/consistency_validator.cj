@@ -5,16 +5,16 @@
  * API behavior across all ORM operations, with a focus on AI-friendly API design.
  */
 
-package umi_orm.api.validation
+package umi.orm.api.validation
 
 import std.collections.*
 import std.string.*
 import std.convert.*
 import std.time.*
-import umi_orm.core.*
-import umi_orm.core.database.*
-import umi_orm.core.schema.*
-import umi_orm.utils.*
+import umi.orm.core.*
+import umi.orm.core.database.*
+import umi.orm.core.schema.*
+import umi.orm.utils.*
 
 /// API Consistency Validation Result
 public class ConsistencyValidationResult {

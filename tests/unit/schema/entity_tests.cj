@@ -5,16 +5,16 @@
  * components like entity, table, field, etc.
  */
 
-package umi_orm.tests.unit.schema
+package umi.orm.tests.unit.schema
 
 import std.collections.*
 import std.string.*
 import std.convert.*
 import std.time.*
 import std.unittest.*
-import umi_orm.core.*
-import umi_orm.core.schema.*
-import umi_orm.core.database.*
+import umi.orm.core.*
+import umi.orm.core.schema.*
+import umi.orm.core.database.*
 
 @TestClass
 public class SchemaEntityUnitTests {
@@ -96,7 +96,7 @@ public class SchemaEntityUnitTests {
         assertTrue(emailField.isUnique)
         assertEquals(255, emailField.maxLength)
         
-        print("âœ“ Entity schema creation test passed")
+        print("âœ?Entity schema creation test passed")
     }
     
     /// Test Field Schema properties and validation
@@ -139,7 +139,7 @@ public class SchemaEntityUnitTests {
         let invalidValidation = field.validate(value: "Invalid123Value")  // Contains digits, violates pattern
         assertFalse(invalidValidation.isValid, message: "Invalid value should fail validation")
         
-        print("âœ“ Field schema properties test passed")
+        print("âœ?Field schema properties test passed")
     }
     
     /// Test Table Schema functionality
@@ -187,7 +187,7 @@ public class SchemaEntityUnitTests {
         let emailField = table.getField(name: "email")!
         assertTrue(emailField.isUnique)
         
-        print("âœ“ Table schema functionality test passed")
+        print("âœ?Table schema functionality test passed")
     }
     
     /// Test Index Schema validation
@@ -209,7 +209,7 @@ public class SchemaEntityUnitTests {
         assertTrue(index.fields.contains("field1"))
         assertTrue(index.fields.contains("field2"))
         
-        print("âœ“ Index schema validation test passed")
+        print("âœ?Index schema validation test passed")
     }
     
     /// Test Constraint Schema functionality
@@ -230,7 +230,7 @@ public class SchemaEntityUnitTests {
         assertEquals("balance >= 0", constraint.expression)
         assertEquals("Ensure balance is not negative", constraint.description)
         
-        print("âœ“ Constraint schema functionality test passed")
+        print("âœ?Constraint schema functionality test passed")
     }
     
     /// Test Relationship Schema
@@ -258,7 +258,7 @@ public class SchemaEntityUnitTests {
         assertEquals(ReferentialAction.Restrict, relationship.onUpdate)
         assertEquals("Orders belong to users", relationship.description)
         
-        print("âœ“ Relationship schema test passed")
+        print("âœ?Relationship schema test passed")
     }
     
     /// Test Schema validation
@@ -309,7 +309,7 @@ public class SchemaEntityUnitTests {
         assertFalse(invalidResult?.isValid == true, message: "Invalid schema should fail validation")
         assertTrue((invalidResult?.errors.size ?? 0) > 0, message: "Invalid schema should have validation errors")
         
-        print("âœ“ Schema validation test passed")
+        print("âœ?Schema validation test passed")
     }
     
     /// Test Schema Parser
@@ -371,7 +371,7 @@ public class SchemaEntityUnitTests {
             assertEquals(50, usernameField.maxLength)
         }
         
-        print("âœ“ Schema parser test passed")
+        print("âœ?Schema parser test passed")
     }
     
     /// Test primary key access in schema
@@ -397,7 +397,7 @@ public class SchemaEntityUnitTests {
         assertEquals(1, pkFieldNames.size)
         assertEquals("id", pkFieldNames.first())
         
-        print("âœ“ Schema primary key access test passed")
+        print("âœ?Schema primary key access test passed")
     }
     
     /// Test field lookup by name
@@ -428,7 +428,7 @@ public class SchemaEntityUnitTests {
         let nonexistentField = entity.getField(name: "nonexistent")
         XCTAssertNil(nonexistentField, message: "Should return nil for nonexistent field")
         
-        print("âœ“ Field lookup by name test passed")
+        print("âœ?Field lookup by name test passed")
     }
     
     /// Test indexed field lookups
@@ -457,7 +457,7 @@ public class SchemaEntityUnitTests {
         assertTrue(indexedFieldNames.contains("name"))
         assertTrue(indexedFieldNames.contains("status"))
         
-        print("âœ“ Indexed field lookups test passed")
+        print("âœ?Indexed field lookups test passed")
     }
     
     /// Test schema cloning functionality
@@ -493,7 +493,7 @@ public class SchemaEntityUnitTests {
         // Verify they are different instances
         assertNotEqual(originalEntity, clonedEntity, message: "Clone should be a separate instance")
         
-        print("âœ“ Schema cloning test passed")
+        print("âœ?Schema cloning test passed")
     }
     
     /// Test field type validation
@@ -516,7 +516,7 @@ public class SchemaEntityUnitTests {
         // Note: This might pass depending on the implementation - we'll handle type mismatches differently
         // In a real implementation, there would be type validation too
         
-        print("âœ“ Field type validation test passed")
+        print("âœ?Field type validation test passed")
     }
     
     /// Test required field validation
@@ -541,7 +541,7 @@ public class SchemaEntityUnitTests {
         let validOptionalValueResult = optionalField.validate(value: "hasValue")
         assertTrue(validOptionalValueResult.isValid, message: "Optional field with value should pass")
         
-        print("âœ“ Required field validation test passed")
+        print("âœ?Required field validation test passed")
     }
     
     /// Test unique constraint validation (at field level)
@@ -554,7 +554,7 @@ public class SchemaEntityUnitTests {
         let validResult = uniqueField.validate(value: "unique_value")
         assertTrue(validResult.isValid, message: "Unique field validation should pass for type validation")
         
-        print("âœ“ Unique constraint validation test passed")
+        print("âœ?Unique constraint validation test passed")
     }
     
     /// Test schema serialization and deserialization
@@ -588,7 +588,7 @@ public class SchemaEntityUnitTests {
         assertTrue(!jsonString.isEmpty, message: "Serialized schema should not be empty")
         
         // The parsing functionality would be tested with a proper parser
-        print("âœ“ Schema serialization test passed")
+        print("âœ?Schema serialization test passed")
     }
     
     /// Test schema merge operations
@@ -629,7 +629,7 @@ public class SchemaEntityUnitTests {
         let schemas = [schema1, schema2]
         assertEquals(2, schemas.size, message: "Should hold both schemas")
         
-        print("âœ“ Schema merge test passed")
+        print("âœ?Schema merge test passed")
     }
     
     /// Test complex schema with relationships and constraints
@@ -708,7 +708,7 @@ public class SchemaEntityUnitTests {
         assertEquals("User", userOrdersRel.sourceEntity)
         assertEquals("Order", userOrdersRel.targetEntity)
         
-        print("âœ“ Complex schema with relationships test passed")
+        print("âœ?Complex schema with relationships test passed")
     }
     
     /// Test schema utility functions
@@ -739,7 +739,7 @@ public class SchemaEntityUnitTests {
         let indexedFields = entity.getIndexedFields()  
         assertEquals(1, indexedFields.size)  // Only name is indexed
         
-        print("âœ“ Schema utilities test passed")
+        print("âœ?Schema utilities test passed")
     }
 }
 

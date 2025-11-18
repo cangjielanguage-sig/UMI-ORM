@@ -5,14 +5,14 @@
  * maintain sync performance with less than 500ms target latency.
  */
 
-package umi_orm.core.sync
+package umi.orm.core.sync
 
 import std.collections.*
 import std.string.*
 import std.convert.*
 import std.time.*
-import umi_orm.core.*
-import umi_orm.utils.*
+import umi.orm.core.*
+import umi.orm.utils.*
 
 /// Latency Monitoring Interface
 /// Defines the interface for monitoring sync operation latency

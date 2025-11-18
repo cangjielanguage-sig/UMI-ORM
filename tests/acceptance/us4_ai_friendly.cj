@@ -5,19 +5,19 @@
  * as specified in the requirements.
  */
 
-package umi_orm.tests.acceptance.us4_ai_friendly
+package umi.orm.tests.acceptance.us4_ai_friendly
 
 import std.collections.*
 import std.string.*
 import std.convert.*
 import std.time.*
 import std.unittest.*
-import umi_orm.core.*
-import umi_orm.core.database.*
-import umi_orm.core.schema.*
-import umi_orm.api.*
-import umi_orm.api.analytics.*
-import umi_orm.api.doc_generator.*
+import umi.orm.core.*
+import umi.orm.core.database.*
+import umi.orm.core.schema.*
+import umi.orm.api.*
+import umi.orm.api.analytics.*
+import umi.orm.api.doc_generator.*
 
 /// AI Code Generation Quality Metrics
 public class AICodeGenQualityMetrics {
@@ -212,9 +212,9 @@ public class AICodeGenerationQualityAcceptanceTest {
         let passed = hasRequiredImprovement && hasHighCompilationRate && hasHighRuntimeSuccess
         
         if passed {
-            self.logger.info("âœ… ACCEPTANCE TEST PASSED: AI code generation quality improved by \(averageMetrics.accuracyImprovement)% (required: \(targetImprovement)%)")
+            self.logger.info("âœ?ACCEPTANCE TEST PASSED: AI code generation quality improved by \(averageMetrics.accuracyImprovement)% (required: \(targetImprovement)%)")
         } else {
-            self.logger.error("âŒ ACCEPTANCE TEST FAILED:")
+            self.logger.error("â?ACCEPTANCE TEST FAILED:")
             if !hasRequiredImprovement {
                 self.logger.error("  - Accuracy improvement too low: \(averageMetrics.accuracyImprovement)% (required: \(targetImprovement)%)")
             }
@@ -828,7 +828,7 @@ public class AICodeGenerationQualityAcceptanceTest {
         print("  Compilation Success Rate: \(metrics.compilationSuccessRate)%")
         print("  Runtime Success Rate: \(metrics.runtimeSuccessRate)%")
         print("")
-        print("TARGET: 40% accuracy improvement - \(metrics.accuracyImprovement >= 40.0 ? "âœ“ ACHIEVED" : "âœ— NOT ACHIEVED")")
+        print("TARGET: 40% accuracy improvement - \(metrics.accuracyImprovement >= 40.0 ? "âœ?ACHIEVED" : "âœ?NOT ACHIEVED")")
         print("==========================================\n")
     }
     

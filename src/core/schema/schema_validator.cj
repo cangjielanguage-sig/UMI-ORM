@@ -29,22 +29,18 @@ public interface IValidationRule {
     func getDescription(): String
 }
 
-// 验证上下文
-public class ValidationContext {
+// 验证上下�?public class ValidationContext {
     // 验证选项
     public var options: ValidationOptions
     
     // 当前模式
     public var schema: Schema?
     
-    // 当前表
-    public var currentTable: Table?
+    // 当前�?    public var currentTable: Table?
     
-    // 已验证对象缓存
-    private var validatedObjects: HashSet<String>
+    // 已验证对象缓�?    private var validatedObjects: HashSet<String>
     
-    // 错误收集器
-    public var errorCollector: ErrorCollector
+    // 错误收集�?    public var errorCollector: ErrorCollector
     
     public init(options: ValidationOptions = ValidationOptions()) {
         self.options = options
@@ -57,8 +53,7 @@ public class ValidationContext {
         self.schema = schema
     }
     
-    // 设置当前表
-    public func setCurrentTable(table: Table) {
+    // 设置当前�?    public func setCurrentTable(table: Table) {
         self.currentTable = table
     }
     
@@ -91,20 +86,16 @@ public class ValidationOptions {
     // 是否验证命名约定
     public var validateNaming: Bool
     
-    // 是否验证类型兼容性
-    public var validateTypeCompatibility: Bool
+    // 是否验证类型兼容�?    public var validateTypeCompatibility: Bool
     
-    // 是否验证引用完整性
-    public var validateReferentialIntegrity: Bool
+    // 是否验证引用完整�?    public var validateReferentialIntegrity: Bool
     
     // 是否验证性能优化
     public var validatePerformance: Bool
     
-    // 最大错误数量
-    public var maxErrors: Int
+    // 最大错误数�?    public var maxErrors: Int
     
-    // 最大警告数量
-    public var maxWarnings: Int
+    // 最大警告数�?    public var maxWarnings: Int
     
     public init() {
         self.strictMode = false
@@ -274,8 +265,7 @@ public class ValidationSuggestion {
     // 建议分类
     public var category: String
     
-    // 优先级
-    public var priority: SuggestionPriority
+    // 优先�?    public var priority: SuggestionPriority
     
     public init(message: String, path: String = "", category: String = "", 
                 priority: SuggestionPriority = SuggestionPriority.medium) {
@@ -288,8 +278,7 @@ public class ValidationSuggestion {
 
 // 错误严重程度
 public enum ErrorSeverity {
-    case info      // 信息性
-    case warning   // 警告
+    case info      // 信息�?    case warning   // 警告
     case error     // 错误
     case critical  // 严重错误
 }
@@ -299,17 +288,12 @@ public enum WarningType {
     case performance   // 性能相关
     case security      // 安全相关
     case naming        // 命名相关
-    case compatibility // 兼容性相关
-    case general       // 一般警告
-}
+    case compatibility // 兼容性相�?    case general       // 一般警�?}
 
-// 建议优先级
-public enum SuggestionPriority {
+// 建议优先�?public enum SuggestionPriority {
     case low      // 低优先级
-    case medium   // 中等优先级
-    case high     // 高优先级
-    case critical // 关键优先级
-}
+    case medium   // 中等优先�?    case high     // 高优先级
+    case critical // 关键优先�?}
 
 // 验证摘要
 public class ValidationSummary {
@@ -337,13 +321,10 @@ public class ValidationSummary {
     }
 }
 
-// 错误收集器
-public class ErrorCollector {
-    // 收集的错误
-    private var errors: Array<ValidationError>
+// 错误收集�?public class ErrorCollector {
+    // 收集的错�?    private var errors: Array<ValidationError>
     
-    // 最大错误数量
-    private var maxErrors: Int
+    // 最大错误数�?    private var maxErrors: Int
     
     public init(maxErrors: Int = 100) {
         self.errors = Array<ValidationError>()
@@ -367,14 +348,12 @@ public class ErrorCollector {
         self.errors.clear()
     }
     
-    // 是否达到最大错误数量
-    public func isMaxErrorsReached(): Bool {
+    // 是否达到最大错误数�?    public func isMaxErrorsReached(): Bool {
         return self.errors.length >= self.maxErrors
     }
 }
 
-// 模式验证器
-public class SchemaValidator {
+// 模式验证�?public class SchemaValidator {
     // 验证规则
     private var rules: Array<IValidationRule>
     
@@ -426,8 +405,7 @@ public class SchemaValidator {
             }
         }
         
-        // 验证表
-        for table in schema.tables {
+        // 验证�?        for table in schema.tables {
             let tableResult = validateTable(table: table, schema: schema, context: context)
             result.merge(other: tableResult)
         }
@@ -441,14 +419,12 @@ public class SchemaValidator {
         return result
     }
     
-    // 验证表
-    public func validateTable(table: Table, schema: Schema, context: ValidationContext): ValidationResult {
+    // 验证�?    public func validateTable(table: Table, schema: Schema, context: ValidationContext): ValidationResult {
         context.setCurrentTable(table: table)
         
         let result = ValidationResult()
         
-        // 验证表本身
-        for rule in self.rules {
+        // 验证表本�?        for rule in self.rules {
             if let tableRule = rule as? ITableValidationRule {
                 let ruleResult = tableRule.validateTable(table: table, schema: schema, context: context)
                 result.merge(other: ruleResult)
@@ -538,8 +514,7 @@ public interface ISchemaValidationRule : IValidationRule {
     func validateSchema(schema: Schema, context: ValidationContext) -> ValidationResult
 }
 
-// 表验证规则接口
-public interface ITableValidationRule : IValidationRule {
+// 表验证规则接�?public interface ITableValidationRule : IValidationRule {
     func validateTable(table: Table, schema: Schema, context: ValidationContext) -> ValidationResult
 }
 
@@ -587,14 +562,12 @@ public class SchemaNameRule : ISchemaValidationRule {
     public func validateSchema(schema: Schema, context: ValidationContext) -> ValidationResult {
         let result = ValidationResult()
         
-        // 检查名称是否为空
-        if schema.name.isEmpty {
+        // 检查名称是否为�?        if schema.name.isEmpty {
             result.addError(error: "Schema name cannot be empty", path: "schema.name", code: "SCHEMA_NAME_EMPTY")
             return result
         }
         
-        // 检查命名约定
-        if context.options.validateNaming {
+        // 检查命名约�?        if context.options.validateNaming {
             if !isValidSchemaName(name: schema.name) {
                 result.addError(
                     error: "Invalid schema name format: \(schema.name)",
@@ -614,8 +587,7 @@ public class SchemaNameRule : ISchemaValidationRule {
     }
 }
 
-// 表名称规则
-public class TableNameRule : ITableValidationRule {
+// 表名称规�?public class TableNameRule : ITableValidationRule {
     public func getName() -> String {
         return "TableNameRule"
     }
@@ -636,14 +608,12 @@ public class TableNameRule : ITableValidationRule {
     public func validateTable(table: Table, schema: Schema, context: ValidationContext) -> ValidationResult {
         let result = ValidationResult()
         
-        // 检查名称是否为空
-        if table.name.isEmpty {
+        // 检查名称是否为�?        if table.name.isEmpty {
             result.addError(error: "Table name cannot be empty", path: "tables[].name", code: "TABLE_NAME_EMPTY")
             return result
         }
         
-        // 检查命名约定
-        if context.options.validateNaming {
+        // 检查命名约�?        if context.options.validateNaming {
             if !isValidTableName(name: table.name) {
                 result.addError(
                     error: "Invalid table name format: \(table.name)",
@@ -654,8 +624,7 @@ public class TableNameRule : ITableValidationRule {
             }
         }
         
-        // 检查重复表名
-        let duplicateCount = schema.tables.filter { $0.name == table.name }.length
+        // 检查重复表�?        let duplicateCount = schema.tables.filter { $0.name == table.name }.length
         if duplicateCount > 1 {
             result.addError(
                 error: "Duplicate table name: \(table.name)",
@@ -696,14 +665,12 @@ public class FieldNameRule : IFieldValidationRule {
     public func validateField(field: Field, table: Table, schema: Schema, context: ValidationContext) -> ValidationResult {
         let result = ValidationResult()
         
-        // 检查名称是否为空
-        if field.name.isEmpty {
+        // 检查名称是否为�?        if field.name.isEmpty {
             result.addError(error: "Field name cannot be empty", path: "tables.\(table.name).fields[].name", code: "FIELD_NAME_EMPTY")
             return result
         }
         
-        // 检查命名约定
-        if context.options.validateNaming {
+        // 检查命名约�?        if context.options.validateNaming {
             if !isValidFieldName(name: field.name) {
                 result.addError(
                     error: "Invalid field name format: \(field.name)",
@@ -734,8 +701,7 @@ public class FieldNameRule : IFieldValidationRule {
     }
 }
 
-// 类型兼容性规则
-public class TypeCompatibilityRule : IFieldValidationRule {
+// 类型兼容性规�?public class TypeCompatibilityRule : IFieldValidationRule {
     public func getName() -> String {
         return "TypeCompatibilityRule"
     }
@@ -768,8 +734,7 @@ public class TypeCompatibilityRule : IFieldValidationRule {
             }
         }
         
-        // 检查数值字段精度
-        if field.type == FieldType.decimal || field.type == FieldType.numeric {
+        // 检查数值字段精�?        if field.type == FieldType.decimal || field.type == FieldType.numeric {
             if field.precision <= 0 {
                 result.addError(
                     error: "Decimal field '\(field.name)' must have positive precision",
@@ -799,8 +764,7 @@ public class TypeCompatibilityRule : IFieldValidationRule {
             )
         }
         
-        // 检查自增字段
-        if field.autoIncrement && !isAutoIncrementType(type: field.type) {
+        // 检查自增字�?        if field.autoIncrement && !isAutoIncrementType(type: field.type) {
             result.addError(
                 error: "Field '\(field.name)' with type \(field.type) cannot be auto increment",
                 path: "tables.\(table.name).fields.\(field.name).autoIncrement",
@@ -823,8 +787,7 @@ public class TypeCompatibilityRule : IFieldValidationRule {
     }
 }
 
-// 引用完整性规则
-public class ReferentialIntegrityRule : IConstraintValidationRule {
+// 引用完整性规�?public class ReferentialIntegrityRule : IConstraintValidationRule {
     public func getName() -> String {
         return "ReferentialIntegrityRule"
     }
@@ -845,8 +808,7 @@ public class ReferentialIntegrityRule : IConstraintValidationRule {
     public func validateConstraint(constraint: Constraint, table: Table, schema: Schema, context: ValidationContext) -> ValidationResult {
         let result = ValidationResult()
         
-        // 只验证外键约束
-        if constraint.type != ConstraintType.foreignKey {
+        // 只验证外键约�?        if constraint.type != ConstraintType.foreignKey {
             return result
         }
         
@@ -862,8 +824,7 @@ public class ReferentialIntegrityRule : IConstraintValidationRule {
             return result
         }
         
-        // 检查引用字段是否存在
-        for referenceField in constraint.referenceFields {
+        // 检查引用字段是否存�?        for referenceField in constraint.referenceFields {
             let field = referenceTable?.fields.first { $0.name == referenceField }
             if field == nil {
                 result.addError(
@@ -875,8 +836,7 @@ public class ReferentialIntegrityRule : IConstraintValidationRule {
             }
         }
         
-        // 检查字段数量匹配
-        if constraint.fields.length != constraint.referenceFields.length {
+        // 检查字段数量匹�?        if constraint.fields.length != constraint.referenceFields.length {
             result.addError(
                 error: "Foreign key field count (\(constraint.fields.length)) does not match reference field count (\(constraint.referenceFields.length))",
                 path: "tables.\(table.name).constraints.\(constraint.name)",
@@ -911,8 +871,7 @@ public class IndexRule : IIndexValidationRule {
     public func validateIndex(index: Index, table: Table, schema: Schema, context: ValidationContext) -> ValidationResult {
         let result = ValidationResult()
         
-        // 检查索引名称
-        if index.name.isEmpty {
+        // 检查索引名�?        if index.name.isEmpty {
             result.addError(
                 error: "Index name cannot be empty",
                 path: "tables.\(table.name).indexes[].name",
@@ -921,8 +880,7 @@ public class IndexRule : IIndexValidationRule {
             )
         }
         
-        // 检查索引字段
-        if index.fields.isEmpty {
+        // 检查索引字�?        if index.fields.isEmpty {
             result.addError(
                 error: "Index must have at least one field",
                 path: "tables.\(table.name).indexes.\(index.name).fields",
@@ -931,8 +889,7 @@ public class IndexRule : IIndexValidationRule {
             )
         }
         
-        // 检查字段是否存在
-        for fieldName in index.fields {
+        // 检查字段是否存�?        for fieldName in index.fields {
             let field = table.fields.first { $0.name == fieldName }
             if field == nil {
                 result.addError(
@@ -970,8 +927,7 @@ public class ConstraintRule : IConstraintValidationRule {
     public func validateConstraint(constraint: Constraint, table: Table, schema: Schema, context: ValidationContext) -> ValidationResult {
         let result = ValidationResult()
         
-        // 检查约束名称
-        if constraint.name.isEmpty {
+        // 检查约束名�?        if constraint.name.isEmpty {
             result.addError(
                 error: "Constraint name cannot be empty",
                 path: "tables.\(table.name).constraints[].name",
@@ -980,8 +936,7 @@ public class ConstraintRule : IConstraintValidationRule {
             )
         }
         
-        // 检查约束字段
-        if constraint.fields.isEmpty && constraint.type != ConstraintType.check {
+        // 检查约束字�?        if constraint.fields.isEmpty && constraint.type != ConstraintType.check {
             result.addError(
                 error: "Constraint must have at least one field",
                 path: "tables.\(table.name).constraints.\(constraint.name).fields",
@@ -990,8 +945,7 @@ public class ConstraintRule : IConstraintValidationRule {
             )
         }
         
-        // 检查字段是否存在
-        for fieldName in constraint.fields {
+        // 检查字段是否存�?        for fieldName in constraint.fields {
             let field = table.fields.first { $0.name == fieldName }
             if field == nil {
                 result.addError(
@@ -1003,8 +957,7 @@ public class ConstraintRule : IConstraintValidationRule {
             }
         }
         
-        // 检查CHECK约束表达式
-        if constraint.type == ConstraintType.check && constraint.checkExpression.isEmpty {
+        // 检查CHECK约束表达�?        if constraint.type == ConstraintType.check && constraint.checkExpression.isEmpty {
             result.addError(
                 error: "CHECK constraint must have an expression",
                 path: "tables.\(table.name).constraints.\(constraint.name).checkExpression",
@@ -1039,8 +992,7 @@ public class PerformanceRule : ITableValidationRule {
     public func validateTable(table: Table, schema: Schema, context: ValidationContext) -> ValidationResult {
         let result = ValidationResult()
         
-        // 检查主键
-        let hasPrimaryKey = table.constraints.any { $0.type == ConstraintType.primaryKey }
+        // 检查主�?        let hasPrimaryKey = table.constraints.any { $0.type == ConstraintType.primaryKey }
         if !hasPrimaryKey {
             result.addWarning(
                 warning: "Table '\(table.name)' has no primary key",
@@ -1050,8 +1002,7 @@ public class PerformanceRule : ITableValidationRule {
             )
         }
         
-        // 检查索引数量
-        if table.indexes.length > 10 {
+        // 检查索引数�?        if table.indexes.length > 10 {
             result.addWarning(
                 warning: "Table '\(table.name)' has many indexes (\(table.indexes.length))",
                 path: "tables.\(table.name).indexes",
@@ -1060,8 +1011,7 @@ public class PerformanceRule : ITableValidationRule {
             )
         }
         
-        // 检查字段数量
-        if table.fields.length > 50 {
+        // 检查字段数�?        if table.fields.length > 50 {
             result.addWarning(
                 warning: "Table '\(table.name)' has many fields (\(table.fields.length))",
                 path: "tables.\(table.name).fields",

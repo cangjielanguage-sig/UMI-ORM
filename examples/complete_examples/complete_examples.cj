@@ -6,21 +6,21 @@
  * data synchronization, and AI-friendly features.
  */
 
-package umi_orm.examples.complete_examples
+package umi.orm.examples.complete_examples
 
 import std.collections.*
 import std.string.*
 import std.convert.*
 import std.time.*
-import umi_orm.core.*
-import umi_orm.core.database.*
-import umi_orm.core.schema.*
-import umi_orm.core.sync.*
-import umi_orm.core.orm.*
-import umi_orm.core.query.*
-import umi_orm.core.generator.*
-import umi_orm.utils.*
-import umi_orm.i18n.*
+import umi.orm.core.*
+import umi.orm.core.database.*
+import umi.orm.core.schema.*
+import umi.orm.core.sync.*
+import umi.orm.core.orm.*
+import umi.orm.core.query.*
+import umi.orm.core.generator.*
+import umi.orm.utils.*
+import umi.orm.i18n.*
 
 /// Example Application: User Management System
 public class UserManagementExample {
@@ -50,7 +50,7 @@ public class UserManagementExample {
             try await self.performanceTest()
             try await self.cleanup()
             
-            self.logger.info("âœ“ Complete example executed successfully!")
+            self.logger.info("âœ?Complete example executed successfully!")
         } catch error {
             self.logger.error("Complete example failed: \(error)")
             throw error
@@ -83,7 +83,7 @@ public class UserManagementExample {
         self.ormClient = ORMClient(config: dbConfig)
         try await self.ormClient!.initialize()
         
-        self.logger.info("âœ“ Database connection established")
+        self.logger.info("âœ?Database connection established")
     }
     
     /// 2. Define schema for the application
@@ -327,9 +327,9 @@ public class UserManagementExample {
         let validation = try self.schemaManager!.validate(schema: schema)
         
         if validation.isValid {
-            self.logger.info("âœ“ Schema validated successfully with \(validation.warnings.size) warnings")
+            self.logger.info("âœ?Schema validated successfully with \(validation.warnings.size) warnings")
         } else {
-            self.logger.error("âœ— Schema validation failed with \(validation.errors.size) errors")
+            self.logger.error("âœ?Schema validation failed with \(validation.errors.size) errors")
             for error in validation.errors {
                 self.logger.error("  - \(error)")
             }
@@ -341,7 +341,7 @@ public class UserManagementExample {
             try await self.createTablesForSchema(schema: schema, client: client)
         }
         
-        self.logger.info("âœ“ Schema defined and applied to database")
+        self.logger.info("âœ?Schema defined and applied to database")
     }
     
     /// 3. Generate code from the schema
@@ -372,21 +372,21 @@ public class UserManagementExample {
         )
         
         if result.success {
-            self.logger.info("âœ“ Code generation completed with \(result.generatedFiles.size) files")
+            self.logger.info("âœ?Code generation completed with \(result.generatedFiles.size) files")
             
             // Save generated files to temporary directory to verify they're complete
             for file in result.generatedFiles {
                 print("Generated file: \(file.path) with \(file.content.count) characters")
             }
         } else {
-            self.logger.error("âœ— Code generation failed with \(result.errors.size) errors")
+            self.logger.error("âœ?Code generation failed with \(result.errors.size) errors")
             for error in result.errors {
                 self.logger.error("  - \(error)")
             }
             throw ExampleError.codeGenerationFailed(errors: result.errors)
         }
         
-        self.logger.info("âœ“ Code generation completed successfully")
+        self.logger.info("âœ?Code generation completed successfully")
     }
     
     /// 4. Insert test data to the database
@@ -434,7 +434,7 @@ public class UserManagementExample {
             print("Inserted user with ID: \(result.id)")
         }
         
-        self.logger.info("âœ“ Test data inserted successfully")
+        self.logger.info("âœ?Test data inserted successfully")
     }
     
     /// 5. Perform CRUD operations
@@ -448,12 +448,12 @@ public class UserManagementExample {
         // CREATE - Insert a new user
         let newUser = ["username": "new_user", "email": "new@example.com", "firstName": "New", "lastName": "User", "age": Int32(25)]
         let newUserId = try await client.insert(entity: newUser as HashMap<String, Any>, into: "users")
-        print("âœ“ Created user with ID: \(newUserId)")
+        print("âœ?Created user with ID: \(newUserId)")
         
         // READ - Find the user
         let foundUser = try await client.findById(type: "User", id: newUserId)
         if foundUser != None {
-            print("âœ“ Found user: \(foundUser!["username"] as? String ?? "unknown")")
+            print("âœ?Found user: \(foundUser!["username"] as? String ?? "unknown")")
         } else {
             throw ExampleError.operationFailed(operation: "find user by ID")
         }
@@ -470,7 +470,7 @@ public class UserManagementExample {
         )
         
         if updated > 0 {
-            print("âœ“ Updated user: \(updated) records affected")
+            print("âœ?Updated user: \(updated) records affected")
         } else {
             throw ExampleError.operationFailed(operation: "update user")
         }
@@ -478,7 +478,7 @@ public class UserManagementExample {
         // READ - Verify update
         let updatedUserCheck = try await client.findById(type: "User", id: newUserId)
         if let age = updatedUserCheck?["age"] as? Int32, age == 26 {
-            print("âœ“ Update verified: age is now \(age)")
+            print("âœ?Update verified: age is now \(age)")
         } else {
             throw ExampleError.operationFailed(operation: "update verification")
         }
@@ -491,12 +491,12 @@ public class UserManagementExample {
         )
         
         if deleted > 0 {
-            print("âœ“ Deleted user: \(deleted) records affected")
+            print("âœ?Deleted user: \(deleted) records affected")
         } else {
             throw ExampleError.operationFailed(operation: "delete user")
         }
         
-        self.logger.info("âœ“ CRUD operations completed successfully")
+        self.logger.info("âœ?CRUD operations completed successfully")
     }
     
     /// 6. Set up sync for multi-database compatibility
@@ -515,7 +515,7 @@ public class UserManagementExample {
             )
         )
         
-        self.logger.info("âœ“ Sync engine configured")
+        self.logger.info("âœ?Sync engine configured")
     }
     
     /// 7. Perform sync operation
@@ -542,13 +542,13 @@ public class UserManagementExample {
         let result = try await syncEng.performSync(operation: syncOp)
         
         if result.success {
-            print("âœ“ Sync completed: \(result.recordsProcessed) records processed, \(result.conflicts.size) conflicts")
+            print("âœ?Sync completed: \(result.recordsProcessed) records processed, \(result.conflicts.size) conflicts")
         } else {
             print("Ã— Sync failed: \(result.errors.joined(separator: ", "))")
             throw ExampleError.syncFailed(errors: result.errors)
         }
         
-        self.logger.info("âœ“ Sync operation performed successfully")
+        self.logger.info("âœ?Sync operation performed successfully")
     }
     
     /// 8. Validate sync result
@@ -564,7 +564,7 @@ public class UserManagementExample {
         
         // Validate that all records were synchronized
         if syncStats.syncSuccessRate >= 95.0 {
-            print("âœ“ Sync validation passed: \(syncStats.syncSuccessRate.formatted(to: 2))% success rate")
+            print("âœ?Sync validation passed: \(syncStats.syncSuccessRate.formatted(to: 2))% success rate")
         } else {
             print("Ã— Sync validation failed: \(syncStats.syncSuccessRate.formatted(to: 2))% success rate")
             throw ExampleError.syncValidationFailed(rate: syncStats.syncSuccessRate)
@@ -572,13 +572,13 @@ public class UserManagementExample {
         
         // Validate that no conflicts remain unresolved
         if syncStats.unresolvedConflicts == 0 {
-            print("âœ“ No unresolved conflicts detected")
+            print("âœ?No unresolved conflicts detected")
         } else {
             print("Ã— \(syncStats.unresolvedConflicts) unresolved conflicts detected")
             throw ExampleError.unresolvedConflicts(count: syncStats.unresolvedConflicts)
         }
         
-        self.logger.info("âœ“ Sync result validated successfully")
+        self.logger.info("âœ?Sync result validated successfully")
     }
     
     /// 9. Performance test
@@ -614,13 +614,13 @@ public class UserManagementExample {
         
         // Validate performance targets (from SC-003: p95 < 200ms, from SC-004: 95% syncs complete in 3s)
         if averageTime.milliseconds < 200.0 {
-            print("âœ“ Performance target met: average operation time < 200ms")
+            print("âœ?Performance target met: average operation time < 200ms")
         } else {
             print("Ã— Performance target missed: average operation time \(averageTime.milliseconds)ms > 200ms")
             throw ExampleError.performanceTargetNotMet(target: 200.0, actual: Double(averageTime.milliseconds))
         }
         
-        self.logger.info("âœ“ Performance test completed successfully")
+        self.logger.info("âœ?Performance test completed successfully")
     }
     
     /// 10. Cleanup resources
@@ -636,7 +636,7 @@ public class UserManagementExample {
         self.codeGenerator = None
         self.schemaManager = None
         
-        self.logger.info("âœ“ Resources cleaned up successfully")
+        self.logger.info("âœ?Resources cleaned up successfully")
     }
     
     // MARK: - Helper Methods
@@ -826,7 +826,7 @@ public class ECommerceExample {
         print("  - Error handling and validation")
         print("  - AI-friendly API usage patterns")
         
-        self.logger.info("âœ“ E-Commerce example completed")
+        self.logger.info("âœ?E-Commerce example completed")
     }
 }
 
@@ -852,7 +852,7 @@ public class IoTDataSyncExample {
         print("  - Network resilience features")
         print("  - Performance optimization for critical data")
         
-        self.logger.info("âœ“ IoT Data Sync example completed")
+        self.logger.info("âœ?IoT Data Sync example completed")
     }
 }
 
@@ -884,7 +884,7 @@ public class ExampleApplicationRunner {
         let iotExample = IoTDataSyncExample()
         await iotExample.runExample()
         
-        self.logger.info("âœ“ All example applications completed successfully")
+        self.logger.info("âœ?All example applications completed successfully")
     }
     
     /// Run specific example
@@ -1010,19 +1010,19 @@ public class PerformanceMonitoringExample {
         
         // Check if targets were met
         if finalStats.p95Latency <= Duration.milliseconds(200) {
-            print("âœ“ P95 latency target met")
+            print("âœ?P95 latency target met")
         } else {
             print("Ã— P95 latency target missed")
         }
         
         if finalStats.successRate >= 95.0 {
-            print("âœ“ Success rate target met")
+            print("âœ?Success rate target met")
         } else {
             print("Ã— Success rate target missed")
         }
         
         if finalStats.opsPerSecond >= 1000.0 {
-            print("âœ“ Throughput target met")
+            print("âœ?Throughput target met")
         } else {
             print("Ã— Throughput target missed")
         }

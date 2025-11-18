@@ -5,16 +5,16 @@
  * that constructs queries for document-based databases.
  */
 
-package umi_orm.core.query
+package umi.orm.core.query
 
 import std.collections.*
 import std.string.*
 import std.convert.*
 import std.time.*
 import std.json.*
-import umi_orm.core.*
-import umi_orm.core.database.*
-import umi_orm.core.schema.*
+import umi.orm.core.*
+import umi.orm.core.database.*
+import umi.orm.core.schema.*
 import httpclient4cj.*
 
 /// NoSQL Query Builder for MongoDB

@@ -21,11 +21,9 @@ import std.time.*
 
 // ORM客户端类
 public class ORMClient {
-    // 数据库配置
-    private let config: DatabaseConfig
+    // 数据库配�?    private let config: DatabaseConfig
     
-    // 连接池
-    private let connectionPool: ConnectionPool
+    // 连接�?    private let connectionPool: ConnectionPool
     
     // 模式缓存
     private var schemaCache: HashMap<String, Schema>
@@ -39,8 +37,7 @@ public class ORMClient {
     // 是否已初始化
     private var isInitialized: Bool = false
     
-    // 构造函数
-    public init(config: DatabaseConfig) {
+    // 构造函�?    public init(config: DatabaseConfig) {
         self.config = config
         self.connectionPool = ConnectionPool(config: config)
         self.schemaCache = HashMap<String, Schema>()
@@ -66,9 +63,7 @@ public class ORMClient {
         let connection = try await self.connectionPool.getConnection()
         defer { self.connectionPool.releaseConnection(connection: connection) }
         
-        // 这里应该从数据库或文件加载模式定义
-        // 简化实现，实际需要完整实现
-        let schema = Schema()
+        // 这里应该从数据库或文件加载模式定�?        // 简化实现，实际需要完整实�?        let schema = Schema()
         schema.name = name
         
         // 缓存模式
@@ -88,8 +83,7 @@ public class ORMClient {
         return self.currentSchema
     }
     
-    // 创建查询构建器
-    public func createQuery() -> QueryBuilder {
+    // 创建查询构建�?    public func createQuery() -> QueryBuilder {
         return QueryBuilder(
             connectionPool: self.connectionPool,
             schema: self.currentSchema
@@ -280,16 +274,14 @@ public class ORMClient {
         return try await connection.execute(sql: sql, parameters: parameters, returning: T.self)
     }
     
-    // 执行原生SQL命令（不返回结果）
-    public func executeCommand(sql: String, parameters: Array<Any> = []) async throws -> Int64 {
+    // 执行原生SQL命令（不返回结果�?    public func executeCommand(sql: String, parameters: Array<Any> = []) async throws -> Int64 {
         let connection = try await self.connectionPool.getConnection()
         defer { self.connectionPool.releaseConnection(connection: connection) }
         
         return try await connection.execute(sql: sql, parameters: parameters)
     }
     
-    // 开始事务
-    public func beginTransaction() async throws -> Transaction {
+    // 开始事�?    public func beginTransaction() async throws -> Transaction {
         let connection = try await self.connectionPool.getConnection()
         return try await connection.beginTransaction()
     }
@@ -320,8 +312,7 @@ public class ORMClient {
         }
     }
     
-    // 获取连接池统计信息
-    public func getConnectionPoolStats() -> ConnectionPoolStats {
+    // 获取连接池统计信�?    public func getConnectionPoolStats() -> ConnectionPoolStats {
         return self.connectionPool.getStats()
     }
     
@@ -331,8 +322,7 @@ public class ORMClient {
         self.queryCache.clear()
     }
     
-    // 关闭客户端
-    public func close() async throws {
+    // 关闭客户�?    public func close() async throws {
         if self.isInitialized {
             try await self.connectionPool.close()
             self.isInitialized = false
@@ -340,10 +330,8 @@ public class ORMClient {
     }
 }
 
-// 查询构建器
-public class QueryBuilder {
-    // 连接池
-    private let connectionPool: ConnectionPool
+// 查询构建�?public class QueryBuilder {
+    // 连接�?    private let connectionPool: ConnectionPool
     
     // 当前模式
     private let schema: Schema?
@@ -362,8 +350,7 @@ public class QueryBuilder {
     private var insertValues: Any?
     private var updateValues: Dictionary<String, Any> = [:]
     
-    // 构造函数
-    public init(connectionPool: ConnectionPool, schema: Schema? = nil) {
+    // 构造函�?    public init(connectionPool: ConnectionPool, schema: Schema? = nil) {
         self.connectionPool = connectionPool
         self.schema = schema
     }
@@ -548,8 +535,7 @@ public class QueryBuilder {
     
     // 构建INSERT查询
     private func buildInsertQuery() -> String {
-        // 简化实现，实际需要根据实体类型动态构建
-        return "INSERT INTO \(self.fromTable ?? "") VALUES (...)"
+        // 简化实现，实际需要根据实体类型动态构�?        return "INSERT INTO \(self.fromTable ?? "") VALUES (...)"
     }
     
     // 构建UPDATE查询
@@ -620,8 +606,7 @@ public class WhereCondition {
     }
 }
 
-// 逻辑操作符
-public enum LogicalOperator: String {
+// 逻辑操作�?public enum LogicalOperator: String {
     case and = "AND"
     case or = "OR"
 }
@@ -701,18 +686,15 @@ public class PaginationResult<T> {
         self.totalPages = totalPages
     }
     
-    // 是否有下一页
-    public func hasNextPage() -> Bool {
+    // 是否有下一�?    public func hasNextPage() -> Bool {
         return self.page < self.totalPages
     }
     
-    // 是否有上一页
-    public func hasPreviousPage() -> Bool {
+    // 是否有上一�?    public func hasPreviousPage() -> Bool {
         return self.page > 1
     }
     
-    // 获取总页数
-    public func getTotalPages() -> Int32 {
+    // 获取总页�?    public func getTotalPages() -> Int32 {
         return self.totalPages
     }
     

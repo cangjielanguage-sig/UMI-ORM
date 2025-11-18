@@ -5,19 +5,19 @@
  * complete within 3 seconds as specified in the requirements.
  */
 
-package umi_orm.tests.performance
+package umi.orm.tests.performance
 
 import std.collections.*
 import std.string.*
 import std.convert.*
 import std.time.*
 import std.unittest.*
-import umi_orm.core.*
-import umi_orm.core.database.*
-import umi_orm.core.schema.*
-import umi_orm.core.sync.*
-import umi_orm.core.sync.engine.*
-import umi_orm.utils.*
+import umi.orm.core.*
+import umi.orm.core.database.*
+import umi.orm.core.schema.*
+import umi.orm.core.sync.*
+import umi.orm.core.sync.engine.*
+import umi.orm.utils.*
 
 /// Sync Performance Benchmark
 @TestClass
@@ -219,7 +219,7 @@ public class SyncPerformanceBenchmark {
             message: "Average sync operation latency must be <= \(maxAvgLatency.milliseconds)ms, actual: \(avgLatency.milliseconds)ms"
         )
         
-        self.logger.info("âœ“ Sync performance benchmark PASSED - 95% of operations within \(self.benchmarkConfig.targetLatency.milliseconds)ms target")
+        self.logger.info("âœ?Sync performance benchmark PASSED - 95% of operations within \(self.benchmarkConfig.targetLatency.milliseconds)ms target")
     }
     
     /// Test concurrent sync performance
@@ -313,7 +313,7 @@ public class SyncPerformanceBenchmark {
             message: "For concurrent sync, at least 95% of operations must complete within \(self.benchmarkConfig.targetLatency.milliseconds)ms, actual: \(p95WithinTarget.formatted(to: 2))%"
         )
         
-        self.logger.info("âœ“ Concurrent sync performance benchmark PASSED")
+        self.logger.info("âœ?Concurrent sync performance benchmark PASSED")
     }
     
     /// Test sync performance with increasing data loads
@@ -354,7 +354,7 @@ public class SyncPerformanceBenchmark {
             self.logger.debug("Latency increased by \(latencyIncrease.formatted(to: 2))% when data size increased from \(prev.dataSize) to \(curr.dataSize)")
         }
         
-        self.logger.info("âœ“ Sync performance with increasing loads benchmark PASSED")
+        self.logger.info("âœ?Sync performance with increasing loads benchmark PASSED")
     }
     
     /// Test real-time sync performance (low latency requirement)
@@ -421,7 +421,7 @@ public class SyncPerformanceBenchmark {
             message: "Success rate for real-time sync must be >= 98%, actual: \(successRate.formatted(to: 2))%"
         )
         
-        self.logger.info("âœ“ Real-time sync performance benchmark PASSED")
+        self.logger.info("âœ?Real-time sync performance benchmark PASSED")
     }
     
     /// Test sync performance with different database types
@@ -455,7 +455,7 @@ public class SyncPerformanceBenchmark {
             )
         }
         
-        self.logger.info("âœ“ Cross-database sync performance benchmark PASSED")
+        self.logger.info("âœ?Cross-database sync performance benchmark PASSED")
     }
     
     // MARK: - Helper Methods

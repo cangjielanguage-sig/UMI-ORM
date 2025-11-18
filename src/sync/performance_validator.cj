@@ -5,17 +5,17 @@
  * within 3 seconds as specified in the performance requirements.
  */
 
-package umi_orm.src.sync
+package umi.orm.src.sync
 
 import std.collections.*
 import std.string.*
 import std.convert.*
 import std.time.*
-import umi_orm.core.*
-import umi_orm.core.database.*
-import umi_orm.core.sync.*
-import umi_orm.core.schema.*
-import umi_orm.utils.*
+import umi.orm.core.*
+import umi.orm.core.database.*
+import umi.orm.core.sync.*
+import umi.orm.core.schema.*
+import umi.orm.utils.*
 
 /// Performance Validation Result
 public class PerformanceValidationResult {

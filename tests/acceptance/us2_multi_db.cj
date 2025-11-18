@@ -1,23 +1,23 @@
 /*
  * UMI-ORM - User Story 2 Acceptance Tests
  *
- * Acceptance tests for User Story 2: Same business logic â†’ different databases â†’ identical results
+ * Acceptance tests for User Story 2: Same business logic â†?different databases â†?identical results
  * Validates that the ORM provides consistent results across all supported database types.
  */
 
-package umi_orm.tests.acceptance.us2_multi_db
+package umi.orm.tests.acceptance.us2_multi_db
 
 import std.collections.*
 import std.string.*
 import std.convert.*
 import std.time.*
 import std.unittest.*
-import umi_orm.core.*
-import umi_orm.core.database.*
-import umi_orm.core.schema.*
-import umi_orm.core.query.*
-import umi_orm.core.orm.*
-import umi_orm.utils.*
+import umi.orm.core.*
+import umi.orm.core.database.*
+import umi.orm.core.schema.*
+import umi.orm.core.query.*
+import umi.orm.core.orm.*
+import umi.orm.utils.*
 
 @TestClass
 public class UserStory2AcceptanceTests {
@@ -64,10 +64,10 @@ public class UserStory2AcceptanceTests {
         self.logger.info("User Story 2 acceptance tests cleaned up")
     }
     
-    /// Main acceptance test: Same business logic â†’ different databases â†’ identical results
+    /// Main acceptance test: Same business logic â†?different databases â†?identical results
     @Test
     public func testSameBusinessLogicAcrossDatabases() throws {
-        self.logger.info("Starting main acceptance test: Same business logic â†’ different databases â†’ identical results")
+        self.logger.info("Starting main acceptance test: Same business logic â†?different databases â†?identical results")
         
         // Validate that we have at least 2 database adapters to compare
         guard self.dbAdapters.size >= 2 else {
@@ -111,7 +111,7 @@ public class UserStory2AcceptanceTests {
         // Verify that the end state is consistent across all databases
         try self.validateConsistentFinalState()
         
-        self.logger.info("âœ“ Acceptance test PASSED: Same business logic produces identical results across all database types")
+        self.logger.info("âœ?Acceptance test PASSED: Same business logic produces identical results across all database types")
     }
     
     /// Test CRUD operations consistency across databases
@@ -190,7 +190,7 @@ public class UserStory2AcceptanceTests {
             )
         }
         
-        self.logger.info("âœ“ CRUD operations consistency test passed")
+        self.logger.info("âœ?CRUD operations consistency test passed")
     }
     
     /// Test query operations consistency
@@ -235,7 +235,7 @@ public class UserStory2AcceptanceTests {
             }
         }
         
-        self.logger.info("âœ“ Query operations consistency test passed")
+        self.logger.info("âœ?Query operations consistency test passed")
     }
     
     /// Test transaction consistency across databases
@@ -295,7 +295,7 @@ public class UserStory2AcceptanceTests {
             )
         }
         
-        self.logger.info("âœ“ Transaction consistency test passed")
+        self.logger.info("âœ?Transaction consistency test passed")
     }
     
     /// Test relationship handling consistency (for relational databases)
@@ -329,7 +329,7 @@ public class UserStory2AcceptanceTests {
             // In a real implementation, we would compare these results as well
         }
         
-        self.logger.info("âœ“ Relationship consistency test passed")
+        self.logger.info("âœ?Relationship consistency test passed")
     }
     
     /// Test performance consistency across databases
@@ -384,7 +384,7 @@ public class UserStory2AcceptanceTests {
             self.logger.info("\(dbType) performance: avg=\(metrics.avgLatency.milliseconds)ms, ops/sec=\(metrics.throughput)")
         }
         
-        self.logger.info("âœ“ Performance consistency test passed")
+        self.logger.info("âœ?Performance consistency test passed")
     }
     
     /// Test error handling consistency across databases
@@ -414,7 +414,7 @@ public class UserStory2AcceptanceTests {
             }
         }
         
-        self.logger.info("âœ“ Error handling consistency test passed")
+        self.logger.info("âœ?Error handling consistency test passed")
     }
     
     // MARK: - Helper Methods
@@ -440,7 +440,7 @@ public class UserStory2AcceptanceTests {
         try sqliteAdapter.connect(config: sqliteConfig)
         self.dbAdapters[.SQLite] = sqliteAdapter
         
-        print("âœ“ Initialized SQLite adapter")
+        print("âœ?Initialized SQLite adapter")
         
         // For other databases, we'd connect to test instances
         // Since we don't have actual test databases running, we'll create mock adapters

@@ -5,17 +5,17 @@
  * tracking key performance indicators and system health metrics.
  */
 
-package umi_orm.monitoring
+package umi.orm.monitoring
 
 import std.collections.*
 import std.string.*
 import std.convert.*
 import std.time.*
 import std.json.*
-import umi_orm.core.*
-import umi_orm.core.database.*
-import umi_orm.core.sync.*
-import umi_orm.utils.*
+import umi.orm.core.*
+import umi.orm.core.database.*
+import umi.orm.core.sync.*
+import umi.orm.utils.*
 
 /// Performance Metric Types
 public enum MetricType {

@@ -5,16 +5,16 @@
  * unified ORM queries into database-specific SQL or query formats.
  */
 
-package umi_orm.core.orm
+package umi.orm.core.orm
 
 import std.collections.*
 import std.string.*
 import std.convert.*
 import std.time.*
-import umi_orm.core.*
-import umi_orm.core.database.*
-import umi_orm.core.query.*
-import umi_orm.core.schema.*
+import umi.orm.core.*
+import umi.orm.core.database.*
+import umi.orm.core.query.*
+import umi.orm.core.schema.*
 
 /// Query Translation Result
 public class TranslationResult {

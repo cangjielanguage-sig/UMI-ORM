@@ -2,23 +2,23 @@
  * UMI-ORM - User Story 3 Acceptance Tests
  *
  * Acceptance tests for User Story 3: Data synchronization with consistency guarantee.
- * Tests the end-to-end flow: Modify data in nodes â†’ sync operation â†’ consistent state.
+ * Tests the end-to-end flow: Modify data in nodes â†?sync operation â†?consistent state.
  */
 
-package umi_orm.tests.acceptance.us3_sync
+package umi.orm.tests.acceptance.us3_sync
 
 import std.collections.*
 import std.string.*
 import std.convert.*
 import std.time.*
 import std.unittest.*
-import umi_orm.core.*
-import umi_orm.core.database.*
-import umi_orm.core.schema.*
-import umi_orm.core.sync.*
-import umi_orm.core.sync.engine.*
-import umi_orm.core.sync.cdc.*
-import umi_orm.utils.*
+import umi.orm.core.*
+import umi.orm.core.database.*
+import umi.orm.core.schema.*
+import umi.orm.core.sync.*
+import umi.orm.core.sync.engine.*
+import umi.orm.core.sync.cdc.*
+import umi.orm.utils.*
 
 /// Acceptance Test for User Story 3: Data Synchronization
 @TestClass
@@ -110,10 +110,10 @@ public class UserStory3SyncAcceptanceTest {
         self.logger.info("User Story 3 acceptance tests completed in \(duration.milliseconds)ms")
     }
     
-    /// Main acceptance test: Modify data in nodes â†’ sync operation â†’ consistent state
+    /// Main acceptance test: Modify data in nodes â†?sync operation â†?consistent state
     @Test
     public func testModifyDataSyncConsistentState() throws {
-        self.logger.info("Starting main acceptance test: Modify data in nodes â†’ sync operation â†’ consistent state")
+        self.logger.info("Starting main acceptance test: Modify data in nodes â†?sync operation â†?consistent state")
         
         // Step 1: Create baseline data in both source and target databases
         let baselineData = try self.createBaselineData()
@@ -144,7 +144,7 @@ public class UserStory3SyncAcceptanceTest {
             message: "After sync, source and target databases should have consistent state"
         )
         
-        self.logger.info("âœ“ Main acceptance test PASSED: Data modification â†’ sync â†’ consistent state verified")
+        self.logger.info("âœ?Main acceptance test PASSED: Data modification â†?sync â†?consistent state verified")
     }
     
     /// Test incremental synchronization scenario
@@ -196,7 +196,7 @@ public class UserStory3SyncAcceptanceTest {
             message: "Data should be consistent after incremental sync"
         )
         
-        self.logger.info("âœ“ Incremental sync acceptance test PASSED")
+        self.logger.info("âœ?Incremental sync acceptance test PASSED")
     }
     
     /// Test real-time synchronization scenario
@@ -271,7 +271,7 @@ public class UserStory3SyncAcceptanceTest {
             message: "Data should be consistent after real-time sync operation"
         )
         
-        self.logger.info("âœ“ Real-time sync acceptance test PASSED")
+        self.logger.info("âœ?Real-time sync acceptance test PASSED")
     }
     
     /// Test conflict resolution during sync
@@ -334,7 +334,7 @@ public class UserStory3SyncAcceptanceTest {
         let sourceWinsResult = try self.syncEngine!.performSync(operation: sourceWinsSync)
         assertTrue(sourceWinsResult.success, message: "Source-wins conflict resolution should succeed")
         
-        self.logger.info("âœ“ Conflict resolution acceptance test PASSED")
+        self.logger.info("âœ?Conflict resolution acceptance test PASSED")
     }
     
     /// Test error recovery and retry mechanisms
@@ -392,7 +392,7 @@ public class UserStory3SyncAcceptanceTest {
             message: "Data should be consistent after recovery sync"
         )
         
-        self.logger.info("âœ“ Error recovery and retry acceptance test PASSED")
+        self.logger.info("âœ?Error recovery and retry acceptance test PASSED")
     }
     
     /// Test sync with different data types
@@ -455,7 +455,7 @@ public class UserStory3SyncAcceptanceTest {
             }
         }
         
-        self.logger.info("âœ“ Sync with different data types acceptance test PASSED")
+        self.logger.info("âœ?Sync with different data types acceptance test PASSED")
     }
     
     /// Test sync performance requirements (95% of syncs complete in 3 seconds)
@@ -532,7 +532,7 @@ public class UserStory3SyncAcceptanceTest {
             message: "Success rate (\(successRate)%) should be >= 95%"
         )
         
-        self.logger.info("âœ“ Sync performance requirements acceptance test PASSED")
+        self.logger.info("âœ?Sync performance requirements acceptance test PASSED")
     }
     
     /// Test end-to-end workflow with multiple entities
@@ -630,7 +630,7 @@ public class UserStory3SyncAcceptanceTest {
             )
         }
         
-        self.logger.info("âœ“ Multi-entity sync workflow acceptance test PASSED")
+        self.logger.info("âœ?Multi-entity sync workflow acceptance test PASSED")
     }
     
     /// Test large dataset synchronization
@@ -695,7 +695,7 @@ public class UserStory3SyncAcceptanceTest {
             message: "Average sync time per record should be under 10ms, got \(averageDurationPerRecord.milliseconds)ms"
         )
         
-        self.logger.info("âœ“ Large dataset sync acceptance test PASSED")
+        self.logger.info("âœ?Large dataset sync acceptance test PASSED")
     }
     
     /// Test sync with complex filtering and conditions
@@ -742,7 +742,7 @@ public class UserStory3SyncAcceptanceTest {
         // All active users should be synced, inactive ones should not be in target yet
         // This depends on implementation details of how filtering is applied
         
-        self.logger.info("âœ“ Sync with complex filtering acceptance test PASSED")
+        self.logger.info("âœ?Sync with complex filtering acceptance test PASSED")
     }
     
     // MARK: - Helper Methods

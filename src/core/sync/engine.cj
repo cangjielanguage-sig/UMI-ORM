@@ -5,15 +5,15 @@
  * coordinating between different components like conflict resolution, CDC, scheduling, etc.
  */
 
-package umi_orm.core.sync
+package umi.orm.core.sync
 
 import std.collections.*
 import std.string.*
 import std.convert.*
 import std.time.*
-import umi_orm.core.*
-import umi_orm.core.database.*
-import umi_orm.core.sync.conflict_resolver.*
+import umi.orm.core.*
+import umi.orm.core.database.*
+import umi.orm.core.sync.conflict_resolver.*
 
 /// Sync Engine Protocol
 /// Defines the interface for the synchronization engine

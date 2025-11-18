@@ -5,20 +5,20 @@
  * works correctly for Chinese and English languages.
  */
 
-package umi_orm.tests.unit.i18n
+package umi.orm.tests.unit.i18n
 
 import std.collections.*
 import std.string.*
 import std.convert.*
 import std.time.*
 import std.unittest.*
-import umi_orm.core.*
-import umi_orm.core.database.*
-import umi_orm.core.schema.*
-import umi_orm.i18n.*
-import umi_orm.i18n.zh_CN.*
-import umi_orm.i18n.en_US.*
-import umi_orm.utils.*
+import umi.orm.core.*
+import umi.orm.core.database.*
+import umi.orm.core.schema.*
+import umi.orm.i18n.*
+import umi.orm.i18n.zh_CN.*
+import umi.orm.i18n.en_US.*
+import umi.orm.utils.*
 
 @TestClass
 public class I18nUnitTests {
@@ -102,7 +102,7 @@ public class I18nUnitTests {
             message: "Chinese localized string should contain interpolated parameters"
         )
         
-        self.logger.info("✓ Parameter interpolation tests completed")
+        self.logger.info("�?Parameter interpolation tests completed")
     }
     
     /// Test language detection from text content
@@ -121,7 +121,7 @@ public class I18nUnitTests {
         )
         
         // Test with Chinese text  
-        let chineseText = "这是一些中文汉字字符测试"
+        let chineseText = "这是一些中文汉字字符测�?
         let detectedLangCn = detector.detectLanguage(text: chineseText)
         assertTrue(
             detectedLangCn != None && detectedLangCn?.languageCode.startsWith("zh") == true,
@@ -144,7 +144,7 @@ public class I18nUnitTests {
             message: "Empty text should return None for language detection"
         )
         
-        self.logger.info("✓ Language detection tests completed")
+        self.logger.info("�?Language detection tests completed")
     }
     
     /// Test supported locales
@@ -180,7 +180,7 @@ public class I18nUnitTests {
             message: "Supported locales should include English and Chinese"
         )
         
-        self.logger.info("✓ Supported locales tests completed")
+        self.logger.info("�?Supported locales tests completed")
     }
     
     /// Test fallback behavior when translation is missing
@@ -210,7 +210,7 @@ public class I18nUnitTests {
             message: "Chinese fallback should return meaningful content"
         )
         
-        self.logger.info("✓ Fallback behavior tests completed")
+        self.logger.info("�?Fallback behavior tests completed")
     }
     
     /// Test validation error localization
@@ -247,7 +247,7 @@ public class I18nUnitTests {
             self.logger.debug("  Validation error '\(errorKey)' - EN: \(enError), CN: \(cnError)")
         }
         
-        self.logger.info("✓ Validation error localization tests completed")
+        self.logger.info("�?Validation error localization tests completed")
     }
     
     /// Test database error localization
@@ -285,7 +285,7 @@ public class I18nUnitTests {
             self.logger.debug("  Database error '\(errorKey)' - EN: \(enError), CN: \(cnError)")
         }
         
-        self.logger.info("✓ Database error localization tests completed")
+        self.logger.info("�?Database error localization tests completed")
     }
     
     /// Test sync operation localization
@@ -324,7 +324,7 @@ public class I18nUnitTests {
             self.logger.debug("  Sync text '\(syncKey)' - EN: \(enText), CN: \(cnText)")
         }
         
-        self.logger.info("✓ Sync operation localization tests completed")
+        self.logger.info("�?Sync operation localization tests completed")
     }
     
     /// Test CRUD operation localization
@@ -365,7 +365,7 @@ public class I18nUnitTests {
             self.logger.debug("  CRUD text '\(crudKey)' - EN: \(enText), CN: \(cnText)")
         }
         
-        self.logger.info("✓ CRUD operation localization tests completed")
+        self.logger.info("�?CRUD operation localization tests completed")
     }
     
     /// Test performance-related localization
@@ -405,7 +405,7 @@ public class I18nUnitTests {
             self.logger.debug("  Performance text '\(perfKey)' - EN: \(enText), CN: \(cnText)")
         }
         
-        self.logger.info("✓ Performance-related localization tests completed")
+        self.logger.info("�?Performance-related localization tests completed")
     }
     
     /// Test security-related localization
@@ -444,7 +444,7 @@ public class I18nUnitTests {
             self.logger.debug("  Security text '\(securityKey)' - EN: \(enText), CN: \(cnText)")
         }
         
-        self.logger.info("✓ Security-related localization tests completed")
+        self.logger.info("�?Security-related localization tests completed")
     }
     
     /// Test API endpoint localization
@@ -485,7 +485,7 @@ public class I18nUnitTests {
             self.logger.debug("  API text '\(apiKey)' - EN: \(enText), CN: \(cnText)")
         }
         
-        self.logger.info("✓ API endpoint localization tests completed")
+        self.logger.info("�?API endpoint localization tests completed")
     }
     
     /// Test CLI command localization
@@ -525,7 +525,7 @@ public class I18nUnitTests {
             self.logger.debug("  CLI text '\(cliKey)' - EN: \(enText), CN: \(cnText)")
         }
         
-        self.logger.info("✓ CLI command localization tests completed")
+        self.logger.info("�?CLI command localization tests completed")
     }
     
     /// Test localization consistency across locales
@@ -562,7 +562,7 @@ public class I18nUnitTests {
             self.logger.debug("  Consistency test '\(key)' - EN: '\(enText)', CN: '\(cnText)'")
         }
         
-        self.logger.info("✓ Localization consistency tests completed")
+        self.logger.info("�?Localization consistency tests completed")
     }
     
     /// Test dynamic locale switching
@@ -604,7 +604,7 @@ public class I18nUnitTests {
             message: "Locale switching should allow access to appropriate translations"
         )
         
-        self.logger.info("✓ Dynamic locale switching tests completed")
+        self.logger.info("�?Dynamic locale switching tests completed")
     }
     
     /// Test performance of localization lookup
@@ -643,7 +643,7 @@ public class I18nUnitTests {
             message: "Average localization lookup should be < 1ms, actual: \(avgTimePerLookup.formatted(to: 5))ms"
         )
         
-        self.logger.info("✓ Localization performance tests completed")
+        self.logger.info("�?Localization performance tests completed")
     }
     
     /// Test error condition handling in localization
@@ -674,7 +674,7 @@ public class I18nUnitTests {
         let specialKeyResult = manager.getText(key: specialKey, locale: englishLocale)
         // The result may just be the key itself if not found, but shouldn't crash
         
-        self.logger.info("✓ Error condition handling tests completed")
+        self.logger.info("�?Error condition handling tests completed")
     }
     
     // MARK: - Helper Methods

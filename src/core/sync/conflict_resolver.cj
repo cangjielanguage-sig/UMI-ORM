@@ -5,13 +5,13 @@
  * conflicts during data synchronization, with a focus on Last-Write-Wins strategy.
  */
 
-package umi_orm.core.sync.conflict_resolver
+package umi.orm.core.sync.conflict_resolver
 
 import std.collections.*
 import std.string.*
 import std.convert.*
 import std.time.*
-import umi_orm.core.sync.*
+import umi.orm.core.sync.*
 
 /// Conflict Resolution Context
 /// Provides context for conflict resolution including source/target info

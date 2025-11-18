@@ -5,16 +5,16 @@
  * and database combinations.
  */
 
-package umi_orm.examples.sync_configs
+package umi.orm.examples.sync_configs
 
 import std.collections.*
 import std.string.*
 import std.convert.*
 import std.time.*
-import umi_orm.core.*
-import umi_orm.core.database.*
-import umi_orm.core.sync.*
-import umi_orm.core.schema.*
+import umi.orm.core.*
+import umi.orm.core.database.*
+import umi.orm.core.sync.*
+import umi.orm.core.schema.*
 
 /// Sync Configuration Examples
 public class SyncConfigurationExamples {

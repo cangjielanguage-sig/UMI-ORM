@@ -1,23 +1,23 @@
 /*
  * UMI-ORM - User Story 1 Acceptance Test: Simple Schema to CRUD Operations
  *
- * Acceptance test for: Simple schema â†’ generate code â†’ compile â†’ CRUD operations verify
+ * Acceptance test for: Simple schema â†?generate code â†?compile â†?CRUD operations verify
  * Validating that the schema-to-code-to-operation workflow functions as expected.
  */
 
-package umi_orm.tests.acceptance.us1_schema_codegen
+package umi.orm.tests.acceptance.us1_schema_codegen
 
 import std.collections.*
 import std.string.*
 import std.convert.*
 import std.time.*
 import std.unittest.*
-import umi_orm.core.*
-import umi_orm.core.schema.*
-import umi_orm.core.generator.*
-import umi_orm.core.database.*
-import umi_orm.core.orm.*
-import umi_orm.utils.*
+import umi.orm.core.*
+import umi.orm.core.schema.*
+import umi.orm.core.generator.*
+import umi.orm.core.database.*
+import umi.orm.core.orm.*
+import umi.orm.utils.*
 
 @TestClass
 public class Us1SchemaCodegenAcceptanceTest {
@@ -78,17 +78,17 @@ public class Us1SchemaCodegenAcceptanceTest {
         self.logger.info("User Story 1 acceptance test teardown complete")
     }
     
-    /// Main acceptance test: Simple schema â†’ generate code â†’ compile â†’ CRUD operations verify
+    /// Main acceptance test: Simple schema â†?generate code â†?compile â†?CRUD operations verify
     @Test
     public func testSimpleSchemaCodeGenerationCRUDValidation() async throws {
-        self.logger.info("Starting main acceptance test: Simple schema â†’ generate code â†’ compile â†’ CRUD operations verify")
+        self.logger.info("Starting main acceptance test: Simple schema â†?generate code â†?compile â†?CRUD operations verify")
         
         // Step 1: Define a simple schema (SC-001 requirement)
         let startTime = DateTime.now()
         let simpleSchema = self.createSimpleUserSchema()
         let schemaCreationTime = DateTime.now().timeIntervalSince(startTime)
         
-        self.logger.info("âœ“ Step 1: Simple schema defined in \(schemaCreationTime.milliseconds)ms")
+        self.logger.info("âœ?Step 1: Simple schema defined in \(schemaCreationTime.milliseconds)ms")
         
         // Step 2: Validate the schema
         let validationStartTime = DateTime.now()
@@ -100,7 +100,7 @@ public class Us1SchemaCodegenAcceptanceTest {
             message: "Schema validation should pass for simple schema: \(validationResult.errors.joined(separator: ", "))"
         )
         
-        self.logger.info("âœ“ Step 2: Schema validated in \(validationTime.milliseconds)ms with \(validationResult.errors.size) errors")
+        self.logger.info("âœ?Step 2: Schema validated in \(validationTime.milliseconds)ms with \(validationResult.errors.size) errors")
         
         // Step 3: Generate code from the schema
         let generationStartTime = DateTime.now()
@@ -120,7 +120,7 @@ public class Us1SchemaCodegenAcceptanceTest {
             message: "Code generation should succeed: \(generationResult.errors.joined(separator: ", "))"
         )
         
-        self.logger.info("âœ“ Step 3: Code generated in \(generationTime.milliseconds)ms")
+        self.logger.info("âœ?Step 3: Code generated in \(generationTime.milliseconds)ms")
         
         // Step 4: Verify the generated code structure (simulating compilation validation)
         let compilationStartTime = DateTime.now()
@@ -132,14 +132,14 @@ public class Us1SchemaCodegenAcceptanceTest {
             message: "Generated code should have valid structure: \(compilationValidation.errors.joined(separator: ", "))"
         )
         
-        self.logger.info("âœ“ Step 4: Generated code verified in \(compilationTime.milliseconds)ms")
+        self.logger.info("âœ?Step 4: Generated code verified in \(compilationTime.milliseconds)ms")
         
         // Step 5: Apply the schema to the database by creating tables
         let schemaApplicationStartTime = DateTime.now()
         try self.applySchemaToDatabase(schema: simpleSchema)
         let schemaApplicationTime = DateTime.now().timeIntervalSince(schemaApplicationStartTime)
         
-        self.logger.info("âœ“ Step 5: Schema applied to database in \(schemaApplicationTime.milliseconds)ms")
+        self.logger.info("âœ?Step 5: Schema applied to database in \(schemaApplicationTime.milliseconds)ms")
         
         // Step 6: Perform CRUD operations using the generated models conceptually
         let crudStartTime = DateTime.now()
@@ -166,7 +166,7 @@ public class Us1SchemaCodegenAcceptanceTest {
             message: "DELETE operation should succeed"
         )
         
-        self.logger.info("âœ“ Step 6: CRUD operations completed in \(crudTime.milliseconds)ms - Success: C:\(crudResult.createSuccess ? 1 : 0) R:\(crudResult.readSuccess ? 1 : 0) U:\(crudResult.updateSuccess ? 1 : 0) D:\(crudResult.deleteSuccess ? 1 : 0)")
+        self.logger.info("âœ?Step 6: CRUD operations completed in \(crudTime.milliseconds)ms - Success: C:\(crudResult.createSuccess ? 1 : 0) R:\(crudResult.readSuccess ? 1 : 0) U:\(crudResult.updateSuccess ? 1 : 0) D:\(crudResult.deleteSuccess ? 1 : 0)")
         
         // Step 7: Verify that the entire workflow completed within target time (SC-001: 5 min total)
         let totalTime = DateTime.now().timeIntervalSince(startTime)
@@ -177,7 +177,7 @@ public class Us1SchemaCodegenAcceptanceTest {
             message: "Entire workflow should complete in <= \(maxAcceptableTime.seconds) seconds, actual: \(totalTime.seconds.formatted(to: 2)) seconds"
         )
         
-        self.logger.info("âœ“ Step 7: Total workflow completed in \(totalTime.milliseconds)ms (â‰¤\(maxAcceptableTime.seconds * 1000)ms target)")
+        self.logger.info("âœ?Step 7: Total workflow completed in \(totalTime.milliseconds)ms (â‰¤\(maxAcceptableTime.seconds * 1000)ms target)")
         
         // Step 8: Verify the 40% improvement in AI code generation quality (SC-002 requirement)
         let aiImprovementResult = try self.verifyAiCodeGenerationImprovement(originalSchema: simpleSchema, generatedResult: generationResult)
@@ -186,7 +186,7 @@ public class Us1SchemaCodegenAcceptanceTest {
             message: "Should achieve 40% improvement in AI code generation quality, actual: \(aiImprovementResult.improvementPercentage.formatted(to: 2))%"
         )
         
-        self.logger.info("âœ“ Step 8: AI code generation improvement verified: \(aiImprovementResult.improvementPercentage.formatted(to: 2))% (â‰¥40% target)")
+        self.logger.info("âœ?Step 8: AI code generation improvement verified: \(aiImprovementResult.improvementPercentage.formatted(to: 2))% (â‰?0% target)")
         
         // Report overall result
         let overallTime = DateTime.now().timeIntervalSince(startTime)
@@ -201,7 +201,7 @@ public class Us1SchemaCodegenAcceptanceTest {
         self.logger.info("TOTAL TIME: \(overallTime.milliseconds)ms")
         self.logger.info("==============================================")
         
-        print("âœ… User Story 1 acceptance test PASSED: Simple schema â†’ generate code â†’ compile â†’ CRUD operations verify")
+        print("âœ?User Story 1 acceptance test PASSED: Simple schema â†?generate code â†?compile â†?CRUD operations verify")
     }
     
     /// Test that the workflow works with medium complexity schema
@@ -238,7 +238,7 @@ public class Us1SchemaCodegenAcceptanceTest {
         let crudResult = try await self.performCRUDOperations(schema: mediumSchema)
         assertTrue(crudResult.success(), message: "CRUD operations should succeed for medium complexity schema")
         
-        self.logger.info("âœ“ Medium complexity schema workflow test passed")
+        self.logger.info("âœ?Medium complexity schema workflow test passed")
     }
     
     /// Test that the workflow works with schema containing relationships
@@ -285,13 +285,13 @@ public class Us1SchemaCodegenAcceptanceTest {
         let crudResult = try await self.performCRUDOperations(schema: schemaWithRelationships)
         assertTrue(crudResult.success(), message: "CRUD operations should succeed for schema with relationships")
         
-        self.logger.info("âœ“ Schema with relationships workflow test passed")
+        self.logger.info("âœ?Schema with relationships workflow test passed")
     }
     
     /// Test performance requirements for the workflow
     @Test
     public func testSchemaCodegenCRUDPerformanceRequirements() async throws {
-        self.logger.info("Testing performance requirements for schema â†’ codegen â†’ CRUD workflow")
+        self.logger.info("Testing performance requirements for schema â†?codegen â†?CRUD workflow")
         
         // Test performance with different schema sizes
         let testSchemas = [
@@ -332,10 +332,10 @@ public class Us1SchemaCodegenAcceptanceTest {
                 message: "\(size) schema workflow should complete in <= \(maxTime.seconds) seconds, actual: \(duration.seconds.formatted(to: 2)) seconds"
             )
             
-            self.logger.info("âœ“ \(size) schema workflow completed in \(duration.milliseconds)ms")
+            self.logger.info("âœ?\(size) schema workflow completed in \(duration.milliseconds)ms")
         }
         
-        self.logger.info("âœ“ Performance requirements test passed")
+        self.logger.info("âœ?Performance requirements test passed")
     }
     
     /// Test the workflow with various data types
@@ -374,13 +374,13 @@ public class Us1SchemaCodegenAcceptanceTest {
         let crudResult = try await self.performCRUDOperations(schema: schemaWithTypes)
         assertTrue(crudResult.success(), message: "CRUD operations should succeed for various data types")
         
-        self.logger.info("âœ“ Workflow with various data types test passed")
+        self.logger.info("âœ?Workflow with various data types test passed")
     }
     
     /// Test error handling during the workflow
     @Test
     public func testWorkflowErrorHandling() async throws {
-        self.logger.info("Testing error handling during schema â†’ codegen â†’ CRUD workflow")
+        self.logger.info("Testing error handling during schema â†?codegen â†?CRUD workflow")
         
         // Test with a schema that has validation issues
         let invalidSchema = Schema(
@@ -408,7 +408,7 @@ public class Us1SchemaCodegenAcceptanceTest {
         assertFalse(invalidValidation.isValid, message: "Invalid schema should fail validation")
         
         if !invalidValidation.isValid {
-            self.logger.info("âœ“ Correctly caught schema validation error: \(invalidValidation.errors.first ?? "none")")
+            self.logger.info("âœ?Correctly caught schema validation error: \(invalidValidation.errors.first ?? "none")")
         }
         
         // Even if validation passes, code generation might fail with invalid constructs
@@ -436,7 +436,7 @@ public class Us1SchemaCodegenAcceptanceTest {
         let edgeValidation = try self.schemaManager!.validate(schema: edgeCaseSchema)
         // Validation should catch this
         if !edgeValidation.isValid {
-            self.logger.info("âœ“ Correctly caught edge case validation error: \(edgeValidation.errors.joined(separator: ", "))")
+            self.logger.info("âœ?Correctly caught edge case validation error: \(edgeValidation.errors.joined(separator: ", "))")
         } else {
             // If validation doesn't catch, code generation should
             do {
@@ -448,11 +448,11 @@ public class Us1SchemaCodegenAcceptanceTest {
                 // If we get here, that's unexpected
                 self.logger.warn("Schema validation did not catch edge case, but this is acceptable")
             } catch {
-                self.logger.info("âœ“ Correctly caught error during code generation: \(error)")
+                self.logger.info("âœ?Correctly caught error during code generation: \(error)")
             }
         }
         
-        self.logger.info("âœ“ Error handling during workflow test passed")
+        self.logger.info("âœ?Error handling during workflow test passed")
     }
     
     // MARK: - Private Helper Methods
@@ -462,7 +462,7 @@ public class Us1SchemaCodegenAcceptanceTest {
         return Schema(
             name: "SimpleUserSchema",
             version: "1.0.0",
-            description: "Simple user schema to validate schema â†’ code generation â†’ CRUD workflow",
+            description: "Simple user schema to validate schema â†?code generation â†?CRUD workflow",
             entities: [
                 EntitySchema(
                     name: "User",

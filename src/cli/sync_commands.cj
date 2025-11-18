@@ -157,7 +157,7 @@ public class SyncCommands {
         // Start continuous synchronization
         try await syncMgr.startContinuousSync()
         
-        print("âœ“ Continuous synchronization started")
+        print("âœ?Continuous synchronization started")
         print("Source: \(sourceDb!)")
         print("Target: \(targetDb!)")
         print("Type: \(syncType)")
@@ -173,7 +173,7 @@ public class SyncCommands {
         }
 
         try await syncMgr.stopContinuousSync()
-        print("âœ“ Continuous synchronization stopped")
+        print("âœ?Continuous synchronization stopped")
     }
 
     // Handle status command (show sync status)
@@ -296,7 +296,7 @@ public class SyncCommands {
         // Execute one-time synchronization
         let result = try await syncMgr.executeSync()
         
-        print("âœ“ Sync completed successfully")
+        print("âœ?Sync completed successfully")
         print("  Type: \(syncType)")
         print("  Tables synchronized: \(result.syncedTables.joined(separator: ", "))")
         print("  Records processed: \(result.totalRecords)")
@@ -429,7 +429,7 @@ public class SyncCommands {
         )
 
         try await fs.writeFile(path: configPath, content: configContent)
-        print("âœ“ Sync configuration created: \(configPath)")
+        print("âœ?Sync configuration created: \(configPath)")
     }
 
     // Handle delete command (delete sync operation)
@@ -456,7 +456,7 @@ public class SyncCommands {
         }
 
         try await syncMgr.deleteOperation(operationId: operationId!)
-        print("âœ“ Sync operation deleted: \(operationId!)")
+        print("âœ?Sync operation deleted: \(operationId!)")
     }
 
     // Handle config command (show or modify sync configuration)

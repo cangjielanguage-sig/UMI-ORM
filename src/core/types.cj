@@ -1,4 +1,4 @@
-package umi_orm.core
+package umi.orm.core
 
 import std.time.*
 import std.collections.*

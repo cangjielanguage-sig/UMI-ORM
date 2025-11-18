@@ -5,15 +5,15 @@
  * supporting both strong and eventual consistency models.
  */
 
-package umi_orm.core.sync
+package umi.orm.core.sync
 
 import std.collections.*
 import std.string.*
 import std.convert.*
 import std.time.*
-import umi_orm.core.*
-import umi_orm.core.database.*
-import umi_orm.utils.*
+import umi.orm.core.*
+import umi.orm.core.database.*
+import umi.orm.utils.*
 
 /// Consistency Level
 /// Defines the consistency level for synchronization operations

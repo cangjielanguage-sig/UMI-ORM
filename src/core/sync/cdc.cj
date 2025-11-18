@@ -5,15 +5,15 @@
  * modifications in databases for incremental synchronization.
  */
 
-package umi_orm.core.sync
+package umi.orm.core.sync
 
 import std.collections.*
 import std.string.*
 import std.convert.*
 import std.time.*
-import umi_orm.core.*
-import umi_orm.core.database.*
-import umi_orm.core.schema.*
+import umi.orm.core.*
+import umi.orm.core.database.*
+import umi.orm.core.schema.*
 
 /// Change Data Capture Interface
 /// Defines the interface for capturing data changes

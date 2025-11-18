@@ -5,15 +5,15 @@
  * sql_builder dependency to construct SQL queries for relational databases.
  */
 
-package umi_orm.core.query
+package umi.orm.core.query
 
 import std.collections.*
 import std.string.*
 import std.convert.*
 import std.time.*
-import umi_orm.core.*
-import umi_orm.core.database.*
-import umi_orm.core.schema.*
+import umi.orm.core.*
+import umi.orm.core.database.*
+import umi.orm.core.schema.*
 import sql_builder.*
 
 /// SQL Query Builder

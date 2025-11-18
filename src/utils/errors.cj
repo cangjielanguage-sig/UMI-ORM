@@ -1,4 +1,4 @@
-package umi_orm.utils
+package umi.orm.utils
 
 import std.unsafe.*
 import std.time.*

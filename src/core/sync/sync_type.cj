@@ -5,7 +5,7 @@
  * types of synchronization operations: FullSync, IncrementalSync, RealTimeSync.
  */
 
-package umi_orm.core.sync
+package umi.orm.core.sync
 
 /// Sync Type Enumeration
 /// Defines the different types of synchronization operations

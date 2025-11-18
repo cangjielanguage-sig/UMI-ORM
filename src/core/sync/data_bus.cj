@@ -5,14 +5,14 @@
  * in synchronization operations across multiple nodes.
  */
 
-package umi_orm.core.sync
+package umi.orm.core.sync
 
 import std.collections.*
 import std.string.*
 import std.convert.*
 import std.time.*
-import umi_orm.core.*
-import umi_orm.utils.*
+import umi.orm.core.*
+import umi.orm.utils.*
 
 /// Message Type for the data bus
 public enum MessageType {

@@ -5,7 +5,7 @@
  * RBAC (Role-Based Access Control) and JWT (JSON Web Token) support.
  */
 
-package umi_orm.security
+package umi.orm.security
 
 import std.collections.*
 import std.string.*
@@ -13,10 +13,10 @@ import std.convert.*
 import std.time.*
 import std.crypto.*
 import std.base64.*
-import umi_orm.core.*
-import umi_orm.core.database.*
-import umi_orm.core.schema.*
-import umi_orm.utils.*
+import umi.orm.core.*
+import umi.orm.core.database.*
+import umi.orm.core.schema.*
+import umi.orm.utils.*
 
 /// User entity for security system
 public class User {

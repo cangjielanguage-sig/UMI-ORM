@@ -145,7 +145,7 @@ public class ConfigCommands {
         // Save updated configuration
         try await saveConfig(config: config, configFile: configFile)
 
-        print("✓ Configuration updated: \(key!) = \(value!) in \(configFile)")
+        print("�?Configuration updated: \(key!) = \(value!) in \(configFile)")
     }
 
     // Handle list command (list configuration keys)
@@ -250,9 +250,9 @@ public class ConfigCommands {
         let validationResult = validateConfig(config: config)
 
         if validationResult.isValid {
-            print("✓ Configuration is valid")
+            print("�?Configuration is valid")
         } else {
-            print("✗ Configuration validation failed")
+            print("�?Configuration validation failed")
             for error in validationResult.errors {
                 print("  Error: \(error)")
             }
@@ -295,7 +295,7 @@ public class ConfigCommands {
         let exportedConfig = formatConfigForExport(config: config, includeSensitive: includeSensitive, format: format)
         
         try await fs.writeFile(path: outputFile, content: exportedConfig)
-        print("✓ Configuration exported to: \(outputFile)")
+        print("�?Configuration exported to: \(outputFile)")
     }
 
     // Handle import command (import configuration)
@@ -341,7 +341,7 @@ public class ConfigCommands {
             try await saveConfig(config: importedConfig, configFile: configFile)
         }
 
-        print("✓ Configuration imported from: \(inputFile!) to: \(configFile)")
+        print("�?Configuration imported from: \(inputFile!) to: \(configFile)")
     }
 
     // Handle reset command (reset to default configuration)
@@ -371,7 +371,7 @@ public class ConfigCommands {
 
         let defaultConfig = createDefaultConfig()
         try await saveConfig(config: defaultConfig, configFile: configFile)
-        print("✓ Configuration reset to defaults: \(configFile)")
+        print("�?Configuration reset to defaults: \(configFile)")
     }
 
     // Handle diff command (compare configurations)
@@ -513,7 +513,7 @@ public class ConfigCommands {
         } else {
             // In a real implementation, apply the configuration to the environment
             // This might involve updating environment variables, restarting services, etc.
-            print("✓ Configuration applied for environment: \(environment)")
+            print("�?Configuration applied for environment: \(environment)")
             print("Configuration file: \(configFile)")
         }
     }
@@ -683,7 +683,7 @@ public class ConfigCommands {
             print("├── \(group)")
             for groupKey in groupKeys {
                 let subParts = groupKey.dropFirst(group.length + 1)
-                print("│   └── \(subParts)")
+                print("�?  └── \(subParts)")
             }
         }
     }
@@ -749,7 +749,7 @@ public class ConfigCommands {
                 type: DatabaseType.PostgreSQL,
                 host: "localhost",
                 port: 5432,
-                database: "umi_orm",
+                database: "umi.orm",
                 username: "umi_user",
                 password: "",
                 options: [:],
