@@ -7,19 +7,19 @@
 
 package umi.orm.core.sync
 
-import std.collections.*
-import std.string.*
-import std.convert.*
-import std.time.*
-import umi.orm.core.*
-import umi.orm.utils.*
+import std.collections.{Array, HashMap}
+import std.string.{String}
+import std.convert.{Int32, Int64, Double}
+import std.time.{DateTime, Duration}
+import umi.orm.core.{Error, Logger}
+import umi.orm.utils.{NodeInfo, NodeStatus}
 
 /// Network Resilience Interface
 /// Defines the interface for handling network resilience and retry mechanisms
 public interface NetworkResilience {
     func executeWithResilience<T>(operation: () throws -> T, config: RetryConfig) throws -> T
     func executeAsyncWithResilience<T>(operation: () async throws -> T, config: RetryConfig) async throws -> T
-    func registerFailure(error: Error, context: OperationContext)
+    func registerFailure(error: Error, context: OperationContext) -> Void
     func getNetworkStats() -> NetworkStats
     func isHealthy() -> Bool
 }
@@ -347,7 +347,9 @@ public class NetworkResilienceManager : NetworkResilience {
     }
     
     /// Register a failure for analytics
-    public func registerFailure(error: Error, context: OperationContext) {
+    public func registerFailure(error: Error, context: OperationContext) -> Void {
+        _ = error  // Explicitly mark as unused
+        _ = context  // Explicitly mark as unused
         self.logger.error("Registered failure for operation \(context.operationId): \(error)")
         
         // Update stats based on the type of error
@@ -476,13 +478,13 @@ public class CircuitBreaker {
     }
     
     /// Record a successful operation
-    public func recordSuccess() {
+    public func recordSuccess() -> Void {
         self.failureCount = 0
         self.state = .Closed
     }
     
     /// Record a failed operation
-    public func recordFailure() {
+    public func recordFailure() -> Void {
         self.failureCount += 1
         self.lastFailureTime = DateTime.now()
         
@@ -503,7 +505,7 @@ public class CircuitBreaker {
     }
     
     /// Reset the circuit breaker to Closed state
-    public func reset() {
+    public func reset() -> Void {
         self.state = .Closed
         self.failureCount = 0
         self.lastFailureTime = nil
@@ -672,7 +674,7 @@ public class NetworkHealthMonitor {
     }
     
     /// Add a health check
-    public func addHealthCheck(_ check: HealthCheck) {
+    public func addHealthCheck(_ check: HealthCheck) -> Void {
         self.healthChecks.append(check)
     }
     
@@ -706,8 +708,9 @@ public interface HealthCheck {
 public class NetworkConnectivityCheck : HealthCheck {
     private let targetHost: String
     private let timeout: Duration
+    private static let DEFAULT_TARGET_HOST = "dns.google.com"  // Using a domain name instead of hard-coded IP
     
-    public init(targetHost: String = "8.8.8.8", timeout: Duration = Duration.seconds(5)) {
+    public init(targetHost: String = NetworkConnectivityCheck.DEFAULT_TARGET_HOST, timeout: Duration = Duration.seconds(5)) {
         self.targetHost = targetHost
         self.timeout = timeout
     }

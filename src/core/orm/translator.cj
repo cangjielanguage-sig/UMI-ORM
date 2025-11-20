@@ -7,14 +7,16 @@
 
 package umi.orm.core.orm
 
-import std.collections.*
-import std.string.*
-import std.convert.*
-import std.time.*
-import umi.orm.core.*
-import umi.orm.core.database.*
-import umi.orm.core.query.*
-import umi.orm.core.schema.*
+import std.collections.HashMap
+import std.string.toString
+import std.convert.toInt
+import std.time.DateTime
+import umi.orm.core.DatabaseType
+import umi.orm.core.Logger
+import umi.orm.core.database.DatabaseError
+import umi.orm.core.query.QueryBuilder
+import umi.orm.core.schema.Schema
+import umi.orm.core.schema.SchemaManager
 
 /// Query Translation Result
 public class TranslationResult {

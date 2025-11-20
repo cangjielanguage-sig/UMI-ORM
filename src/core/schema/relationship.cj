@@ -1,9 +1,10 @@
 package umi.orm.core.schema
 
-import umi.orm.core.*
-import umi.orm.utils.*
-import std.time.*
-import std.collections.*
+import umi.orm.core.SchemaValidationError
+import umi.orm.utils.Array
+import std.time
+import std.collections.Dictionary
+import std.collections.Array
 
 /// Relationship Entity
 /// Represents relationships between database tables
@@ -41,12 +42,12 @@ public class Relationship {
     }
     
     /// Check if relationship is self-referencing
-    public func isSelfReferencing(): Bool {
+    public func IsSelfReferencing(): Bool {
         return fromTable == toTable
     }
     
     /// Validate relationship definition
-    public func validate(): RelationshipValidationResult {
+    public func Validate(): RelationshipValidationResult {
         var issues = Array<String>()
         
         // Basic validation
@@ -91,16 +92,16 @@ public class Relationship {
     }
     
     /// Convert to dictionary for serialization
-    public func toDictionary(): Dictionary<String, Any> {
+    public func ToDictionary(): Dictionary<String, Any> {
         var result = Dictionary<String, Any>()
         result["name"] = name
-        result["type"] = type.toDictionary()
+        result["type"] = type.ToDictionary()
         result["fromTable"] = fromTable
         result["fromFields"] = fromFields
         result["toTable"] = toTable
         result["toFields"] = toFields
-        result["onUpdateAction"] = onUpdateAction.toDictionary()
-        result["onDeleteAction"] = onDeleteAction.toDictionary()
+        result["onUpdateAction"] = onUpdateAction.ToDictionary()
+        result["onDeleteAction"] = onDeleteAction.ToDictionary()
         if (metadata.size > 0) {
             result["metadata"] = metadata
         }

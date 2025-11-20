@@ -1,9 +1,11 @@
 package umi.orm.core.schema
 
-import umi.orm.core.*
-import umi.orm.utils.*
-import std.time.*
-import std.collections.*
+import umi.orm.core.DatabaseType
+import umi.orm.utils.Array
+import std.time.DateTime
+import std.time.TimeOfDay
+import std.collections.Dictionary
+import std.collections.Array
 
 /// Field Type Enumeration
 /// Defines all supported field types in UMI-ORM
@@ -21,7 +23,7 @@ public enum FieldType {
     case Custom(name: String, params: Array<String>)  // Custom database-specific type
     
     /// Get type name as string
-    public func getName(): String {
+    public func GetName(): String {
         match (self) {
             case String(_) => "String"
             case Integer => "Integer"
@@ -62,7 +64,7 @@ public enum FieldType {
     }
     
     /// Get default value for type
-    public func getDefaultValue(): Any? {
+    public func GetDefaultValue(): Any? {
         match (self) {
             case Integer => 0
             case Long => 0L
@@ -76,7 +78,7 @@ public enum FieldType {
     }
     
     /// Validate value against type constraints
-    public func validateValue(value: Any): ValidationResult {
+    public func ValidateValue(value: Any): ValidationResult {
         match (self) {
             case String(maxLength) => {
                 if (value is String) {
@@ -178,7 +180,9 @@ public enum FieldType {
     }
     
     /// Get database type mapping
-    public func getDatabaseMapping(databaseType: DatabaseType): String {
+    public func GetDatabaseMapping(databaseType: DatabaseType): String {
+        // databaseType parameter is intentionally unused as it's needed for interface compatibility
+        _ = databaseType
         match (databaseType) {
             case MySQL => {
                 return getMySQLType()

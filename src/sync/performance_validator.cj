@@ -7,15 +7,29 @@
 
 package umi.orm.src.sync
 
-import std.collections.*
-import std.string.*
-import std.convert.*
-import std.time.*
-import umi.orm.core.*
-import umi.orm.core.database.*
-import umi.orm.core.sync.*
-import umi.orm.core.schema.*
-import umi.orm.utils.*
+import std.collections.Array
+import std.collections.Dictionary
+import std.collections.HashMap
+import std.string.String
+import std.convert
+import std.time.DateTime
+import std.time.Duration
+import umi.orm.core.Logger
+import umi.orm.core.Error
+import umi.orm.core.UMIError
+import umi.orm.core.ValidationError
+import umi.orm.core.database.DatabaseAdapter
+import umi.orm.core.sync.SyncEngine
+import umi.orm.core.sync.SyncOperation
+import umi.orm.core.sync.Conflict
+import umi.orm.core.schema.Schema
+import umi.orm.core.schema.Table
+import umi.orm.core.schema.Field
+import umi.orm.utils.WhereClause
+import umi.orm.utils.ComparisonOperator
+import umi.orm.utils.ValidationResult
+import umi.orm.utils.JwtPayload
+import umi.orm.utils.TokenValidationResult
 
 /// Performance Validation Result
 public class PerformanceValidationResult {
@@ -126,7 +140,6 @@ public class SyncPerformanceValidator {
         self.config = config
         self.logger = Logger.getLogger(for: "SyncPerformanceValidator")
         self.metricsCollector = PerformanceMetricsCollector()
-        self.latencyMonitor = latencyMonitor
     }
     
     /// Validate performance against the requirements (95% of syncs complete in 3 seconds)
@@ -334,7 +347,7 @@ public class SyncPerformanceValidator {
     }
     
     /// Start continuous performance monitoring
-    public func startContinuousMonitoring() {
+    public func startContinuousMonitoring() -> Unit {
         if !self.config.enableContinuousMonitoring {
             self.logger.warn("Continuous monitoring not enabled in configuration")
             return
@@ -346,9 +359,15 @@ public class SyncPerformanceValidator {
     }
     
     /// Stop continuous performance monitoring
-    public func stopContinuousMonitoring() {
+    public func stopContinuousMonitoring() -> Unit {
         // In a real implementation, this would stop the background monitoring
         self.logger.info("Stopped continuous performance monitoring")
+    }
+    
+    /// Check if alert should be triggered based on validation result
+    public func shouldTriggerAlert(result: PerformanceValidationResult) -> Bool {
+        let violationRate = Double(result.nonCompliantOperations) / Double(result.totalOperations) * 100.0
+        return violationRate > self.config.alertThreshold && !result.isValid
     }
     
     // MARK: - Private Helper Methods
@@ -396,12 +415,6 @@ public class SyncPerformanceValidator {
         
         return latencies.min { $0.nanoseconds < $1.nanoseconds } ?? Duration.zero
     }
-    
-    /// Check if alert should be triggered based on validation result
-    public func shouldTriggerAlert(result: PerformanceValidationResult) -> Bool {
-        let violationRate = Double(result.nonCompliantOperations) / Double(result.totalOperations) * 100.0
-        return violationRate > self.config.alertThreshold && !result.isValid
-    }
 }
 
 /// Performance Metrics Collector
@@ -409,13 +422,13 @@ public class PerformanceMetricsCollector {
     private var latencyHistory: Array<(timestamp: DateTime, latency: Duration)> = []
     private var maxHistorySize: Int64 = 10000  // Keep last 10k measurements
     
-    public init(maxHistorySize: Int64 = 10000) {
-        self.maxHistorySize = maxHistorySize
+    public init(initialMaxHistorySize: Int64 = 10000) {
+        self.maxHistorySize = initialMaxHistorySize
     }
     
     /// Record a latency measurement
-    public func recordLatency(timestamp: DateTime, latency: Duration) {
-        self.latencyHistory.append((timestamp: timestamp, latency: latency))
+    public func recordLatency(latency: Duration) -> Unit {
+        self.latencyHistory.append((timestamp: DateTime.now(), latency: latency))
         
         // Trim history if needed
         if self.latencyHistory.size > self.maxHistorySize {
@@ -443,7 +456,7 @@ public class PerformanceMetricsCollector {
     }
     
     /// Clear the metrics history
-    public func clearHistory() {
+    public func clearHistory() -> Unit {
         self.latencyHistory = []
     }
     
@@ -809,10 +822,10 @@ public enum AlertError : Error {
                 return "Alert with ID \(id) not found"
             case .invalidAlertData(let details):
                 return "Invalid alert data: \(details.joined(separator: ", "))"
-            case .notificationFailed(let destination, let error):
-                return "Failed to send notification to \(destination): \(error)"
-            case .configError(let message):
-                return "Alert configuration error: \(message)"
+            case .notificationFailed(let dest, let err):
+                return "Failed to send notification to \(dest): \(err)"
+            case .configError(let configMessage):
+                return "Alert configuration error: \(configMessage)"
         }
     }
 }

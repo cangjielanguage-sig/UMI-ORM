@@ -7,14 +7,17 @@
 
 package umi.orm.core.orm
 
-import std.collections.*
-import std.string.*
-import std.convert.*
-import std.time.*
-import umi.orm.core.*
-import umi.orm.core.database.*
-import umi.orm.core.query.*
-import umi.orm.core.schema.*
+import std.collections.HashMap
+import std.string.toString
+import std.convert.toInt
+import std.time.DateTime
+import umi.orm.core.DatabaseAdapter
+import umi.orm.core.QueryResult
+import umi.orm.core.database.DatabaseType
+import umi.orm.core.query.QueryBuilder
+import umi.orm.core.query.NoSqlQueryBuilder
+import umi.orm.core.query.SqlQueryBuilder
+import umi.orm.core.schema.SchemaManager
 
 /// Unified ORM Query Interface
 /// Abstracts database differences and provides a consistent API across all supported databases

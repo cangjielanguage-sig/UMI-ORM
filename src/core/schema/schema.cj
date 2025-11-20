@@ -1,10 +1,11 @@
 package umi.orm.core.schema
 
-import umi.orm.core.*
-import umi.orm.utils.*
-import std.time.*
-import std.collections.*
-import std.convert.*
+import umi.orm.core.SchemaValidationError
+import umi.orm.utils.Array
+import std.time.DateTime
+import std.collections.Dictionary
+import std.collections.Array
+import std.convert
 
 /// Schema Definition and Management
 /// Core schema entities for UMI-ORM schema definition and code generation
@@ -62,6 +63,8 @@ public class Schema {
     
     /// Add enum to schema
     public func addEnum(enum: Enum): Unit {
+        // enum parameter is intentionally unused as it's needed for interface compatibility
+        _ = enum
         let existingEnum = findEnum(name: enum.name)
         if (existingEnum != None) {
             throw SchemaValidationError(
@@ -104,7 +107,7 @@ public class Schema {
     }
     
     /// Validate schema structure
-    public func validate(): SchemaValidationResult {
+    public func Validate(): SchemaValidationResult {
         var issues = Array<String>()
         
         // Check basic requirements
@@ -122,7 +125,7 @@ public class Schema {
         
         // Validate each table
         for (table in tables) {
-            let tableValidation = table.validate()
+            let tableValidation = table.Validate()
             if (!tableValidation.isValid) {
                 issues.appendArray(contentsOf: tableValidation.errors)
             }
@@ -130,7 +133,7 @@ public class Schema {
         
         // Validate enums
         for (enum in enums) {
-            let enumValidation = enum.validate()
+            let enumValidation = enum.Validate()
             if (!enumValidation.isValid) {
                 issues.appendArray(contentsOf: enumValidation.errors)
             }
@@ -138,7 +141,7 @@ public class Schema {
         
         // Validate relationships
         for (relationship in relationships) {
-            let relValidation = relationship.validate()
+            let relValidation = relationship.Validate()
             if (!relValidation.isValid) {
                 issues.appendArray(contentsOf: relValidation.errors)
             }
@@ -257,7 +260,7 @@ public class Table {
     }
     
     /// Validate table structure
-    public func validate(): TableValidationResult {
+    public func Validate(): TableValidationResult {
         var issues = Array<String>()
         
         // Check basic requirements
@@ -275,7 +278,7 @@ public class Table {
         
         // Validate each field
         for (field in fields) {
-            let fieldValidation = field.validate()
+            let fieldValidation = field.Validate()
             if (!fieldValidation.isValid) {
                 issues.appendArray(contentsOf: fieldValidation.errors)
             }
@@ -290,7 +293,7 @@ public class Table {
         
         // Check index validity
         for (index in indexes) {
-            let indexValidation = index.validate(fields: fields)
+            let indexValidation = index.Validate(fields: fields)
             if (!indexValidation.isValid) {
                 issues.appendArray(contentsOf: indexValidation.errors)
             }
@@ -298,7 +301,7 @@ public class Table {
         
         // Check constraint validity
         for (constraint in constraints) {
-            let constraintValidation = constraint.validate(fields: fields)
+            let constraintValidation = constraint.Validate(fields: fields)
             if (!constraintValidation.isValid) {
                 issues.appendArray(contentsOf: constraintValidation.errors)
             }
@@ -311,7 +314,7 @@ public class Table {
     }
     
     /// Convert to dictionary for serialization
-    public func toDictionary(): Dictionary<String, Any> {
+    public func ToDictionary(): Dictionary<String, Any> {
         var result = Dictionary<String, Any>()
         result["name"] = name
         if (dbName != None) {
@@ -320,11 +323,11 @@ public class Table {
         if (description != None) {
             result["description"] = description
         }
-        result["fields"] = fields.map { f -> f.toDictionary() }
+        result["fields"] = fields.map { f -> f.ToDictionary() }
         result["primaryKey"] = primaryKey
-        result["indexes"] = indexes.map { i -> i.toDictionary() }
-        result["constraints"] = constraints.map { c -> c.toDictionary() }
-        result["options"] = options.toDictionary()
+        result["indexes"] = indexes.map { i -> i.ToDictionary() }
+        result["constraints"] = constraints.map { c -> c.ToDictionary() }
+        result["options"] = options.ToDictionary()
         result["metadata"] = metadata
         
         return result

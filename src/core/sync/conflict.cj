@@ -7,11 +7,11 @@
 
 package umi.orm.core.sync
 
-import std.collections.*
-import std.string.*
-import std.convert.*
-import std.time.*
-import umi.orm.core.*
+import std.collections.{Array}
+import std.string.{String}
+import std.convert.{Int64, Double}
+import std.time.{DateTime, Duration}
+import umi.orm.core.{Any}
 
 /// Conflict Severity
 /// Represents the severity of conflicts detected during synchronization
@@ -79,7 +79,7 @@ public class Conflict {
     }
     
     /// Mark this conflict as resolved with a specific value
-    public func resolveWithValue(value: Any, by resolver: String? = nil, notes: String = "") {
+    public func resolveWithValue(value: Any, by resolver: String? = nil, notes: String = "") -> Void {
         self.resolved = true
         self.resolutionValue = value
         self.resolutionStatus = .Resolved
@@ -89,17 +89,17 @@ public class Conflict {
     }
     
     /// Mark this conflict as resolved by choosing the source value
-    public func resolveWithSource(by resolver: String? = nil, notes: String = "") {
+    public func resolveWithSource(by resolver: String? = nil, notes: String = "") -> Void {
         self.resolveWithValue(value: self.sourceValue, by: resolver, notes: notes)
     }
     
     /// Mark this conflict as resolved by choosing the target value
-    public func resolveWithTarget(by resolver: String? = nil, notes: String = "") {
+    public func resolveWithTarget(by resolver: String? = nil, notes: String = "") -> Void {
         self.resolveWithValue(value: self.targetValue, by: resolver, notes: notes)
     }
     
     /// Mark this conflict as unresolved
-    public func markAsUnresolved() {
+    public func markAsUnresolved() -> Void {
         self.resolved = false
         self.resolutionStatus = .Unresolved
         self.resolutionTimestamp = nil
@@ -109,7 +109,7 @@ public class Conflict {
     }
     
     /// Escalate this conflict for manual handling
-    public func escalate(by resolver: String? = nil, notes: String = "") {
+    public func escalate(by resolver: String? = nil, notes: String = "") -> Void {
         self.resolutionStatus = .Escalated
         self.resolver = resolver
         if !notes.isEmpty {

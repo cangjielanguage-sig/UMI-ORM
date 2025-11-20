@@ -7,17 +7,17 @@
 
 package umi.orm.tests.acceptance.us1_schema_codegen
 
-import std.collections.*
-import std.string.*
-import std.convert.*
-import std.time.*
-import std.unittest.*
-import umi.orm.core.*
-import umi.orm.core.schema.*
-import umi.orm.core.generator.*
-import umi.orm.core.database.*
-import umi.orm.core.orm.*
-import umi.orm.utils.*
+import std.collections.{Array, HashMap}
+import std.string.{String}
+import std.convert.{Int32, Int64, Double}
+import std.time.{DateTime, Duration}
+import std.unittest.{Test, Before, After}
+import umi.orm.core.{Any, Error, Logger}
+import umi.orm.core.schema.{Schema, EntitySchema, FieldSchema, IndexSchema, ConstraintSchema, RelationshipSchema, FieldSchema, SchemaEnum}
+import umi.orm.core.generator.{CodeGenerator, GeneratedFile, CodeGenerationOptions, CodeLanguage}
+import umi.orm.core.database.{DatabaseConfig}
+import umi.orm.core.orm.{ORMClient}
+import umi.orm.utils.{fs}
 
 @TestClass
 public class UserStory1AcceptanceTest {

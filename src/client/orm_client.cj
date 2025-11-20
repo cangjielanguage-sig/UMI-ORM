@@ -7,17 +7,17 @@
 
 package umi.orm.client
 
-import std.unsafe.*
-import std.unsafe.*
-import std.types.*
-import std.cj.*
-import umi.orm.*
-import umi.orm.core.*
-import umi.orm.core.schema.*
-import umi.orm.core.database.*
-import umi.orm.utils.*
-import std.string.*
-import std.time.*
+import std.unsafe.Pointer
+import std.types.Array
+import std.cj.print
+import umi.orm.client.ORMClient
+import umi.orm.core.schema.Schema
+import umi.orm.core.database.DatabaseConfig
+import umi.orm.core.database.ConnectionPool
+import umi.orm.core.database.ConnectionPoolStats
+import umi.orm.utils.ConfigManager
+import std.string.String
+import std.time.DateTime
 
 // ORM客户端类
 public class ORMClient {
@@ -48,7 +48,7 @@ public class ORMClient {
     }
     
     // 初始化客户端
-    public func initialize() async throws {
+    public func initialize() async throws -> Unit {
         if self.isInitialized {
             return
         }
@@ -79,7 +79,7 @@ public class ORMClient {
     }
     
     // 设置当前模式
-    public func setSchema(schema: Schema) {
+    public func setSchema(schema: Schema) -> Unit {
         self.currentSchema = schema
     }
     
@@ -295,13 +295,13 @@ public class ORMClient {
     }
     
     // 提交事务
-    public func commitTransaction(transaction: Transaction) async throws {
+    public func commitTransaction(transaction: Transaction) async throws -> Unit {
         try await transaction.commit()
         self.connectionPool.releaseConnection(connection: transaction.getConnection())
     }
     
     // 回滚事务
-    public func rollbackTransaction(transaction: Transaction) async throws {
+    public func rollbackTransaction(transaction: Transaction) async throws -> Unit {
         try await transaction.rollback()
         self.connectionPool.releaseConnection(connection: transaction.getConnection())
     }
@@ -326,13 +326,13 @@ public class ORMClient {
     }
     
     // 清理缓存
-    public func clearCache() {
+    public func clearCache() -> Unit {
         self.schemaCache.clear()
         self.queryCache.clear()
     }
     
     // 关闭客户端
-    public func close() async throws {
+    public func close() async throws -> Unit {
         if self.isInitialized {
             try await self.connectionPool.close()
             self.isInitialized = false

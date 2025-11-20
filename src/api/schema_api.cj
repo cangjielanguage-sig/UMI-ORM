@@ -8,16 +8,25 @@
 
 package umi.orm.api.schema
 
-import std.collections.*
-import std.string.*
-import std.convert.*
-import std.time.*
-import std.json.*
-import umi.orm.core.*
-import umi.orm.core.database.*
-import umi.orm.core.schema.*
-import umi.orm.core.query.*
-import umi.orm.utils.*
+import std.collections.HashMap
+import std.collections.Array
+import std.collections.JsonObject
+import std.collections.JsonArray
+import std.string.String
+import std.convert.Int64
+import std.convert.Double
+import std.convert.Int32
+import std.time.DateTime
+import std.time.Duration
+import std.json.JsonValue
+import umi.orm.core.HttpMethod
+import umi.orm.core.Logger
+import umi.orm.core.Future
+import umi.orm.core.database.DatabaseAdapter
+import umi.orm.core.schema.Schema
+import umi.orm.core.query.QueryResult
+import umi.orm.core.query.QueryError
+import umi.orm.utils.ConfigManager
 
 /// Schema Entity Definition
 public class SchemaEntity {

@@ -7,24 +7,24 @@
 
 package umi.orm.core.sync
 
-import std.collections.*
-import std.string.*
-import std.convert.*
-import std.time.*
-import umi.orm.core.*
-import umi.orm.utils.*
+import std.collections.{Array, HashMap}
+import std.string.{String}
+import std.convert.{Int64, Double}
+import std.time.{DateTime, Duration}
+import umi.orm.core.{Error, Logger, Thread}
+import umi.orm.utils.{NodeInfo, NodeStatus}
 
 /// Latency Monitoring Interface
 /// Defines the interface for monitoring sync operation latency
 public interface LatencyMonitoring {
-    func startTracking(operationId: String) throws
-    func recordLatency(operationId: String, latency: Duration) throws
+    func startTracking(operationId: String) throws -> Void
+    func recordLatency(operationId: String, latency: Duration) throws -> Void
     func getLatency(operationId: String) -> Duration?
     func getLatencyStats() -> LatencyStats
     func isWithinTargetLatency(operationId: String, targetLatency: Duration) -> Bool
     func getPerformanceMetrics() -> PerformanceMetrics
-    func startMonitoringLatency() throws
-    func stopMonitoringLatency() throws
+    func startMonitoringLatency() throws -> Void
+    func stopMonitoringLatency() throws -> Void
 }
 
 /// Latency Statistics
@@ -41,14 +41,15 @@ public class LatencyStats {
     public init() {}
     
     /// Calculate average latency
-    public func calculateAverage() {
+    public func calculateAverage() -> Void {
         if self.operationsCount > 0 {
             self.avgLatency = Duration.nanoseconds(self.totalLatencySum.nanoseconds / self.operationsCount)
         }
     }
     
     /// Add latency value and update statistics
-    public func addLatencyValue(latency: Duration, target: Duration) {
+    public func addLatencyValue(latency: Duration, target: Duration) -> Void {
+        _ = target  // Explicitly mark as unused
         self.operationsCount += 1
         self.totalLatencySum = self.totalLatencySum.adding(latency)
         
@@ -171,7 +172,7 @@ public class LatencyMonitor : LatencyMonitoring {
     }
     
     /// Start tracking latency for an operation
-    public func startTracking(operationId: String) throws {
+    public func startTracking(operationId: String) throws -> Void {
         let measurement = LatencyMeasurement(
             operationId: operationId,
             startTime: DateTime.now()
@@ -182,7 +183,7 @@ public class LatencyMonitor : LatencyMonitoring {
     }
     
     /// Record latency for an operation
-    public func recordLatency(operationId: String, latency: Duration) throws {
+    public func recordLatency(operationId: String, latency: Duration) throws -> Void {
         // Store the latency measurement
         if var measurement = self.latencyMeasurements[operationId] {
             measurement.endTime = DateTime.now()
@@ -249,7 +250,7 @@ public class LatencyMonitor : LatencyMonitoring {
     }
     
     /// Start monitoring latency
-    public func startMonitoringLatency() throws {
+    public func startMonitoringLatency() throws -> Void {
         if self.isMonitoring {
             return
         }
@@ -264,7 +265,7 @@ public class LatencyMonitor : LatencyMonitoring {
     }
     
     /// Stop monitoring latency
-    public func stopMonitoringLatency() throws {
+    public func stopMonitoringLatency() throws -> Void {
         self.isMonitoring = false
         if let thread = self.monitorThread {
             thread.join(timeout: Duration.seconds(5))
@@ -273,7 +274,7 @@ public class LatencyMonitor : LatencyMonitoring {
     }
     
     /// Set an alert callback
-    public func setAlertCallback(_ callback: @escaping (LatencyAlert) -> Void) {
+    public func setAlertCallback(_ callback: @escaping (LatencyAlert) -> Void) -> Void {
         self.alertCallback = callback
     }
     
@@ -284,7 +285,7 @@ public class LatencyMonitor : LatencyMonitoring {
     }
     
     /// Clear old measurements to manage memory
-    public func cleanupOldMeasurements() {
+    public func cleanupOldMeasurements() -> Void {
         let cutoffTime = DateTime.now().subtracting(self.monitoringWindow)
         
         var operationsToRemove: Array<String> = []
@@ -303,7 +304,7 @@ public class LatencyMonitor : LatencyMonitoring {
     }
     
     /// Main monitoring loop
-    private func monitoringLoop() {
+    private func monitoringLoop() -> Void {
         while self.isMonitoring {
             // Perform periodic maintenance
             self.cleanupOldMeasurements()
@@ -317,7 +318,9 @@ public class LatencyMonitor : LatencyMonitoring {
     }
     
     /// Check if latency target is met and generate alerts if necessary
-    private func checkLatencyTarget(operationId: String, actualLatency: Duration) {
+    private func checkLatencyTarget(operationId: String, actualLatency: Duration) -> Void {
+        _ = operationId  // Explicitly mark as unused
+        _ = actualLatency  // Explicitly mark as unused
         if actualLatency > self.targetLatency {
             // Latency target missed - create alert
             let alertLevel: LatencyAlertLevel = self.calculateAlertLevel(latency: actualLatency, target: self.targetLatency)
@@ -367,7 +370,7 @@ public class LatencyMonitor : LatencyMonitoring {
     }
     
     /// Analyze performance trends
-    private func analyzePerformanceTrends() {
+    private func analyzePerformanceTrends() -> Void {
         // Calculate trend over recent measurements
         // This would identify if performance is degrading over time
     }
@@ -445,7 +448,7 @@ public class LatencyMonitor : LatencyMonitoring {
     }
     
     /// Reset statistics
-    public func resetStats() {
+    public func resetStats() -> Void {
         self.stats = LatencyStats()
         self.logger.info("Reset latency statistics")
     }
@@ -469,12 +472,12 @@ public class LatencyMeasurement {
 /// Latency Monitoring Utilities
 public class LatencyMonitoringUtils {
     /// Calculate latency between two time points
-    public static func calculateLatency(from start: DateTime, to end: DateTime) -> Duration {
+    public static func calculateLatencyBetween(from start: DateTime, to end: DateTime) -> Duration {
         return end.timeIntervalSince(start)
     }
     
     /// Calculate latency from a start time to now
-    public static func calculateLatency(from start: DateTime) -> Duration {
+    public static func calculateLatencyFromStart(from start: DateTime) -> Duration {
         return DateTime.now().timeIntervalSince(start)
     }
     
@@ -544,9 +547,9 @@ public enum PerformanceLevel {
 
 /// Latency Monitoring Configuration
 public class LatencyMonitoringConfig {
-    public var targetLatency: Duration
-    public var monitoringWindow: Duration
-    public var alertThreshold: Double  // Percentage of ops that can miss target
+    public var configTargetLatency: Duration
+    public var configMonitoringWindow: Duration
+    public var configAlertThreshold: Double  // Percentage of ops that can miss target
     public var samplingRate: Double     // Fraction of operations to measure (0.0 to 1.0)
     public var enableAlerts: Bool
     public var enableMetricsCollection: Bool
@@ -565,9 +568,9 @@ public class LatencyMonitoringConfig {
         dataRetentionPeriod: Duration = Duration.hours(24),
         performanceReportingInterval: Duration = Duration.minutes(5)
     ) {
-        self.targetLatency = targetLatency
-        self.monitoringWindow = monitoringWindow
-        self.alertThreshold = alertThreshold
+        self.configTargetLatency = targetLatency
+        self.configMonitoringWindow = monitoringWindow
+        self.configAlertThreshold = alertThreshold
         self.samplingRate = samplingRate
         self.enableAlerts = enableAlerts
         self.enableMetricsCollection = enableMetricsCollection
@@ -616,7 +619,7 @@ public class PerformanceReportingService {
     }
     
     /// Start generating performance reports
-    public func startReporting() {
+    public func startReporting() -> Void {
         if self.isReporting {
             return
         }
@@ -629,7 +632,7 @@ public class PerformanceReportingService {
     }
     
     /// Stop generating performance reports
-    public func stopReporting() {
+    public func stopReporting() -> Void {
         self.isReporting = false
         if let thread = self.reportingThread {
             thread.join(timeout: Duration.seconds(5))
@@ -662,7 +665,7 @@ public class PerformanceReportingService {
     }
     
     /// Reporting loop
-    private func reportingLoop() {
+    private func reportingLoop() -> Void {
         while self.isReporting {
             let report = self.generateReport()
             

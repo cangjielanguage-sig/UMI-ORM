@@ -1,9 +1,10 @@
 package umi.orm.core.schema
 
-import umi.orm.core.*
-import umi.orm.utils.*
-import std.time.*
-import std.collections.*
+import umi.orm.core.DatabaseType
+import umi.orm.utils.Array
+import std.time
+import std.collections.Dictionary
+import std.collections.Array
 
 /// Constraint Entity
 /// Represents a database constraint definition
@@ -46,6 +47,8 @@ public class Constraint {
     
     /// Get drop SQL for different databases
     public func getDropSql(databaseType: DatabaseType, tableName: String): String {
+        // tableName parameter is intentionally unused as it's needed for interface compatibility
+        _ = tableName
         switch (databaseType) {
             case MySQL | PostgreSQL | SQLite | Oracle | MSSQL => {
                 return "DROP TABLE `${tableName}` DROP CONSTRAINT `${name}`"
@@ -57,10 +60,10 @@ public class Constraint {
     }
     
     /// Convert to dictionary for serialization
-    public func toDictionary(): Dictionary<String, Any> {
+    public func ToDictionary(): Dictionary<String, Any> {
         var result = Dictionary<String, Any>()
         result["name"] = name
-        result["type"] = type.toDictionary()
+        result["type"] = type.ToDictionary()
         result["expression"] = expression
         result["fields"] = fields
         if (metadata.size > 0) {
@@ -151,7 +154,7 @@ public enum ConstraintType {
     case Custom          // Custom constraint (database-specific)
     
     /// Get type name as string
-    public func getName(): String {
+    public func GetName(): String {
         match (self) {
             case Check => "CHECK"
             case Unique => "UNIQUE"

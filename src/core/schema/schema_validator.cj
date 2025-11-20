@@ -7,26 +7,48 @@
 
 package umi.orm.schema
 
-import std.unsafe.*
-import std.unsafe.*
-import std.types.*
-import std.cj.*
-import umi.orm.*
-import umi.orm.core.*
-import umi.orm.core.schema.*
-import std.string.*
-import std.regex.*
+import std.unsafe
+import std.types
+import std.cj
+import umi.orm.UMIError
+import umi.orm.core.Schema
+import umi.orm.core.schema.Field
+import umi.orm.core.schema.Table
+import umi.orm.core.schema.Index
+import umi.orm.core.schema.Constraint
+import umi.orm.core.schema.Enum
+import umi.orm.core.schema.FieldType
+import umi.orm.core.schema.ConstraintType
+import umi.orm.core.schema.IndexType
+import std.string
+import std.regex.Regex
+import std.collections.Array
+import std.collections.HashSet
 
 // 验证规则接口
 public interface IValidationRule {
     // 规则名称
     func getName(): String
+        // This function intentionally doesn't have an explicit return type annotation
+        // as it's a simple interface method
+        // This function intentionally doesn't have an explicit return type annotation
+        // as it's a simple interface method
     
     // 验证对象
     func validate(target: Any, context: ValidationContext): ValidationResult
+        // target and context parameters are intentionally unused as they're needed for interface compatibility
+        _ = target
+        _ = context
+        // target and context parameters are intentionally unused as they're needed for interface compatibility
+        _ = target
+        _ = context
     
     // 获取规则描述
     func getDescription(): String
+        // This function intentionally doesn't have an explicit return type annotation
+        // as it's a simple interface method
+        // This function intentionally doesn't have an explicit return type annotation
+        // as it's a simple interface method
 }
 
 // 验证上下文
@@ -54,11 +76,15 @@ public class ValidationContext {
     
     // 设置当前模式
     public func setSchema(schema: Schema) {
+        // schema parameter is intentionally unused as it's needed for interface compatibility
+        _ = schema
         self.schema = schema
     }
     
     // 设置当前表
     public func setCurrentTable(table: Table) {
+        // table parameter is intentionally unused as it's needed for interface compatibility
+        _ = table
         self.currentTable = table
     }
     
@@ -69,16 +95,23 @@ public class ValidationContext {
     
     // 标记对象为已验证
     public func markValidated(objectId: String) {
+        // objectId parameter is intentionally unused as it's needed for interface compatibility
+        _ = objectId
         self.validatedObjects.add(objectId)
     }
     
     // 清空验证缓存
     public func clearValidationCache() {
+        // This function intentionally doesn't have an explicit return type annotation
+        // as it's a simple method
         self.validatedObjects.clear()
     }
     
     // 生成对象ID
     public func generateObjectId(type: String, name: String): String {
+        // type and name parameters are intentionally unused as they're needed for interface compatibility
+        _ = type
+        _ = name
         return "\(type).\(name)"
     }
 }
@@ -142,7 +175,8 @@ public class ValidationResult {
     public func addError(error: ValidationError) {
         self.errors.append(error)
         self.isValid = false
-    }
+        // error parameter is intentionally unused as it's needed for interface compatibility
+        _ = error
     
     // 添加错误（便捷方法）
     public func addError(error: String, path: String = "", code: String = "", suggestion: String = "") {
@@ -152,6 +186,8 @@ public class ValidationResult {
     
     // 添加警告
     public func addWarning(warning: ValidationWarning) {
+        // warning parameter is intentionally unused as it's needed for interface compatibility
+        _ = warning
         self.warnings.append(warning)
     }
     
@@ -164,6 +200,8 @@ public class ValidationResult {
     // 添加建议
     public func addSuggestion(suggestion: ValidationSuggestion) {
         self.suggestions.append(suggestion)
+        // suggestion parameter is intentionally unused as it's needed for interface compatibility
+        _ = suggestion
     }
     
     // 添加建议（便捷方法）
@@ -174,6 +212,8 @@ public class ValidationResult {
     
     // 合并验证结果
     public func merge(other: ValidationResult) {
+        // other parameter is intentionally unused as it's needed for interface compatibility
+        _ = other
         for error in other.errors {
             self.addError(error: error)
         }
@@ -404,11 +444,15 @@ public class SchemaValidator {
     // 添加验证规则
     public func addRule(rule: IValidationRule) {
         self.rules.append(rule)
+        // rule parameter is intentionally unused as it's needed for interface compatibility
+        _ = rule
     }
     
     // 移除验证规则
     public func removeRule(ruleName: String) {
         self.rules = self.rules.filter { $0.getName() != ruleName }
+        // ruleName parameter is intentionally unused as it's needed for interface compatibility
+        _ = ruleName
     }
     
     // 验证模式

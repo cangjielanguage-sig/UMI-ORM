@@ -3,3 +3,17 @@
 /speckit.specify "UMI-ORM是新一代AI驱动仓颉编程语言通用模型接口ORM。实现仓颉生态对多种类型数据库的便捷访问和编程，并集成高效的数据一致性同步API，实现可编程的ORM层分布式数据总线，面向AI代码生成友好，可有效提高AI代码生成的准确性和代码质量。"
 /speckit.plan "全部采用仓颉编程语言实现，不依赖其他编程语言，可以从仓颉第三方库中选择仓颉生态已有的第三方作为前置依赖，仓颉官方第三方库git地址https://gitcode.com/org/Cangjie-TPC/repos"
 QWEN_API_KEY=
+
+/speckit.specify "完善当前项目umi-orm库的模式定义功能。1.实现兼容prisma                                                                                        │
+│   orm库的模式定义文件格式，参考docs/uctoo/schema.prisma文件，即可以使用注解方式定义模式文件。每一个模式文件对应一个数据库 2.添加umi-orm                          │
+│   pull命令行工具，实现与prisma orm库中npx prisma db                                                                                                              │
+│   pull相同的功能，即读取数据库的结构信息，通过数据库结构信息生成umi-orm的模式定义文件，命令行参数设计与npx prisma db pull参数兼容一致。3.添加umi-orm             │
+│   push命令行工具，实现与prisma orm库中npx prisma db push相同的功能，即从umi-orm的模式定义文件，推送修改数据库结构。命令行参数设计与npx prisma db                 │
+│   push参数兼容一致"
+
+/speckit.specify "对UMI-ORM库所有代码进行遵循仓颉编程语言规范的检查和修复。已经人工运行cjlint命令，对应的报告输出在report目录，report\lint_report_api.json文件对应src\api目录的报告，report\lint_report_cli.json 文件对应src\cli目录的报告，以此规律对UMI-ORM库所有代码完成了静态分析输出报告。请根据报告逐个目录优化完善UMI-ORM库所有代码。"
+cjlint -f ./src/core/api -o ./report/lint_report_core_api.json -r json
+这表明SecurityConfig和PasswordPolicy类在安全模块中被引用但未定义。这可能是代码不完整或者这些类应该在其他地方定义。
+参考report\lint_report_core_sync.json报告修复完src/core/sync目录的代码。嵌套代码块过深和函数过长问题可以忽略。将sync目录的每个文件加入待办中，不要一次读取多个文件，一个文件一个文件的读取和修复，修复完一个就更新代办列表状态，修复过的文件就不要再次读取了，节省上下文避免总是自动压缩会话，重复执行相同的文件读取任务。
+修复src/core/interfaces.cj的代码从​report\lint_report_core.json报告中检索此文件待修复的问题。嵌套代码块过深和函数过长问题可以忽略。
+对monitoring目录使用cjlint命令会卡死，没有结果输出，可能是cjlint命令有bug。可以完整读取report\lint_report_core_cli.json报告内容，参考其中常见的问题，修复monitoring目录中的程序。嵌套代码块过深和函数过长问题可以忽略。将monitoring目录的每个文件加入待办中，不要一次读取多个文件，一个文件一个文件的读取和修复，修复完一个就更新代办列表状态，修复过的文件就不要再次读取了，节省上下文避免总是自动压缩会话，重复执行相同的文件读取任务。

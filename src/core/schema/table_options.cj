@@ -1,9 +1,10 @@
 package umi.orm.core.schema
 
-import umi.orm.core.*
-import umi.orm.utils.*
-import std.time.*
-import std.collections.*
+import umi.orm.core.Schema
+import umi.orm.utils.Array
+import std.time
+import std.collections.Dictionary
+import std.collections.Array
 
 /// Table Options
 /// Configuration options for database tables
@@ -32,7 +33,7 @@ public class TableOptions {
     }
     
     /// Convert to dictionary for serialization
-    public func toDictionary(): Dictionary<String, Any> {
+    public func ToDictionary(): Dictionary<String, Any> {
         var result = Dictionary<String, Any>()
         
         if (engine != None) {

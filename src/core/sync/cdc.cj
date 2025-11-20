@@ -7,13 +7,13 @@
 
 package umi.orm.core.sync
 
-import std.collections.*
-import std.string.*
-import std.convert.*
-import std.time.*
-import umi.orm.core.*
-import umi.orm.core.database.*
-import umi.orm.core.schema.*
+import std.collections.{Array, HashMap}
+import std.string.{String}
+import std.convert.{Int64}
+import std.time.{DateTime, Duration}
+import umi.orm.core.{DatabaseAdapter, DatabaseAdapterFactory, DatabaseType}
+import umi.orm.core.database.{ChangeRecord, ChangeType}
+import umi.orm.core.schema.{TableSchema}
 
 /// Change Data Capture Interface
 /// Defines the interface for capturing data changes

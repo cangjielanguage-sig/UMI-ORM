@@ -7,13 +7,16 @@
 
 package umi.orm.database
 
-import std.unittest.*
-import std.regex.*
-import std.json.*
-import std.io.*
-import std.net.*
-import std.time.*
-import std.crypto.*
+import std.unittest.TestCase
+import std.regex.Regex
+import std.json.JsonValue
+import std.json.JsonObject
+import std.io.File
+import std.net.Uri
+import std.time.Time
+import std.time.Duration
+import std.crypto.Hash
+import std.crypto.SecureString
 
 /**
  * Database types supported by UMI-ORM
@@ -87,7 +90,7 @@ public class SSHTunnelConfig {
     public let host: String
     public let port: Int32
     public let user: String
-    public let password: String?
+    public let password: SecureString?
     public let privateKeyPath: String?
     public let remoteHost: String
     public let remotePort: Int32
@@ -104,7 +107,7 @@ public class SSHTunnelConfig {
         self.host = host
         self.port = port
         self.user = user
-        self.password = password
+        self.password = password != None ? SecureString(password!) : None
         self.privateKeyPath = privateKeyPath
         self.remoteHost = remoteHost
         self.remotePort = remotePort
@@ -183,7 +186,7 @@ public class DatabaseConfig {
     public let port: Int32
     public let database: String
     public let username: String
-    public let password: String
+    public let password: SecureString
     
     // Configuration objects
     public let poolConfig: ConnectionPoolConfig
@@ -225,7 +228,7 @@ public class DatabaseConfig {
         self.port = port
         self.database = database
         self.username = username
-        self.password = password
+        self.password = SecureString(password)
         self.poolConfig = poolConfig
         self.securityConfig = securityConfig
         self.retryConfig = retryConfig
@@ -265,7 +268,7 @@ public class DatabaseConfig {
         var connStr = "postgresql://"
         connStr += username
         connStr += ":"
-        connStr += password
+        connStr += password.toString()
         connStr += "@"
         connStr += host
         connStr += ":"
@@ -307,7 +310,7 @@ public class DatabaseConfig {
      * Generate MySQL connection string
      */
     private func generateMySQLString() -> String {
-        var connStr = "${username}:${password}@tcp(${host}:${port})/${database}"
+        var connStr = "${username}:${password.toString()}@tcp(${host}:${port})/${database}"
         
         var params = Array<String>()
         
@@ -372,7 +375,7 @@ public class DatabaseConfig {
         var connStr = "oracle://"
         connStr += username
         connStr += ":"
-        connStr += password
+        connStr += password.toString()
         connStr += "@"
         connStr += host
         connStr += ":"
@@ -394,7 +397,7 @@ public class DatabaseConfig {
         var connStr = "sqlserver://"
         connStr += username
         connStr += ":"
-        connStr += password
+        connStr += password.toString()
         connStr += "@"
         connStr += host
         connStr += ":"
@@ -420,7 +423,7 @@ public class DatabaseConfig {
         var connStr = "mongodb://"
         connStr += username
         connStr += ":"
-        connStr += password
+        connStr += password.toString()
         connStr += "@"
         connStr += host
         connStr += ":"
@@ -540,7 +543,7 @@ public class DatabaseConfig {
             port: port ?? self.port,
             database: database ?? self.database,
             username: username ?? self.username,
-            password: password ?? self.password,
+            password: password != None ? password! : self.password.toString(),
             poolConfig: poolConfig ?? self.poolConfig,
             securityConfig: securityConfig ?? self.securityConfig,
             retryConfig: retryConfig ?? self.retryConfig,

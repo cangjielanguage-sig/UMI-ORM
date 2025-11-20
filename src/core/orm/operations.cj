@@ -7,14 +7,15 @@
 
 package umi.orm.core.orm
 
-import std.collections.*
-import std.string.*
-import std.convert.*
-import std.time.*
-import umi.orm.core.*
-import umi.orm.core.database.*
-import umi.orm.core.query.*
-import umi.orm.core.schema.*
+import std.collections.HashMap
+import std.string.toString
+import std.convert.toInt
+import std.time.DateTime
+import umi.orm.core.DatabaseAdapter
+import umi.orm.core.Result
+import umi.orm.core.database.DatabaseError
+import umi.orm.core.query.QueryTranslator
+import umi.orm.core.schema.SchemaManager
 
 /// Unified CRUD Operations Interface
 /// Provides consistent Create, Read, Update, Delete operations across all databases

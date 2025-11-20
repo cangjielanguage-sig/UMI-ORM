@@ -1,38 +1,15 @@
 [package]
-name = "umi-orm"
-version = "0.0.1"
-description = "AI-Driven Universal Model Interface ORM for Cangjie"
-authors = ["UMI-ORM Team"]
-license = "MIT"
-repository = "https://gitcode.com/Cangjie-SIG/UMI-ORM"
-homepage = "https://gitcode.com/Cangjie-SIG/UMI-ORM"
+name = "umiOrm"
+version = "0.1.0"
+edition = "2024"
+cjc-version = "0.53.4"
+output-type = "executable"
+[[bin]]
+name = "umiOrm"
+path = "src/cli/main.cj"
 
 [dependencies]
-sql_builder = "^1.0.4"
-httpclient4cj = "^1.0.4"
-std = "^1.0.4"
-crypto = "^1.0.4"
-base64 = "^1.0.4"
-async = "^1.0.4"
-concurrent = "^1.0.4"
-regex = "^1.0.4"
-net = "^1.0.4"
-io = "^1.0.4"
-time = "^1.0.4"
-json = "^1.0.4"
-unittest = "^1.0.4"
-# Additional dependencies from Cangjie TPC will be added as needed
+# Add Cangjie ORM and database driver dependencies here
+# These will be filled in based on the specific database drivers needed
 
 [dev-dependencies]
-cjtest = "^1.0.4"
-
-[build]
-targets = ["cjpm"]
-
-[lib]
-name = "umi_orm"
-path = "src"
-
-[[bin]]
-name = "umi"
-path = "src/cli/main.cj"

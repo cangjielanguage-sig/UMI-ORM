@@ -7,6 +7,11 @@
 
 package umi.orm.core.sync
 
+import std.collections.{Array}
+import std.string.{String}
+import std.convert.{Int64}
+import std.time.{Duration}
+
 /// Sync Type Enumeration
 /// Defines the different types of synchronization operations
 public enum SyncType {

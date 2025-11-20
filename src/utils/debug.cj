@@ -5,19 +5,32 @@
  * providing detailed logging capabilities and debugging aids for development and troubleshooting.
  */
 
-package umi.orm.utils.debug
+package umi.orm.utils
 
-import std.collections.*
-import std.string.*
-import std.convert.*
-import std.time.*
-import std.io.*
-import std.json.*
-import umi.orm.core.*
-import umi.orm.core.database.*
-import umi.orm.core.schema.*
-import umi.orm.core.sync.*
-import umi.orm.utils.*
+import std.collections.Array
+import std.collections.HashMap
+import std.string.String
+import std.convert
+import std.time.DateTime
+import std.io.print
+import std.json.JsonObject
+import std.json.JsonValue
+import umi.orm.core.Logger
+import umi.orm.core.Error
+import umi.orm.core.UMIError
+import umi.orm.core.ValidationError
+import umi.orm.core.database.DatabaseAdapter
+import umi.orm.core.schema.Schema
+import umi.orm.core.schema.Table
+import umi.orm.core.schema.Field
+import umi.orm.core.sync.SyncEngine
+import umi.orm.core.sync.SyncOperation
+import umi.orm.core.sync.Conflict
+import umi.orm.utils.WhereClause
+import umi.orm.utils.ComparisonOperator
+import umi.orm.utils.ValidationResult
+import umi.orm.utils.JwtPayload
+import umi.orm.utils.TokenValidationResult
 
 /// Log Level Enumeration
 public enum LogLevel {
@@ -156,16 +169,16 @@ public interface LogOutput {
 public class ConsoleLogOutput : LogOutput {
     public init() {}
     
-    public func write(entry: LogEntry) throws {
+    public func write(entry: LogEntry) throws -> Unit {
         let formatted = entry.toString()
         print(formatted)
     }
     
-    public func flush() throws {
+    public func flush() throws -> Unit {
         // Console output doesn't need explicit flushing
     }
     
-    public func close() throws {
+    public func close() throws -> Unit {
         // Console output doesn't need closing
     }
 }
@@ -190,7 +203,7 @@ public class FileLogOutput : LogOutput {
         }
     }
     
-    public func write(entry: LogEntry) throws {
+    public func write(entry: LogEntry) throws -> Unit {
         let formattedLog = entry.toString() + "\n"
         
         // Check if file exists and if it's oversized for rotation
@@ -204,16 +217,16 @@ public class FileLogOutput : LogOutput {
         try await fs.appendFile(path: self.filePath, content: formattedLog)
     }
     
-    public func flush() throws {
+    public func flush() throws -> Unit {
         // For file output, flushing happens automatically
     }
     
-    public func close() throws {
+    public func close() throws -> Unit {
         // File output doesn't require explicit closure
     }
     
     /// Rotate the log file
-    private func rotateLogFile() throws {
+    private func rotateLogFile() throws -> Unit {
         let timestamp = DateTime.now().toString().replace(" ", "_").replace(":", "-")
         
         // Shift existing rotated files
@@ -586,7 +599,7 @@ public class DebuggerLogger : DebugLogger {
     }
     
     /// Flush all log outputs
-    public func flush() throws {
+    public func flush() throws -> Unit {
         for output in self.config.outputs {
             try output.flush()
         }
@@ -751,7 +764,7 @@ public class PerformanceTimer {
     }
     
     /// Cancel the timer without logging
-    public func cancel() {
+    public func cancel() -> Unit {
         self.isStopped = true
     }
 }
@@ -904,7 +917,7 @@ public class DebugLoggerManager {
         return logger
     }
     
-    public static func setDefaultConfig(config: LogConfig) {
+    public static func setDefaultConfig(config: LogConfig) -> Unit {
         managerMutex.lock()
         defer { managerMutex.unlock() }
         
@@ -919,7 +932,7 @@ public class DebugLoggerManager {
         }
     }
     
-    public static func resetAllLoggers() {
+    public static func resetAllLoggers() -> Unit {
         managerMutex.lock()
         defer { managerMutex.unlock() }
         
@@ -1118,7 +1131,7 @@ public class ProfileSession {
     }
     
     /// Cancel profile without logging
-    public func cancel() {
+    public func cancel() -> Unit {
         self.stopped = true
     }
 }

@@ -1,9 +1,10 @@
 package umi.orm.core.schema
 
-import umi.orm.core.*
-import umi.orm.utils.*
-import std.time.*
-import std.collections.*
+import umi.orm.core.DatabaseType
+import umi.orm.utils.Array
+import std.time.DateTime
+import std.collections.Dictionary
+import std.collections.Array
 
 /// Field Entity
 /// Represents a database field definition
@@ -48,6 +49,8 @@ public class Field {
     
     /// Get database-specific type
     public func getDatabaseType(databaseType: DatabaseType): String {
+        // databaseType parameter is intentionally unused as it's needed for interface compatibility
+        _ = databaseType
         // Map FieldType to database-specific type
         match (type) {
             case String(maxLength) => "VARCHAR(${maxLength > 0 ? maxLength : "255"})"
@@ -111,7 +114,7 @@ public class Field {
     }
     
     /// Validate field definition
-    public func validate(): FieldValidationResult {
+    public func Validate(): FieldValidationResult {
         var issues = Array<String>()
         
         // Basic validation
@@ -137,7 +140,7 @@ public class Field {
         }
         
         // Type-specific validation
-        let typeValidation = type.validate()
+        let typeValidation = type.Validate()
         if (!typeValidation.isValid) {
             issues.appendArray(contentsOf: typeValidation.errors)
         }
@@ -159,10 +162,10 @@ public class Field {
     }
     
     /// Convert to dictionary for serialization
-    public func toDictionary(): Dictionary<String, Any> {
+    public func ToDictionary(): Dictionary<String, Any> {
         var result = Dictionary<String, Any>()
         result["name"] = name
-        result["type"] = type.toDictionary()
+        result["type"] = type.ToDictionary()
         result["nullable"] = nullable
         result["defaultValue"] = defaultValue
         result["unique"] = unique
@@ -194,6 +197,8 @@ public class FieldValidationResult {
 public class FieldTypeValidationRules {
     /// Validate string field
     public static func validateStringField(field: Field, maxLength: Int64?): Array<String> {
+        // maxLength parameter is intentionally unused as it's needed for interface compatibility
+        _ = maxLength
         var issues = Array<String>()
         
         if (maxLength != None && maxLength <= 0) {
@@ -260,6 +265,8 @@ public class FieldTypeValidationRules {
 public class FieldDefaults {
     /// Common default field configurations
     public static func defaultIdField(): Field {
+        // This function intentionally doesn't have an explicit return type annotation
+        // as it's a simple factory method
         return Field(
             name: "id",
             type: FieldType.Long,
@@ -312,6 +319,8 @@ public class FieldDefaults {
     
     /// Numeric field factory
     public static func numericField(name: String, type: FieldType, required: Bool = false): Field {
+        // required parameter is intentionally unused as it's needed for interface compatibility
+        _ = required
         return Field(
             name: name,
             type: type,

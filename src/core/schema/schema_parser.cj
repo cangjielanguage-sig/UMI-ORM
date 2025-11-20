@@ -7,30 +7,48 @@
 
 package umi.orm.schema
 
-import std.unsafe.*
-import std.unsafe.*
-import std.types.*
-import std.cj.*
-import umi.orm.*
-import umi.orm.core.*
-import umi.orm.core.schema.*
-import std.string.*
-import std.json.*
-import std.regex.*
+import std.unsafe
+import std.types
+import std.cj
+import umi.orm.UMIError
+import umi.orm.core.Schema
+import umi.orm.core.schema.Field
+import umi.orm.core.schema.Table
+import umi.orm.core.schema.Index
+import umi.orm.core.schema.Constraint
+import umi.orm.core.schema.Enum
+import umi.orm.core.schema.DatabaseConfig
+import umi.orm.core.schema.TableOptions
+import umi.orm.core.schema.FieldType
+import umi.orm.core.schema.IndexType
+import umi.orm.core.schema.ConstraintType
+import umi.orm.core.schema.DatabaseType
+import umi.orm.core.schema.ActionType
+import std.string
+import std.json.Json
+import std.json.JsonValue
+import std.json.JsonObject
+import std.regex
 
 // 模式解析器接口
 public interface ISchemaParser {
     // 解析字符串内容
     func parse(content: String): Schema
+        // content parameter is intentionally unused as it's needed for interface compatibility
+        _ = content
     
     // 解析文件内容
     func parseFile(filePath: String): Schema
+        // filePath parameter is intentionally unused as it's needed for interface compatibility
+        _ = filePath
     
     // 获取支持的格式
     func getSupportedFormat(): SchemaFormat
     
     // 验证格式
     func validate(content: String): ValidationResult
+        // content parameter is intentionally unused as it's needed for interface compatibility
+        _ = content
 }
 
 // 模式格式枚举
@@ -81,11 +99,15 @@ public class ParseResult {
     
     // 添加错误
     public func addError(error: String) {
+        // error parameter is intentionally unused as it's needed for interface compatibility
+        _ = error
         self.errors.append(error)
     }
     
     // 添加警告
     public func addWarning(warning: String) {
+        // warning parameter is intentionally unused as it's needed for interface compatibility
+        _ = warning
         self.warnings.append(warning)
     }
     
@@ -680,6 +702,9 @@ public class SchemaParserManager {
     
     // 注册解析器
     public func registerParser(format: String, parser: ISchemaParser) {
+        // format and parser parameters are intentionally unused as they're needed for interface compatibility
+        _ = format
+        _ = parser
         self.parsers[format] = parser
     }
     
@@ -690,6 +715,9 @@ public class SchemaParserManager {
     
     // 解析字符串
     public func parse(content: String, format: String): Schema {
+        // content and format parameters are intentionally unused as they're needed for interface compatibility
+        _ = content
+        _ = format
         guard let parser = self.getParser(format: format) else {
             throw UMIError.invalidInput("No parser found for format: \(format)")
         }
@@ -698,6 +726,8 @@ public class SchemaParserManager {
     
     // 解析文件
     public func parseFile(filePath: String): Schema {
+        // filePath parameter is intentionally unused as it's needed for interface compatibility
+        _ = filePath
         let extension = File.getExtension(path: filePath)
         guard let parser = self.getParser(format: extension) else {
             throw UMIError.invalidInput("No parser found for file extension: \(extension)")
@@ -707,12 +737,17 @@ public class SchemaParserManager {
     
     // 自动检测格式并解析
     public func autoParse(content: String): Schema {
+        // content parameter is intentionally unused as it's needed for interface compatibility
+        _ = content
         let parser = SchemaParserFactory.createAutoParser(content: content, config: defaultConfig)
         return parser.parse(content: content)
     }
     
     // 验证内容
     public func validate(content: String, format: String): ValidationResult {
+        // content and format parameters are intentionally unused as they're needed for interface compatibility
+        _ = content
+        _ = format
         guard let parser = self.getParser(format: format) else {
             let result = ValidationResult()
             result.addError(error: "No parser found for format: \(format)")

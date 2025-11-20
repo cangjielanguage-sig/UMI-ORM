@@ -7,13 +7,13 @@
 
 package umi.orm.core.sync
 
-import std.collections.*
-import std.string.*
-import std.convert.*
-import std.time.*
-import umi.orm.core.*
-import umi.orm.core.database.*
-import umi.orm.utils.*
+import std.collections.{Array, HashMap}
+import std.string.{String}
+import std.convert.{Int32, Int64, Double}
+import std.time.{DateTime, Duration}
+import umi.orm.core.{Any, Error, Logger, Thread}
+import umi.orm.core.database.{SyncOperation, SyncType}
+import umi.orm.utils.{NodeInfo, NodeStatus}
 
 /// Performance Benchmark Interface
 /// Defines the interface for sync performance benchmarking
@@ -24,7 +24,7 @@ public interface PerformanceBenchmark {
     func runReliabilityBenchmark() throws -> BenchmarkResult
     func runMixedWorkloadBenchmark() throws -> BenchmarkResult
     func getBenchmarkStats() -> BenchmarkStats
-    func resetStats() throws
+    func resetStats() throws -> Void
     func exportResults(format: ExportFormat) throws -> String
     func validateLatencyTarget(target: Duration) throws -> ValidationResult
 }
@@ -211,7 +211,7 @@ public class FieldDefinition {
 
 /// Field Type
 public enum FieldType {
-    case String
+    case StringType
     case Integer
     case Long
     case Float
@@ -233,10 +233,10 @@ public enum DataComplexity {
 /// Validation Rule
 public class ValidationRule {
     public let name: String
-    case metric: String
-    case condition: ComparisonCondition
-    case threshold: Double
-    case errorMessage: String
+    public let metric: String
+    public let condition: ComparisonCondition
+    public let threshold: Double
+    public let errorMessage: String
     
     public init(
         name: String,
@@ -338,6 +338,12 @@ public class RealTimeSyncBenchmark : PerformanceBenchmark {
         self.latencyMonitor = latencyMonitor
         self.consistencyManager = consistencyManager
         self.networkResilience = networkResilience
+        
+        // Mark unused parameters explicitly
+        _ = syncEngine
+        _ = latencyMonitor
+        _ = consistencyManager
+        _ = networkResilience
     }
     
     /// Run latency benchmark - test if sync operations meet the 500ms target
@@ -849,7 +855,7 @@ public class RealTimeSyncBenchmark : PerformanceBenchmark {
     }
     
     /// Reset benchmark statistics
-    public func resetStats() throws {
+    public func resetStats() throws -> Void {
         self.stats = BenchmarkStats()
         self.logger.info("Benchmark statistics reset")
     }
@@ -986,6 +992,11 @@ public class RealTimeSyncBenchmark : PerformanceBenchmark {
         minLatency: Duration,
         throughput: Double
     ) {
+        _ = errors
+        _ = averageLatency
+        _ = maxLatency
+        _ = minLatency
+        
         self.stats.totalRuns += 1
         self.stats.totalOperations += operationsCount
         
@@ -1149,9 +1160,9 @@ public class PerformanceBenchmarkRunner {
         report += "Passed: \(passedCount)/\(totalCount) benchmarks\n"
         
         if passedCount == totalCount {
-            report += "‚ú?All benchmarks PASSED - Performance targets met!\n"
+            report += "ÈâÅ?All benchmarks PASSED - Performance targets met!\n"
         } else {
-            report += "‚ù?\(totalCount - passedCount) benchmarks FAILED - Performance optimization needed\n"
+            report += "ÈâÇ?\(totalCount - passedCount) benchmarks FAILED - Performance optimization needed\n"
         }
         
         return report

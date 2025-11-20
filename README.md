@@ -34,7 +34,7 @@ UMI-ORM是新一代AI驱动仓颉编程语言通用模型接口ORM。实现仓�
 - 🔒 基于角色的访问控制（RBAC）
 - 📊 性能监控与指标收集
 - 🛠️ 完整的CLI工具集，UMI-ORM的全部功能都可以通过命令行工具进行操作，便于与AI系统集成和互操作。
-- 📋 规范驱动开发（SDD），基于spec-kit v0.0.1版本开发，代码全部由AI生成
+- 📋 规范驱动开发（SDD），基于spec-kit 开发v0.0.1版本，代码全部由AI生成
 
 ## 快速开始
 
@@ -164,3 +164,6 @@ Apache 2.0 License - 查看 [LICENSE](LICENSE) 文件了解详细信息。
 
 - 🐛 [问题反馈](https://gitcode.com/Cangjie-SIG/UMI-ORM/issues)
 - 💬 [讨论区](https://gitcode.com/Cangjie-SIG/UMI-ORM/discussions)
+
+## 已知问题
+cjlint -f ./src/monitoring -o ./report/lint_report_monitoring.json -r json 无法运行出结果

@@ -1,10 +1,12 @@
 package umi.orm.core.database
 
-import umi.orm.core.*
-import umi.orm.utils.*
-import std.time.*
-import std.collections.*
-import std.convert.*
+import umi.orm.core.DatabaseType
+import umi.orm.core.UMIError
+import umi.orm.core.ValidationError
+import umi.orm.utils.logWarn
+import std.time.Duration
+import std.collections.Dictionary
+import std.convert.toString
 
 /// Database Configuration Classes
 /// Central configuration for database connections and settings

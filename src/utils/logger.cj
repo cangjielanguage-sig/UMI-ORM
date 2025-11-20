@@ -1,12 +1,15 @@
 package umi.orm.utils
 
-import std.unsafe.*
-import std.time.*
-import std.io.*
-import std.fs.*
-import std.collections.*
-import std.convert.*
-import std.thread.*
+import std.`unsafe`.Pointer
+import std.time.DateTime
+import std.io.File
+import std.io.IOException
+import std.io.print
+import std.fs
+import std.collections.Array
+import std.collections.Dictionary
+import std.convert.toString
+import std.thread.Mutex
 
 /// Logging Framework
 /// Provides configurable logging with multiple output destinations
@@ -59,32 +62,32 @@ public class Logger {
     }
     
     /// Log trace message
-    public func trace(message: String, error: UMIError? = None) {
+    public func trace(message: String, error: UMIError? = None) -> Unit {
         log(level: Level.TRACE, message: message, error: error)
     }
     
     /// Log debug message
-    public func debug(message: String, error: UMIError? = None) {
+    public func debug(message: String, error: UMIError? = None) -> Unit {
         log(level: Level.DEBUG, message: message, error: error)
     }
     
     /// Log info message
-    public func info(message: String, error: UMIError? = None) {
+    public func info(message: String, error: UMIError? = None) -> Unit {
         log(level: Level.INFO, message: message, error: error)
     }
     
     /// Log warning message
-    public func warn(message: String, error: UMIError? = None) {
+    public func warn(message: String, error: UMIError? = None) -> Unit {
         log(level: Level.WARN, message: message, error: error)
     }
     
     /// Log error message
-    public func error(message: String, error: UMIError? = None) {
+    public func error(message: String, error: UMIError? = None) -> Unit {
         log(level: Level.ERROR, message: message, error: error)
     }
     
     /// Log fatal message
-    public func fatal(message: String, error: UMIError? = None) {
+    public func fatal(message: String, error: UMIError? = None) -> Unit {
         log(level: Level.FATAL, message: message, error: error)
         // Fatal messages should typically cause application termination
         // Add application termination logic here if needed
@@ -217,6 +220,9 @@ public class Logger {
     private func writeRemoteLog(url: String, message: String, entry: LogEntry): Unit {
         // Implementation for remote logging
         // Would use httpclient4cj to send logs to remote service
+        // TODO: Implement actual remote logging
+        print("Remote logging is not implemented yet. URL: ${url}, Message: ${message}")
+        _ = entry  // Suppress unused parameter warning
     }
 }
 

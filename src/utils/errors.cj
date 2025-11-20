@@ -1,8 +1,9 @@
 package umi.orm.utils
 
-import std.unsafe.*
-import std.time.*
-import std.collections.*
+import std.`unsafe`.Pointer
+import std.time.DateTime
+import std.collections.Array
+import std.collections.Dictionary
 
 /// UMI-ORM Error Types
 /// All errors in UMI-ORM must inherit from this base class

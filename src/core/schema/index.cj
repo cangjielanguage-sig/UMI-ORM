@@ -1,9 +1,10 @@
 package umi.orm.core.schema
 
-import umi.orm.core.*
-import umi.orm.utils.*
-import std.time.*
-import std.collections.*
+import umi.orm.core.DatabaseType
+import umi.orm.utils.Array
+import std.time
+import std.collections.Dictionary
+import std.collections.Array
 
 /// Index Entity
 /// Represents a database index definition
@@ -32,7 +33,7 @@ public class Index {
     }
     
     /// Validate index definition
-    public func validate(): IndexValidationResult {
+    public func Validate(): IndexValidationResult {
         var issues = Array<String>()
         
         if (name.isEmpty) {
@@ -58,12 +59,12 @@ public class Index {
     }
     
     /// Convert to dictionary for serialization
-    public func toDictionary(): Dictionary<String, Any> {
+    public func ToDictionary(): Dictionary<String, Any> {
         var result = Dictionary<String, Any>()
         result["name"] = name
         result["fields"] = fields
         result["unique"] = unique
-        result["type"] = type.getName()
+        result["type"] = type.GetName()
         if (description != None) {
             result["description"] = description
         }
@@ -74,6 +75,8 @@ public class Index {
     
     /// Get index creation SQL for different databases
     public func getCreateSql(databaseType: DatabaseType, tableName: String): String {
+        // databaseType parameter is intentionally unused as it's needed for interface compatibility
+        _ = databaseType
         match (databaseType) {
             case MySQL => {
                 let uniqueClause = unique ? "UNIQUE " : ""
@@ -114,6 +117,8 @@ public class Index {
     
     /// Get drop SQL for different databases
     public func getDropSql(databaseType: DatabaseType, tableName: String): String {
+        // databaseType parameter is intentionally unused as it's needed for interface compatibility
+        _ = databaseType
         match (databaseType) {
             case MySQL | PostgreSQL | SQLite | Oracle | MSSQL => {
                 return "DROP INDEX `${name}` ON `${tableName}`"
@@ -155,7 +160,7 @@ public enum IndexType {
     case Unique          // Unique constraint (not really an index type)
     
     /// Get type name as string
-    public func getName(): String {
+    public func GetName(): String {
         match (self) {
             case Btree => "BTree"
             case Hash => "Hash"

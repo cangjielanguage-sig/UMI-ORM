@@ -1,8 +1,8 @@
 package umi.orm.core
 
-import umi.orm.utils.*
-import std.time.*
-import std.collections.*
+import umi.orm.utils.{NodeInfo, NodeStatus}
+import std.time.{DateTime, Duration}
+import std.collections.{Array, Dictionary, Iterator}
 
 /// Common interfaces and base classes for UMI-ORM core components
 
@@ -12,10 +12,10 @@ import std.collections.*
 /// Defines the contract for all database connections
 public interface IDatabaseConnection {
     /// Open connection to database
-    func open(): Unit throws UMIError
+    func open(): Void throws UMIError
     
     /// Close database connection
-    func close(): Unit throws UMIError
+    func close(): Void throws UMIError
     
     /// Check if connection is active
     func isOpen(): Bool
@@ -30,10 +30,10 @@ public interface IDatabaseConnection {
     func beginTransaction(): Transaction throws UMIError
     
     /// Commit current transaction
-    func commit(): Unit throws UMIError
+    func commit(): Void throws UMIError
     
     /// Rollback current transaction
-    func rollback(): Unit throws UMIError
+    func rollback(): Void throws UMIError
     
     /// Get database metadata
     func getMetadata(): DatabaseMetadata throws UMIError
@@ -74,13 +74,13 @@ public interface ITransaction : IDatabaseConnection {
     func getIsolationLevel(): IsolationLevel
     
     /// Set savepoint within transaction
-    func setSavepoint(name: String): Unit throws UMIError
+    func setSavepoint(name: String): Void throws UMIError
     
     /// Rollback to savepoint
-    func rollbackToSavepoint(name: String): Unit throws UMIError
+    func rollbackToSavepoint(name: String): Void throws UMIError
     
     /// Release savepoint
-    func releaseSavepoint(name: String): Unit throws UMIError
+    func releaseSavepoint(name: String): Void throws UMIError
 }
 
 /// Database Adapter Interface
@@ -102,7 +102,7 @@ public interface IDatabaseAdapter {
     func getSupportedFeatures(): Array<DatabaseFeature>
     
     /// Validate query before execution
-    func validateQuery(query: Query): Unit throws UMIError
+    func validateQuery(query: Query): Void throws UMIError
     
     /// Escape identifiers (table names, column names)
     func escapeIdentifier(identifier: String): String
@@ -180,7 +180,7 @@ public interface ISchemaParser {
     func parseFromFile(filePath: String): Schema throws UMIError
     
     /// Validate schema structure
-    func validateSchema(schema: Schema): Unit throws UMIError
+    func validateSchema(schema: Schema): Void throws UMIError
 }
 
 /// Code Generator Interface
@@ -193,7 +193,7 @@ public interface ICodeGenerator {
     func generate(schema: Schema, targetLanguage: String, outputPath: String): GenerationResult throws UMIError
     
     /// Validate generation parameters
-    func validateParameters(schema: Schema, targetLanguage: String, outputPath: String): Unit throws UMIError
+    func validateParameters(schema: Schema, targetLanguage: String, outputPath: String): Void throws UMIError
 }
 
 /// Synchronization Interfaces
@@ -202,10 +202,10 @@ public interface ICodeGenerator {
 /// Defines the contract for data synchronization
 public interface ISyncEngine {
     /// Start continuous synchronization
-    func startSync(config: SyncConfig): Unit throws UMIError
+    func startSync(config: SyncConfig): Void throws UMIError
     
     /// Stop synchronization
-    func stopSync(): Unit throws UMIError
+    func stopSync(): Void throws UMIError
     
     /// Perform one-time synchronization
     func syncOnce(config: SyncConfig): SyncResult throws UMIError
@@ -235,12 +235,12 @@ public interface IAuthService {
     func refreshToken(refreshToken: String): AuthResult throws UMIError
     
     /// Logout user and invalidate token
-    func logout(token: String): Unit throws UMIError
+    func logout(token: String): Void throws UMIError
 }
 
 /// Authorization Service Interface
 /// Defines the contract for checking user permissions
-public interface IAuthService {
+public interface IAuthorizationService {
     /// Check if user has specific permission
     func hasPermission(userId: String, resource: String, action: String): Bool throws UMIError
     
@@ -251,10 +251,10 @@ public interface IAuthService {
     func getUserPermissions(userId: String): Array<Permission> throws UMIError
     
     /// Add permission to user
-    func grantPermission(userId: String, permission: Permission): Unit throws UMIError
+    func grantPermission(userId: String, permission: Permission): Void throws UMIError
     
     /// Remove permission from user
-    func revokePermission(userId: String, permission: Permission): Unit throws UMIError
+    func revokePermission(userId: String, permission: Permission): Void throws UMIError
 }
 
 // MARK: - Base Classes
@@ -282,7 +282,7 @@ public abstract class BaseDatabaseConnection : IDatabaseConnection {
         return ConcreteTransaction(connection: self, transactionId: generateTransactionId())
     }
     
-    public func commit(): Unit throws UMIError {
+    public func commit(): Void throws UMIError {
         if (transactionCount > 0) {
             transactionCount -= 1
             if (transactionCount == 0) {
@@ -291,7 +291,7 @@ public abstract class BaseDatabaseConnection : IDatabaseConnection {
         }
     }
     
-    public func rollback(): Unit throws UMIError {
+    public func rollback(): Void throws UMIError {
         if (transactionCount > 0) {
             transactionCount -= 1
             if (transactionCount == 0) {
@@ -301,9 +301,9 @@ public abstract class BaseDatabaseConnection : IDatabaseConnection {
     }
     
     // Abstract methods to be implemented by concrete classes
-    protected abstract func doBeginTransaction(): Unit throws UMIError
-    protected abstract func doCommit(): Unit throws UMIError
-    protected abstract func doRollback(): Unit throws UMIError
+    protected abstract func doBeginTransaction(): Void throws UMIError
+    protected abstract func doCommit(): Void throws UMIError
+    protected abstract func doRollback(): Void throws UMIError
     protected abstract func generateTransactionId(): String
 }
 
@@ -326,7 +326,7 @@ public class ConcreteTransaction : ITransaction {
         return IsolationLevel.ReadCommitted // Default implementation
     }
     
-    public func setSavepoint(name: String): Unit throws UMIError {
+    public func setSavepoint(name: String): Void throws UMIError {
         // Default implementation - not all databases support savepoints
         throw UMIError(
             code: "FEATURE_NOT_SUPPORTED",
@@ -334,14 +334,14 @@ public class ConcreteTransaction : ITransaction {
         )
     }
     
-    public func rollbackToSavepoint(name: String): Unit throws UMIError {
+    public func rollbackToSavepoint(name: String): Void throws UMIError {
         throw UMIError(
             code: "FEATURE_NOT_SUPPORTED",
             message: "Savepoints are not supported by this database adapter"
         )
     }
     
-    public func releaseSavepoint(name: String): Unit throws UMIError {
+    public func releaseSavepoint(name: String): Void throws UMIError {
         throw UMIError(
             code: "FEATURE_NOT_SUPPORTED",
             message: "Savepoints are not supported by this database adapter"
@@ -349,12 +349,12 @@ public class ConcreteTransaction : ITransaction {
     }
     
     // Delegate other methods to connection
-    public func open(): Unit throws UMIError {
-        return connection.open()
+    public func open(): Void throws UMIError {
+        connection.open()
     }
     
-    public func close(): Unit throws UMIError {
-        return connection.close()
+    public func close(): Void throws UMIError {
+        connection.close()
     }
     
     public func isOpen(): Bool {
@@ -380,12 +380,12 @@ public class ConcreteTransaction : ITransaction {
         )
     }
     
-    public func commit(): Unit throws UMIError {
-        return connection.commit()
+    public func commit(): Void throws UMIError {
+        connection.commit()
     }
     
-    public func rollback(): Unit throws UMIError {
-        return connection.rollback()
+    public func rollback(): Void throws UMIError {
+        connection.rollback()
     }
 }
 

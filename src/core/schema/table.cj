@@ -1,9 +1,10 @@
 package umi.orm.core.schema
 
-import umi.orm.core.*
-import umi.orm.utils.*
-import std.time.*
-import std.collections.*
+import umi.orm.core.SchemaValidationError
+import umi.orm.utils.Array
+import std.time
+import std.collections.Dictionary
+import std.collections.Array
 
 /// Table Entity
 /// Represents a database table definition
@@ -88,7 +89,7 @@ public class Table {
     }
     
     /// Validate table structure
-    public func validate(): TableValidationResult {
+    public func Validate(): TableValidationResult {
         var issues = Array<String>()
         
         // Basic validation
@@ -114,7 +115,7 @@ public class Table {
         
         // Validate indexes
         for (index in indexes) {
-            let indexValidation = index.validate(fields: fields)
+            let indexValidation = index.Validate(fields: fields)
             if (!indexValidation.isValid) {
                 issues.appendArray(contentsOf: indexValidation.errors)
             }
@@ -122,7 +123,7 @@ public class Table {
         
         // Validate constraints
         for (constraint in constraints) {
-            let constraintValidation = constraint.validate(fields: fields)
+            let constraintValidation = constraint.Validate(fields: fields)
             if (!constraintValidation.isValid) {
                 issues.appendArray(contentsOf: constraintValidation.errors)
             }
@@ -135,7 +136,7 @@ public class Table {
     }
     
     /// Convert to dictionary for serialization
-    public func toDictionary(): Dictionary<String, Any> {
+    public func ToDictionary(): Dictionary<String, Any> {
         var result = Dictionary<String, Any>()
         result["name"] = name
         if (dbName != None) {
@@ -144,11 +145,11 @@ public class Table {
         if (description != None) {
             result["description"] = description
         }
-        result["fields"] = fields.map { f -> f.toDictionary() }
+        result["fields"] = fields.map { f -> f.ToDictionary() }
         result["primaryKey"] = primaryKey
-        result["indexes"] = indexes.map { i -> i.toDictionary() }
-        result["constraints"] = constraints.map { c -> c.toDictionary() }
-        result["options"] = options.toDictionary()
+        result["indexes"] = indexes.map { i -> i.ToDictionary() }
+        result["constraints"] = constraints.map { c -> c.ToDictionary() }
+        result["options"] = options.ToDictionary()
         result["metadata"] = metadata
         
         return result

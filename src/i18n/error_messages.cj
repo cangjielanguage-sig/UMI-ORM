@@ -5,17 +5,22 @@
  * appropriate error messages based on the current locale (Chinese or English).
  */
 
-package umi.orm.src.i18n
+package umi.orm.i18n
 
-import std.collections.*
-import std.string.*
-import std.convert.*
-import std.time.*
-import std.json.*
-import umi.orm.core.*
-import umi.orm.core.database.*
-import umi.orm.core.schema.*
-import umi.orm.utils.*
+import std.collections.HashMap
+import std.collections.ArrayList
+import std.string.String
+import std.convert.Int
+import std.convert.Double
+import std.time.DateTime
+import std.json.JsonValue
+import std.json.JsonObject
+import std.json.JsonArray
+import umi.orm.core.Logger
+import umi.orm.core.LogLevel
+import umi.orm.core.database.DatabaseAdapter
+import umi.orm.core.schema.Schema
+import umi.orm.utils.fs
 
 /// Locale-Aware Error Message Interface
 public interface LocaleAwareErrorMessage {
@@ -644,7 +649,7 @@ public class ErrorMessageLocalizer : LocaleAwareErrorMessage {
     }
     
     /// Add custom error translation
-    public func addErrorTranslation(locale: String, errorCode: String, message: String) {
+    public func addErrorTranslation(locale: String, errorCode: String, message: String) -> Void {
         if !self.errorTranslations.containsKey(locale) {
             self.errorTranslations[locale] = HashMap<String, String>()
         }
@@ -654,13 +659,13 @@ public class ErrorMessageLocalizer : LocaleAwareErrorMessage {
     }
     
     /// Add custom resolution hints
-    public func addResolutionHints(errorCode: String, hints: Array<ResolutionHint>) {
+    public func addResolutionHints(errorCode: String, hints: Array<ResolutionHint>) -> Void {
         self.resolutionHints[errorCode] = hints
         self.logger.debug("Added resolution hints for \(errorCode)")
     }
     
     /// Add custom error details
-    public func addErrorDetails(errorCode: String, details: ErrorDetails) {
+    public func addErrorDetails(errorCode: String, details: ErrorDetails) -> Void {
         self.errorDetails[errorCode] = details
         self.logger.debug("Added error details for \(errorCode)")
     }

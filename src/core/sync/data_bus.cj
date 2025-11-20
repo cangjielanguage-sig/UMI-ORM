@@ -7,12 +7,12 @@
 
 package umi.orm.core.sync
 
-import std.collections.*
-import std.string.*
-import std.convert.*
-import std.time.*
-import umi.orm.core.*
-import umi.orm.utils.*
+import std.collections.{Array, HashMap, Mutex}
+import std.string.{String}
+import std.convert.{Int32, Int64, Double}
+import std.time.{DateTime, Duration}
+import umi.orm.core.{Any, Error, Logger}
+import umi.orm.utils.{NodeInfo, NodeStatus}
 
 /// Message Type for the data bus
 public enum MessageType {
@@ -76,13 +76,13 @@ public class DistributedMessage {
 /// Distributed Data Bus Interface
 /// Defines the interface for a distributed data bus for message passing
 public interface DistributedDataBus {
-    func connect(nodeId: String) throws
-    func disconnect(nodeId: String) throws
-    func publish(message: DistributedMessage) throws
-    func subscribe(topic: String, handler: @escaping (DistributedMessage) -> Void) throws
-    func unsubscribe(topic: String) throws
+    func connect(nodeId: String) throws -> Void
+    func disconnect(nodeId: String) throws -> Void
+    func publish(message: DistributedMessage) throws -> Void
+    func subscribe(topic: String, handler: @escaping (DistributedMessage) -> Void) throws -> Void
+    func unsubscribe(topic: String) throws -> Void
     func sendRequest(message: DistributedMessage) throws -> DistributedMessage
-    func broadcast(message: DistributedMessage) throws
+    func broadcast(message: DistributedMessage) throws -> Void
     func getConnectedNodes() -> Array<String>
     func getBusStats() -> DataBusStats
     func isHealthy() -> Bool
@@ -373,6 +373,7 @@ public class DistributedDataBusImpl : DistributedDataBus {
     
     /// Handle node heartbeat
     private func handleHeartbeat(nodeId: String) {
+        _ = nodeId  // Explicitly mark as unused
         if let nodeInfo = self.connectedNodes[nodeId] {
             nodeInfo.lastHeartbeat = DateTime.now()
             nodeInfo.status = .Active

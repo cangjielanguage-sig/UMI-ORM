@@ -7,18 +7,17 @@
 
 package umi.orm.cli
 
-import std.unsafe.*
-import std.types.*
-import std.cj.*
-import umi.orm.*
-import umi.orm.core.*
-import umi.orm.core.schema.*
-import umi.orm.core.database.*
-import umi.orm.utils.*
-import std.string.*
-import std.io.*
-import std.fs.*
-import std.time.*
+import std.unsafe.Pointer
+import std.types.Array
+import std.cj.print
+import umi.orm.client.ORMClient
+import umi.orm.core.schema.Schema
+import umi.orm.core.database.DatabaseConfig
+import umi.orm.utils.ConfigManager
+import std.string.String
+import std.io.println
+import std.fs.exists
+import std.time.DateTime
 
 // CLI Admin Commands Handler
 public class AdminCommands {

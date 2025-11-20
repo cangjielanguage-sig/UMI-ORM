@@ -5,12 +5,23 @@
  * Contains translations for error messages, success messages, and UI elements.
  */
 
-package umi.orm.i18n.en_US
+package umi.orm.i18n.en_us
 
-import std.collections.*
-import std.string.*
-import std.convert.*
-import umi.orm.i18n.*
+import std.collections.HashMap
+import std.string.String
+import std.convert.Int
+import std.convert.Double
+import umi.orm.i18n.I18nManager
+import umi.orm.i18n.Locale
+import umi.orm.i18n.TranslationSource
+import umi.orm.i18n.NumberFormatOptions
+import umi.orm.i18n.DateFormatOptions
+import umi.orm.i18n.PluralForm
+import umi.orm.i18n.AlertLevel
+import umi.orm.i18n.SyncAlert
+import umi.orm.i18n.Duration
+import umi.orm.i18n.DateTime
+import umi.orm.i18n.ValidationResult
 
 /// English Localization Resources for User-Facing Messages
 public class EnUsLocalizationResources {

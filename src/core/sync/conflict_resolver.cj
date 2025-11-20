@@ -7,11 +7,11 @@
 
 package umi.orm.core.sync.conflict_resolver
 
-import std.collections.*
-import std.string.*
-import std.convert.*
-import std.time.*
-import umi.orm.core.sync.*
+import std.collections.{Array, HashMap}
+import std.string.{String}
+import std.convert.{Int64}
+import std.time.{DateTime}
+import umi.orm.core.sync.{Conflict}
 
 /// Conflict Resolution Context
 /// Provides context for conflict resolution including source/target info
@@ -255,7 +255,7 @@ public class ConflictResolverService {
     }
     
     /// Register a conflict resolution strategy
-    public func registerStrategy(strategy: ConflictResolutionStrategy) {
+    public func registerStrategy(strategy: ConflictResolutionStrategy) -> Void {
         self.strategies[strategy.getName()] = strategy
     }
     

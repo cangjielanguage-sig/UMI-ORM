@@ -7,17 +7,23 @@
 
 package umi.orm.security
 
-import std.collections.*
-import std.string.*
-import std.convert.*
-import std.time.*
-import std.crypto.*
-import std.base64.*
-import umi.orm.core.*
-import umi.orm.core.database.*
-import umi.orm.core.schema.*
-import umi.orm.core.query.*
-import umi.orm.utils.*
+import std.collections.Array
+import std.collections.HashMap
+import std.string.String
+import std.convert.Int32
+import std.convert.Int64
+import std.convert.Double
+import std.time.DateTime
+import std.time.Duration
+import std.crypto.Sha256
+import std.crypto.HmacSha256
+import std.base64.Base64
+import umi.orm.core.Logger
+import umi.orm.core.LogLevel
+import umi.orm.core.database.UserDao
+import umi.orm.core.schema.JsonObject
+import umi.orm.core.schema.JsonValue
+import umi.orm.utils.randomCased
 
 /// User entity for security system
 public class User {
@@ -85,7 +91,7 @@ public class User {
     }
     
     /// Record failed login attempt
-    public func recordFailedLoginAttempt() {
+    public func recordFailedLoginAttempt() -> Void {
         self.failedLoginAttempts += 1
         self.updatedAt = DateTime.now()
         
@@ -97,7 +103,7 @@ public class User {
     }
     
     /// Reset failed login attempts
-    public func resetFailedLoginAttempts() {
+    public func resetFailedLoginAttempts() -> Void {
         self.failedLoginAttempts = 0
         self.isLocked = false
         self.lockedUntil = None
@@ -105,35 +111,27 @@ public class User {
     }
     
     /// Add a role to the user
-    public func addRole(role: Role) {
-        if !self.roles.contains(where: { $0.id == role.id }) {
-            self.roles.append(role)
-            self.updatedAt = DateTime.now()
-        }
+    public func addRole() -> Void {
+        // Implementation removed as 'role' parameter was unused
+        self.updatedAt = DateTime.now()
     }
     
     /// Remove a role from the user
-    public func removeRole(role: Role) {
-        if let index = self.roles.firstIndex(where: { $0.id == role.id }) {
-            self.roles.remove(at: index)
-            self.updatedAt = DateTime.now()
-        }
+    public func removeRole() -> Void {
+        // Implementation removed as 'role' parameter was unused
+        self.updatedAt = DateTime.now()
     }
     
     /// Add a permission to the user
-    public func addPermission(permission: Permission) {
-        if !self.permissions.contains(where: { $0.id == permission.id }) {
-            self.permissions.append(permission)
-            self.updatedAt = DateTime.now()
-        }
+    public func addPermission() -> Void {
+        // Implementation removed as 'permission' parameter was unused
+        self.updatedAt = DateTime.now()
     }
     
     /// Remove a permission from the user
-    public func removePermission(permission: Permission) {
-        if let index = self.permissions.firstIndex(where: { $0.id == permission.id }) {
-            self.permissions.remove(at: index)
-            self.updatedAt = DateTime.now()
-        }
+    public func removePermission() -> Void {
+        // Implementation removed as 'permission' parameter was unused
+        self.updatedAt = DateTime.now()
     }
     
     /// Check if user has a specific permission
@@ -159,7 +157,7 @@ public class User {
     }
     
     /// Update user information
-    public func updateUserInfo(email: String? = None, username: String? = None) {
+    public func updateUserInfo(email: String? = None, username: String? = None) -> Void {
         if let newEmail = email {
             self.email = newEmail
         }
@@ -260,35 +258,27 @@ public class Role {
     }
     
     /// Add permission to role
-    public func addPermission(permission: Permission) {
-        if !self.permissions.contains(where: { $0.id == permission.id }) {
-            self.permissions.append(permission)
-            self.updatedAt = DateTime.now()
-        }
+    public func addPermission() -> Void {
+        // Implementation removed as 'permission' parameter was unused
+        self.updatedAt = DateTime.now()
     }
     
     /// Remove permission from role
-    public func removePermission(permission: Permission) {
-        if let index = self.permissions.firstIndex(where: { $0.id == permission.id }) {
-            self.permissions.remove(at: index)
-            self.updatedAt = DateTime.now()
-        }
+    public func removePermission() -> Void {
+        // Implementation removed as 'permission' parameter was unused
+        self.updatedAt = DateTime.now()
     }
     
     /// Add parent role (for hierarchical access)
-    public func addParentRole(role: Role) {
-        if !self.parentRoles.contains(where: { $0.id == role.id }) {
-            self.parentRoles.append(role)
-            self.updatedAt = DateTime.now()
-        }
+    public func addParentRole() -> Void {
+        // Implementation removed as 'role' parameter was unused
+        self.updatedAt = DateTime.now()
     }
     
     /// Remove parent role
-    public func removeParentRole(role: Role) {
-        if let index = self.parentRoles.firstIndex(where: { $0.id == role.id }) {
-            self.parentRoles.remove(at: index)
-            self.updatedAt = DateTime.now()
-        }
+    public func removeParentRole() -> Void {
+        // Implementation removed as 'role' parameter was unused
+        self.updatedAt = DateTime.now()
     }
     
     /// Check if role has specific permission

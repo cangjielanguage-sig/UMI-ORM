@@ -7,11 +7,11 @@
 
 package umi.orm.core.sync
 
-import std.collections.*
-import std.string.*
-import std.convert.*
-import std.time.*
-import umi.orm.core.*
+import std.collections.{Array, HashMap}
+import std.string.{String}
+import std.convert.{Int32, Int64, Double}
+import std.time.{DateTime, Duration}
+import umi.orm.core.{Any, Error, Logger}
 
 /// Sync Operation Type
 /// Defines the type of synchronization to perform
@@ -83,19 +83,19 @@ public class SyncOperation {
     }
     
     /// Update the status of this sync operation
-    public func updateStatus(newStatus: SyncStatus) {
+    public func updateStatus(newStatus: SyncStatus) -> Void {
         self.status = newStatus
         self.lastUpdated = DateTime.now()
     }
     
     /// Add a conflict to this sync operation
-    public func addConflict(conflict: Conflict) {
+    public func addConflict(conflict: Conflict) -> Void {
         self.conflicts.append(conflict)
         self.lastUpdated = DateTime.now()
     }
     
     /// Set the resolution strategy for conflicts
-    public func setResolutionStrategy(strategy: ConflictResolutionStrategy) {
+    public func setResolutionStrategy(strategy: ConflictResolutionStrategy) -> Void {
         self.resolution = strategy
         self.lastUpdated = DateTime.now()
     }
@@ -153,7 +153,7 @@ public class SyncProgress {
     }
     
     /// Update progress with the number of records processed
-    public func updateProgress(processed: Int64, synced: Int64, failed: Int64) {
+    public func updateProgress(processed: Int64, synced: Int64, failed: Int64) -> Void {
         self.processedRecords += processed
         self.syncedRecords += synced
         self.failedRecords += failed
@@ -164,7 +164,7 @@ public class SyncProgress {
     }
     
     /// Set the total number of records (for calculating percentage)
-    public func setTotalRecords(count: Int64) {
+    public func setTotalRecords(count: Int64) -> Void {
         self.totalRecords = count
         if self.totalRecords > 0 {
             self.percentage = (Double(self.syncedRecords + self.failedRecords) / Double(self.totalRecords)) * 100.0
@@ -221,19 +221,19 @@ public class Conflict {
     }
     
     /// Mark this conflict as resolved with a specific value
-    public func resolveWithValue(value: Any) {
+    public func resolveWithValue(value: Any) -> Void {
         self.resolved = true
         self.resolutionValue = value
     }
     
     /// Mark this conflict as resolved by choosing the source value
-    public func resolveWithSource() {
+    public func resolveWithSource() -> Void {
         self.resolved = true
         self.resolutionValue = self.sourceValue
     }
     
     /// Mark this conflict as resolved by choosing the target value
-    public func resolveWithTarget() {
+    public func resolveWithTarget() -> Void {
         self.resolved = true
         self.resolutionValue = self.targetValue
     }

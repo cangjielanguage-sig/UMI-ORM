@@ -7,16 +7,18 @@
 
 package umi.orm.database
 
-import std.unittest.*
-import std.json.*
-import std.time.*
-import std.async.*
-import std.concurrent.*
-import std.regex.*
-import std.net.*
-import std.io.*
-import std.crypto.*
-import std.base64.*
+import std.unittest.TestCase
+import std.json.JsonObject
+import std.json.JsonValue
+import std.time.Time
+import std.time.Duration
+import std.async.Future
+import std.concurrent.Map
+import std.regex.Regex
+import std.net.Uri
+import std.io.File
+import std.crypto.Hash
+import std.base64.encode
 
 /**
  * Oracle-specific adapter implementation

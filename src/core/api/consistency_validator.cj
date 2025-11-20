@@ -5,16 +5,27 @@
  * API behavior across all ORM operations, with a focus on AI-friendly API design.
  */
 
-package umi.orm.api.validation
+package umi.orm.core.api
 
-import std.collections.*
-import std.string.*
-import std.convert.*
-import std.time.*
-import umi.orm.core.*
-import umi.orm.core.database.*
-import umi.orm.core.schema.*
-import umi.orm.utils.*
+import std.collections.Array
+import std.collections.HashMap
+import std.string.String
+import std.convert
+import std.time.DateTime
+import std.time.Duration
+import umi.orm.core.Logger
+import umi.orm.core.Error
+import umi.orm.core.UMIError
+import umi.orm.core.ValidationError
+import umi.orm.core.database.DatabaseAdapter
+import umi.orm.core.schema.Schema
+import umi.orm.core.schema.Table
+import umi.orm.core.schema.Field
+import umi.orm.utils.WhereClause
+import umi.orm.utils.ComparisonOperator
+import umi.orm.utils.ValidationResult
+import umi.orm.utils.JwtPayload
+import umi.orm.utils.TokenValidationResult
 
 /// API Consistency Validation Result
 public class ConsistencyValidationResult {
@@ -243,12 +254,12 @@ public class ApiConsistencyValidator {
     }
     
     /// Add a validation rule
-    public func addRule(rule: ValidationRule) {
+    public func addRule(rule: ValidationRule) -> Unit {
         self.validationRules.append(rule)
     }
     
     /// Add multiple validation rules
-    public func addRules(rules: Array<ValidationRule>) {
+    public func addRules(rules: Array<ValidationRule>) -> Unit {
         self.validationRules.append(contentsOf: rules)
     }
     
@@ -332,7 +343,7 @@ public class ApiConsistencyValidator {
     }
     
     /// Clear all validation rules
-    public func clearRules() {
+    public func clearRules() -> Unit {
         self.validationRules = []
     }
     
@@ -1225,8 +1236,8 @@ public enum AlertError : Error {
                 return "Alert with ID \(id) not found"
             case .invalidAlertData(let details):
                 return "Invalid alert data: \(details.joined(separator: ", "))"
-            case .notificationFailed(let destination, let error):
-                return "Failed to send notification to \(destination): \(error)"
+            case .notificationFailed(let dest, let err):
+                return "Failed to send notification to \(dest): \(err)"
             case .configError(let message):
                 return "Alert configuration error: \(message)"
         }
@@ -1246,6 +1257,9 @@ private func mapAlertLevelToLoggerLevel(_ level: AlertLevel) -> LogLevel {
 
 /// Check if alert should be subject to cooldown
 private func shouldApplyCooldown(alert: SyncAlert) -> Bool {
+    // Suppress unused parameter warning
+    _ = alert
+    
     if case .LatencyExceeded = alert.alertType, let operationId = alert.operationId {
         // Check if we've sent an alert for this operation recently
         if let lastAlertTime = self.lastLatencyAlertTime[operationId] {

@@ -1,11 +1,22 @@
 package umi.orm.security
 
-import umi.orm.core.*
-import umi.orm.utils.*
-import std.time.*
-import std.collections.*
-import std.convert.*
-import std.crypto.*
+import umi.orm.core.Logger
+import umi.orm.core.Error
+import umi.orm.core.UMIError
+import umi.orm.core.ValidationError
+import umi.orm.utils.WhereClause
+import umi.orm.utils.ComparisonOperator
+import umi.orm.utils.ValidationResult
+import std.time.DateTime
+import std.time.Duration
+import std.collections.Array
+import std.collections.Dictionary
+import std.convert.Int32
+import std.convert.UInt8
+import std.crypto.Sha256
+import umi.orm.security.SecurePassword
+import umi.orm.security.SecurityConfig
+import umi.orm.security.PasswordPolicy
 
 /// User Management Service
 /// Provides CRUD operations for user management with security
@@ -18,15 +29,15 @@ public class UserService : IUserRepository {
     private let userRepository: IUserRepository
     private let roleRepository: IRoleRepository
     private let permissionRepository: IPermissionRepository
-    private let config: SecurityConfig
+    private let config: umi.orm.security.SecurityConfig
     private let logger: Logger
-    private let passwordPolicy: PasswordPolicy
+    private let passwordPolicy: umi.orm.security.PasswordPolicy
     
     public init(
         userRepository: IUserRepository,
         roleRepository: IRoleRepository,
         permissionRepository: IPermissionRepository,
-        config: SecurityConfig,
+        config: umi.orm.security.SecurityConfig,
         logger: Logger
     ) {
         self.userRepository = userRepository
@@ -81,14 +92,14 @@ public class UserService : IUserRepository {
             // Hash password
             let salt = generateSalt()
             let passwordHash = hashPassword(password: user.password, salt: salt)
+            let securePassword = SecurePassword(hash: passwordHash, salt: salt)
             
             // Create user with secure data
             let secureUser = User(
                 id: user.id,
                 username: user.username,
                 email: user.email,
-                passwordHash: passwordHash,
-                salt: salt,
+                securePassword: securePassword,
                 roles: user.roles,
                 permissions: user.permissions,
                 active: user.active,
@@ -343,14 +354,14 @@ public class UserService : IUserRepository {
             // Hash new password
             let salt = generateSalt()
             let passwordHash = hashPassword(password: newPassword, salt: salt)
+            let securePassword = SecurePassword(hash: passwordHash, salt: salt)
             
             // Update user
             let updatedUser = User(
                 id: activeUser.id,
                 username: activeUser.username,
                 email: activeUser.email,
-                passwordHash: passwordHash,
-                salt: salt,
+                securePassword: securePassword,
                 roles: activeUser.roles,
                 permissions: activeUser.permissions,
                 active: activeUser.active,
@@ -406,6 +417,7 @@ public class UserService : IUserRepository {
             // Hash new password
             let salt = generateSalt()
             let passwordHash = hashPassword(password: newPassword, salt: salt)
+            let securePassword = SecurePassword(hash: passwordHash, salt: salt)
             
             // Update user
             let activeUser = user!
@@ -413,8 +425,7 @@ public class UserService : IUserRepository {
                 id: activeUser.id,
                 username: activeUser.username,
                 email: activeUser.email,
-                passwordHash: passwordHash,
-                salt: salt,
+                securePassword: securePassword,
                 roles: activeUser.roles,
                 permissions: activeUser.permissions,
                 active: activeUser.active,
@@ -556,9 +567,9 @@ public class UserService : IUserRepository {
         }
         
         // Validate password strength
-        let passwordValidation = passwordPolicy.validate(password: user.password)
-        if (!passwordValidation.isValid) {
-            return passwordValidation
+        let passwordValidationResult = passwordPolicy.validate(password: user.password)
+        if (!passwordValidationResult.isValid) {
+            return passwordValidationResult
         }
         
         return ValidationResult(isValid: true)
@@ -583,31 +594,34 @@ public class UserService : IUserRepository {
     }
     
     private func verifyPassword(user: User, password: String): Bool {
-        let hashedPassword = hashPassword(password: password, salt: user.salt)
-        return hashedPassword == user.passwordHash
+        return user.securePassword.verify(password: password)
     }
     
-    private func generateSalt(): String {
-        let bytes = Array<UInt8>(size: 16)
-        for (i in 0..16) {
+    private func generateSalt(): Array<UInt8> {
+        let bytes = Array<UInt8>(size: 32)
+        for (i in 0..<32) {
             bytes[i] = UInt8.random(in: 0..256)
         }
-        return bytes.map { b -> b.toString() }.join("")
+        return bytes
     }
     
-    private func hashPassword(password: String, salt: String): String {
-        // Use bcrypt-like hashing
-        let combined = "${password}${salt}"
-        return hashSHA256(input: combined)
+    private func hashPassword(password: String, salt: Array<UInt8>): Array<UInt8> {
+        // Combine password bytes and salt bytes
+        let passwordBytes = password.bytes()
+        let combined = passwordBytes + salt
+        return Sha256.hash(data: combined)
     }
     
     private func isLastAdmin(user: User): Bool {
         // Check if user has admin role
-        let adminRoles = ["admin", "administrator", "superuser"]
         for (role in user.roles) {
+            let adminRoles = ["admin", "administrator", "superuser"]
             if (adminRoles.contains(role.name.toLowerCase())) {
                 // Count other admin users
-                let adminCount = user.roles.filter { r -> adminRoles.contains(r.name.toLowerCase()) }.size
+                let adminCount = user.roles.filter { r -> 
+                    let roleAdminRoles = ["admin", "administrator", "superuser"]
+                    return roleAdminRoles.contains(r.name.toLowerCase()) 
+                }.size
                 if (adminCount == 1) {
                     return true // This is the last admin
                 }
@@ -633,7 +647,7 @@ public class UserServiceFactory {
         userRepository: IUserRepository,
         roleRepository: IRoleRepository,
         permissionRepository: IPermissionRepository,
-        config: SecurityConfig,
+        config: umi.orm.security.SecurityConfig,
         logger: Logger
     ): UserService {
         return UserService(
@@ -646,7 +660,7 @@ public class UserServiceFactory {
     }
     
     /// Create user service with default implementations
-    public static func createWithDefaults(config: SecurityConfig, logger: Logger): UserService {
+    public static func createWithDefaults(config: umi.orm.security.SecurityConfig, logger: Logger): UserService {
         // This would create default repository implementations
         // For now, return a mock service
         return UserService(

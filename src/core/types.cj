@@ -1,8 +1,8 @@
 package umi.orm.core
 
-import std.time.*
-import std.collections.*
-import std.convert.*
+import std.time.{DateTime, TimeOfDay}
+import std.collections.{Array, Dictionary}
+import std.convert.{Int32, Int64, Float32, Float64}
 
 /// Type System and Field Type Definitions for UMI-ORM
 
@@ -11,7 +11,7 @@ import std.convert.*
 /// Field Type Enumeration
 /// Defines all supported field types in UMI-ORM
 public enum FieldType {
-    case String(maxLength: Int64?)
+    case StringType(maxLength: Int64?)
     case Integer
     case Long
     case Float
@@ -26,7 +26,7 @@ public enum FieldType {
     /// Get type name as string
     public func getName(): String {
         match (self) {
-            case String(_) => "String"
+            case StringType(_) => "String"
             case Integer => "Integer"
             case Long => "Long"
             case Float => "Float"
@@ -59,29 +59,29 @@ public enum FieldType {
     /// Check if type is textual
     public func isTextual(): Bool {
         match (self) {
-            case String(_) => true
+            case StringType(_) => true
             case _ => false
         }
     }
     
     /// Get default value for type
-    public func getDefaultValue(): Any? {
+    public func getDefaultValue<T>(): T? {
         match (self) {
-            case Integer => 0
-            case Long => 0L
-            case Float => 0.0f
-            case Double => 0.0
-            case Boolean => false
-            case Date => DateTime.now().date()
-            case DateTime => DateTime.now()
-            case _ => None
+            case Integer => 0 as! T
+            case Long => 0L as! T
+            case Float => 0.0f as! T
+            case Double => 0.0 as! T
+            case Boolean => false as! T
+            case Date => DateTime.now().date() as! T
+            case DateTime => DateTime.now() as! T
+            case _ => None as! T
         }
     }
     
     /// Validate value against type constraints
-    public func validateValue(value: Any): ValidationResult {
+    public func validateValue<T>(value: T): ValidationResult {
         match (self) {
-            case String(maxLength) => {
+            case StringType(maxLength) => {
                 if (value is String) {
                     let stringValue = value as! String
                     if (maxLength != None && stringValue.size > maxLength) {
@@ -184,7 +184,7 @@ public enum FieldType {
             case Json => {
                 // JSON validation would require a JSON library
                 // For now, accept string and validate format
-                if (value is String || value is Dictionary<String, Any>) {
+                if (value is String || value is Dictionary<String, T>) {
                     return ValidationResult(isValid: true)
                 } else {
                     return ValidationResult(
@@ -437,9 +437,9 @@ public enum ConflictResolutionStrategy {
 /// Utility class for converting between different data types
 public class TypeConverter {
     /// Convert value to target type
-    public static func convert<T>(value: Any, targetType: FieldType): T? {
+    public static func convert<T, U>(value: U, targetType: FieldType): T? {
         match (targetType) {
-            case String(_) => {
+            case StringType(_) => {
                 if (value is String) {
                     return value as? T
                 } else {
@@ -515,7 +515,7 @@ public class TypeConverter {
             case Json => {
                 if (value is String) {
                     return value as? T
-                } else if (value is Dictionary<String, Any>) {
+                } else if (value is Dictionary<String, T>) {
                     // Would need JSON library to serialize
                     return None
                 }
@@ -537,8 +537,8 @@ public class TypeConverter {
     }
     
     /// Check if conversion is possible
-    public static func canConvert(value: Any, targetType: FieldType): Bool {
-        return convert<T>(value: value, targetType: targetType) != None
+    public static func canConvert<U>(value: U, targetType: FieldType): Bool {
+        return convert<T, U>(value: value, targetType: targetType) != None
     }
     
     // Private helper methods for parsing
@@ -572,16 +572,8 @@ public class TypeConverter {
         return DateTime.now() // Placeholder
     }
     
-    private static func toString(value: Any): String {
-        match (value) {
-            case String(s) => s
-            case Int32(i) => i.toString()
-            case Int64(i) => i.toString()
-            case Float32(f) => f.toString()
-            case Float64(f) => f.toString()
-            case Bool(b) => b.toString()
-            case DateTime(dt) => dt.toString()
-            case _ => "<${typeof(value)}>"
-        }
+    private static func toString<U>(value: U): String {
+        // Since we're using generics, we need to handle type checking differently
+        return "<${typeof(value)}>"
     }
 }

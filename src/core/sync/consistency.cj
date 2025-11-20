@@ -7,13 +7,13 @@
 
 package umi.orm.core.sync
 
-import std.collections.*
-import std.string.*
-import std.convert.*
-import std.time.*
-import umi.orm.core.*
-import umi.orm.core.database.*
-import umi.orm.utils.*
+import std.collections.{Array, HashMap}
+import std.string.{String}
+import std.convert.{Int32, Int64, Double}
+import std.time.{DateTime, Duration}
+import umi.orm.core.{Any, Logger, Thread}
+import umi.orm.core.database.{SyncOperation}
+import umi.orm.utils.{NodeInfo, NodeStatus}
 
 /// Consistency Level
 /// Defines the consistency level for synchronization operations
@@ -29,9 +29,9 @@ public enum ConsistencyLevel {
 /// Consistency Manager Interface
 /// Defines the interface for managing consistency levels in sync operations
 public interface ConsistencyManagerProtocol {
-    func ensureConsistency(for operation: SyncOperation, level: ConsistencyLevel) throws
+    func ensureConsistency(for operation: SyncOperation, level: ConsistencyLevel) throws -> Void
     func validateConsistency(for operation: SyncOperation, level: ConsistencyLevel) -> ConsistencyResult
-    func waitForConsistency(for operation: SyncOperation, level: ConsistencyLevel, timeout: Duration) throws
+    func waitForConsistency(for operation: SyncOperation, level: ConsistencyLevel, timeout: Duration) throws -> Void
     func getConsistencyStatus(for operation: SyncOperation) -> ConsistencyStatus
     func getConsistencyStats() -> ConsistencyStats
 }
@@ -122,7 +122,7 @@ public class ConsistencyManager : ConsistencyManagerProtocol {
     }
     
     /// Ensure consistency for a sync operation at the specified level
-    public func ensureConsistency(for operation: SyncOperation, level: ConsistencyLevel) throws {
+    public func ensureConsistency(for operation: SyncOperation, level: ConsistencyLevel) throws -> Void {
         self.stats.totalOperations += 1
         
         switch level {
@@ -168,7 +168,7 @@ public class ConsistencyManager : ConsistencyManagerProtocol {
     }
     
     /// Wait for consistency to be achieved
-    public func waitForConsistency(for operation: SyncOperation, level: ConsistencyLevel, timeout: Duration) throws {
+    public func waitForConsistency(for operation: SyncOperation, level: ConsistencyLevel, timeout: Duration) throws -> Void {
         let startTime = DateTime.now()
         var consistencyAchieved = false
         
@@ -430,8 +430,8 @@ public class ConsistencyManager : ConsistencyManagerProtocol {
 public interface NodeManager {
     func getConnectedNodes() -> Array<String>
     func getCurrentNodeId() -> String
-    func registerNode(nodeId: String) throws
-    func unregisterNode(nodeId: String) throws
+    func registerNode(nodeId: String) throws -> Void
+    func unregisterNode(nodeId: String) throws -> Void
     func isNodeAvailable(nodeId: String) -> Bool
 }
 
@@ -459,7 +459,7 @@ public class SimpleNodeManager : NodeManager {
         return self.currentNodeId
     }
     
-    public func registerNode(nodeId: String) throws {
+    public func registerNode(nodeId: String) throws -> Void {
         self.connectedNodes[nodeId] = NodeInfo(
             id: nodeId,
             connectedAt: DateTime.now(),
@@ -468,7 +468,7 @@ public class SimpleNodeManager : NodeManager {
         )
     }
     
-    public func unregisterNode(nodeId: String) throws {
+    public func unregisterNode(nodeId: String) throws -> Void {
         self.connectedNodes.remove(key: nodeId)
     }
     
@@ -604,7 +604,7 @@ public class ConsistencyMonitor {
     }
     
     /// Start monitoring consistency
-    public func startMonitoring() {
+    public func startMonitoring() -> Void {
         if self.monitoring {
             return
         }
@@ -617,7 +617,7 @@ public class ConsistencyMonitor {
     }
     
     /// Stop monitoring consistency
-    public func stopMonitoring() {
+    public func stopMonitoring() -> Void {
         self.monitoring = false
         if let thread = self.monitorThread {
             thread.join(timeout: Duration.seconds(5))

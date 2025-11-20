@@ -7,13 +7,18 @@
 
 package umi.orm.api.analytics
 
-import std.collections.*
-import std.string.*
-import std.convert.*
-import std.time.*
-import umi.orm.core.*
-import umi.orm.core.database.*
-import umi.orm.utils.*
+import std.collections.HashMap
+import std.collections.Array
+import std.string.String
+import std.convert.Int64
+import std.convert.Double
+import std.time.DateTime
+import std.time.Duration
+import umi.orm.core.HttpMethod
+import umi.orm.core.Logger
+import umi.orm.core.LogLevel
+import umi.orm.core.database.DatabaseAdapter
+import umi.orm.utils.ConfigManager
 
 /// API Usage Event
 public class ApiUsageEvent {
@@ -1126,7 +1131,7 @@ public class AICodeDetector {
         operation: String,
         parameters: HashMap<String, Any>,
         userAgent: String
-    ) -> Double {  // Return confidence level 0.0-1.0
+    ) -> Double -> Double {  // Return confidence level 0.0-1.0
         var confidence: Double = 0.0
         
         // Check for patterns that suggest AI usage

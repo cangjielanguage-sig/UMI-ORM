@@ -7,16 +7,59 @@
 
 package umi.orm.security
 
-import std.collections.*
-import std.string.*
-import std.convert.*
-import std.time.*
-import std.crypto.*
-import std.base64.*
-import umi.orm.core.*
-import umi.orm.core.database.*
-import umi.orm.core.schema.*
-import umi.orm.utils.*
+import std.collections.HashMap
+import std.collections.Array
+import std.string.String
+import std.convert.Int64
+import std.convert.Double
+import std.time.DateTime
+import std.time.Duration
+import std.crypto.Sha256
+import std.crypto.HmacSha256
+import std.base64.Base64
+import umi.orm.core.Logger
+import umi.orm.core.Error
+import umi.orm.core.database.UserDao
+import umi.orm.utils.JsonObject
+import umi.orm.utils.JsonValue
+import umi.orm.utils.JsonArray
+
+/// Secure Password
+/// A class for securely handling password data that automatically clears memory
+public class SecurePassword {
+    private var passwordData: Array<UInt8>
+    private var isCleared: Bool = false
+    
+    public init(password: String) {
+        self.passwordData = password.bytes
+        self.isCleared = false
+    }
+    
+    /// Get password as string (use with caution)
+    public func getPassword() -> String {
+        if self.isCleared {
+            return ""
+        }
+        return String(decoding: self.passwordData, as: UTF8.self)
+    }
+    
+    /// Clear password data from memory
+    public func clear() {
+        for i in 0..<self.passwordData.size {
+            self.passwordData[i] = 0
+        }
+        self.isCleared = true
+    }
+    
+    /// Check if password data is cleared
+    public func isPasswordCleared() -> Bool {
+        return self.isCleared
+    }
+    
+    deinit {
+        self.clear()
+    }
+}
 
 /// User entity for security system
 public class User {

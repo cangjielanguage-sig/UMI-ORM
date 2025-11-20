@@ -7,11 +7,13 @@
 
 package umi.orm.database
 
-import std.unittest.*
-import std.json.*
-import std.time.*
-import std.async.*
-import std.concurrent.*
+import std.unittest.TestCase
+import std.json.JsonObject
+import std.json.JsonValue
+import std.time.Time
+import std.time.Duration
+import std.async.Future
+import std.concurrent.Map
 
 /**
  * Database operation result
@@ -344,7 +346,7 @@ public enum IndexType {
     Hash
     GIN
     GiST
-    SP-GiST
+    SPGiST
     BRIN
     FullText
     Spatial

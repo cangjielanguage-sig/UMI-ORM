@@ -7,17 +7,17 @@
 
 package umi.orm.core.sync
 
-import std.collections.*
-import std.string.*
-import std.convert.*
-import std.time.*
-import umi.orm.core.*
-import umi.orm.utils.*
+import std.collections.{Array, HashMap}
+import std.string.{String}
+import std.convert.{Int32, Int64, Double}
+import std.time.{DateTime, Duration}
+import umi.orm.core.{Any, Error, Logger}
+import umi.orm.utils.{NodeInfo, NodeStatus}
 
 /// Sync Status Tracker Interface
 /// Defines the interface for tracking sync operation status and progress
 public interface SyncStatusTracker {
-    func updateOperationStatus(operation: SyncOperation) throws
+    func updateOperationStatus(operation: SyncOperation) throws -> Void
     func getOperationStatus(operationId: String) -> SyncOperation?
     func getOperationHistory(operationId: String, limit: Int64) -> Array<SyncOperation>
     func getOperationProgress(operationId: String) -> SyncProgress?
@@ -25,8 +25,8 @@ public interface SyncStatusTracker {
     func getRecentOperations(limit: Int64) -> Array<SyncOperation>
     func getOperationsByStatus(status: SyncStatus) -> Array<SyncOperation>
     func removeOperation(operationId: String) -> Bool
-    func clearHistory() throws
-    func exportHistory(to path: String) throws
+    func clearHistory() throws -> Void
+    func exportHistory(to path: String) throws -> Void
 }
 
 /// Sync Status Tracker Implementation
@@ -43,7 +43,7 @@ public class SyncTracker : SyncStatusTracker {
     }
     
     /// Update the status of a synchronization operation
-    public func updateOperationStatus(operation: SyncOperation) throws {
+    public func updateOperationStatus(operation: SyncOperation) throws -> Void {
         let operationId = operation.id
         
         // If the operation is active (InProgress or Pending), update active operations
@@ -167,7 +167,7 @@ public class SyncTracker : SyncStatusTracker {
     }
     
     /// Clear all operation history (keeps active operations)
-    public func clearHistory() throws {
+    public func clearHistory() throws -> Void {
         let activeCount = self.activeOperations.size
         self.operationHistory.clear()
         self.operationStats = SyncStatistics()
@@ -176,7 +176,7 @@ public class SyncTracker : SyncStatusTracker {
     }
     
     /// Export history to a file
-    public func exportHistory(to path: String) throws {
+    public func exportHistory(to path: String) throws -> Void {
         var exportData = "Sync Operation History Export\n"
         exportData += "Exported at: \(DateTime.now())\n\n"
         

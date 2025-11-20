@@ -6,13 +6,13 @@
 
 package umi.orm.core.sync
 
-import std.collections.*
-import std.string.*
-import std.convert.*
-import std.time.*
-import umi.orm.core.*
-import umi.orm.core.database.*
-import umi.orm.utils.*
+import std.collections.{Array, HashMap}
+import std.string.{String}
+import std.convert.{Int32, Int64, Double}
+import std.time.{DateTime, Duration}
+import umi.orm.core.{Any, Error, Logger}
+import umi.orm.core.database.{SyncOperation}
+import umi.orm.utils.{NodeInfo, NodeStatus}
 
 /// Sync Scheduler Interface
 /// Defines the interface for scheduling synchronization operations
@@ -22,8 +22,8 @@ public interface SyncSchedulerProtocol {
     func reschedule(scheduleId: String, newSchedule: SyncSchedule) -> Bool
     func getSchedule(scheduleId: String) -> ScheduledSync?
     func getAllSchedules() -> Array<ScheduledSync>
-    func startScheduler() throws
-    func stopScheduler() throws
+    func startScheduler() throws -> Void
+    func stopScheduler() throws -> Void
     func isRunning() -> Bool
 }
 
@@ -237,7 +237,7 @@ public class SyncScheduler : SyncSchedulerProtocol {
     }
     
     /// Start the scheduler
-    public func startScheduler() throws {
+    public func startScheduler() throws -> Void {
         if self.isSchedulerRunning {
             return  // Already running
         }
@@ -252,7 +252,7 @@ public class SyncScheduler : SyncSchedulerProtocol {
     }
     
     /// Stop the scheduler
-    public func stopScheduler() throws {
+    public func stopScheduler() throws -> Void {
         self.isSchedulerRunning = false
         if let thread = self.schedulerThread {
             thread.join(timeout: Duration.seconds(5))  // Wait up to 5 seconds for graceful shutdown
@@ -266,7 +266,7 @@ public class SyncScheduler : SyncSchedulerProtocol {
     }
     
     /// Main scheduler loop
-    private func runScheduler() {
+    private func runScheduler() -> Void {
         while self.isSchedulerRunning {
             self.processScheduledOperations()
             
@@ -278,7 +278,7 @@ public class SyncScheduler : SyncSchedulerProtocol {
     }
     
     /// Process scheduled operations
-    private func processScheduledOperations() {
+    private func processScheduledOperations() -> Void {
         let now = DateTime.now()
         
         for scheduledOp in self.scheduledOperations.values() {
@@ -296,7 +296,7 @@ public class SyncScheduler : SyncSchedulerProtocol {
     }
     
     /// Execute a scheduled operation
-    private func executeScheduledOperation(scheduledOp: ScheduledSync) {
+    private func executeScheduledOperation(scheduledOp: ScheduledSync) -> Void {
         scheduledOp.running = true
         
         // Notify on start if configured
@@ -359,7 +359,7 @@ public class SyncScheduler : SyncSchedulerProtocol {
     }
     
     /// Handle retry logic
-    private func handleRetry(scheduledOp: ScheduledSync, retryPolicy: RetryPolicy) {
+    private func handleRetry(scheduledOp: ScheduledSync, retryPolicy: RetryPolicy) -> Void {
         if scheduledOp.consecutiveFailures <= retryPolicy.maxRetries {
             // Reschedule with backoff
             let backoffTime = calculateBackoff(consecutiveFailures: scheduledOp.consecutiveFailures, strategy: retryPolicy.backoffStrategy)
@@ -481,7 +481,7 @@ public class SyncScheduler : SyncSchedulerProtocol {
     }
     
     /// Notify on operation start
-    private func notifyOnStart(scheduledOp: ScheduledSync) {
+    private func notifyOnStart(scheduledOp: ScheduledSync) -> Void {
         // Implementation for sending start notifications
         if let notificationSettings = scheduledOp.schedule.notificationSettings {
             for method in notificationSettings.notificationMethods {
@@ -503,7 +503,7 @@ public class SyncScheduler : SyncSchedulerProtocol {
     }
     
     /// Notify on operation completion
-    private func notifyOnCompletion(scheduledOp: ScheduledSync) {
+    private func notifyOnCompletion(scheduledOp: ScheduledSync) -> Void {
         // Implementation for sending completion notifications
         if let notificationSettings = scheduledOp.schedule.notificationSettings {
             for method in notificationSettings.notificationMethods {
@@ -525,7 +525,7 @@ public class SyncScheduler : SyncSchedulerProtocol {
     }
     
     /// Notify on operation error
-    private func notifyOnError(scheduledOp: ScheduledSync) {
+    private func notifyOnError(scheduledOp: ScheduledSync) -> Void {
         // Implementation for sending error notifications
         if let notificationSettings = scheduledOp.schedule.notificationSettings {
             for method in notificationSettings.notificationMethods {

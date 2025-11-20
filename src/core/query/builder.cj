@@ -7,13 +7,13 @@
 
 package umi.orm.query
 
-import std.unittest.*
-import std.json.*
-import std.time.*
-import std.async.*
-import std.concurrent.*
+import std.unittest.TestResult
+import std.json.JsonObject
+import std.time.DateTime
+import std.async.Future
+import std.concurrent.Mutex
 
-import umi.orm.database.*
+import umi.orm.database.DatabaseError
 
 /**
  * Query builder interface
@@ -80,7 +80,7 @@ public interface QueryBuilder {
     /**
      * Add ORDER BY clause
      */
-    func orderBy(_ field: String, _ direction: SortDirection = SortDirection.Ascending) -> QueryBuilder
+    func orderByField(_ field: String, _ direction: SortDirection = SortDirection.Ascending) -> QueryBuilder
     
     /**
      * Add ORDER BY clause for multiple fields

@@ -7,13 +7,13 @@
 
 package umi.orm.core.sync
 
-import std.collections.*
-import std.string.*
-import std.convert.*
-import std.time.*
-import umi.orm.core.*
-import umi.orm.core.database.*
-import umi.orm.utils.*
+import std.collections.{Array, HashMap}
+import std.string.{String}
+import std.convert.{Int32, Int64, Double}
+import std.time.{DateTime, Duration}
+import umi.orm.core.{Any, Error, Logger}
+import umi.orm.core.database.{SyncOperation}
+import umi.orm.utils.{NodeInfo, NodeStatus}
 
 /// Protocol Priority
 /// Defines the priority level for sync operations
@@ -29,10 +29,10 @@ public enum ProtocolPriority {
 public interface LowLatencySyncProtocol {
     func performSync(operation: SyncOperation) throws -> SyncResult
     func establishConnection(sourceEndpoint: Endpoint, targetEndpoint: Endpoint) throws -> Connection
-    func optimizeConnection(connection: Connection) throws
-    func transmitData(payload: SyncPayload, connection: Connection) throws
+    func optimizeConnection(connection: Connection) throws -> Void
+    func transmitData(payload: SyncPayload, connection: Connection) throws -> Void
     func receiveAck(connection: Connection, timeout: Duration) throws -> Acknowledgment
-    func handleFlowControl(flowState: FlowControlState) throws
+    func handleFlowControl(flowState: FlowControlState) throws -> Void
     func applyCompression(compressor: CompressionAlgorithm, data: HashMap<String, Any>) throws -> Array<UInt8>
     func decompressData(compressor: CompressionAlgorithm, compressedData: Array<UInt8>) throws -> HashMap<String, Any>
 }
@@ -198,7 +198,7 @@ public class Connection {
     }
     
     /// Update connection stats
-    public func updateStats(bytes: Int64, packets: Int64) {
+    public func updateStats(bytes: Int64, packets: Int64) -> Void {
         self.bytesTransferred += bytes
         self.packetsTransferred += packets
         self.lastActivity = DateTime.now()
@@ -291,13 +291,13 @@ public class FlowControlState {
     }
     
     /// Update state after sending data
-    public func updateAfterSend(size: Int64) {
+    public func updateAfterSend(size: Int64) -> Void {
         self.bytesInFlight += size
         self.nextSequenceNumber += 1
     }
     
     /// Update state after receiving acknowledgment
-    public func updateAfterReceive(ack: Acknowledgment) {
+    public func updateAfterReceive(ack: Acknowledgment) -> Void {
         self.bytesInFlight -= 1  // Simplified: decrement for one acknowledged packet
         self.lastAckTime = ack.timestamp
         
@@ -481,7 +481,7 @@ public class LowLatencySyncProtocolImpl : LowLatencySyncProtocol {
     }
     
     /// Optimize connection parameters for low latency
-    public func optimizeConnection(connection: Connection) throws {
+    public func optimizeConnection(connection: Connection) throws -> Void {
         // Optimize various parameters based on connection characteristics
         
         // Adjust TCP buffering for low latency
@@ -498,7 +498,7 @@ public class LowLatencySyncProtocolImpl : LowLatencySyncProtocol {
     }
     
     /// Transmit data using the optimized protocol
-    public func transmitData(payload: SyncPayload, connection: Connection) throws {
+    public func transmitData(payload: SyncPayload, connection: Connection) throws -> Void {
         if connection.status != .Connected {
             throw ProtocolError.disconnected
         }
@@ -550,7 +550,7 @@ public class LowLatencySyncProtocolImpl : LowLatencySyncProtocol {
     }
     
     /// Handle flow control state changes
-    public func handleFlowControl(flowState: FlowControlState) throws {
+    public func handleFlowControl(flowState: FlowControlState) throws -> Void {
         // Adjust transmission rate based on flow control state
         switch flowState.congestionLevel {
             case .Low:
@@ -904,7 +904,7 @@ public class ProtocolHealthChecker {
     public init() {}
     
     /// Record a sync result for health monitoring
-    public func recordSyncResult(result: SyncResult) {
+    public func recordSyncResult(result: SyncResult) -> Void {
         if result.success {
             self.healthyConnections += 1
             self.totalLatency = self.totalLatency.adding(result.latency)

@@ -7,14 +7,18 @@
 
 package umi.orm.core.query
 
-import std.collections.*
-import std.string.*
-import std.convert.*
-import std.time.*
-import umi.orm.core.*
-import umi.orm.core.database.*
-import umi.orm.core.schema.*
-import sql_builder.*
+import std.collections.HashMap
+import std.string.toString
+import std.convert.toInt
+import std.time.DateTime
+import umi.orm.core.DatabaseAdapter
+import umi.orm.core.QueryResult
+import umi.orm.core.database.DatabaseError
+import umi.orm.core.schema.Schema
+import sql_builder.SelectQueryBuilder
+import sql_builder.InsertQueryBuilder
+import sql_builder.UpdateQueryBuilder
+import sql_builder.DeleteQueryBuilder
 
 /// SQL Query Builder
 /// Implements the QueryBuilder interface for SQL databases using the sql_builder dependency
@@ -283,7 +287,7 @@ public class SqlQueryBuilder : QueryBuilder {
     }
     
     /// Add ORDER BY clause
-    public func orderBy(_ field: String, _ direction: SortDirection = SortDirection.Ascending) -> QueryBuilder {
+    public func orderByField(_ field: String, _ direction: SortDirection = SortDirection.Ascending) -> QueryBuilder {
         let directionStr = direction == SortDirection.Ascending ? "ASC" : "DESC"
         
         switch self.currentQueryType {

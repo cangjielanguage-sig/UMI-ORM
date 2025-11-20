@@ -7,15 +7,20 @@
 
 package umi.orm.core.query
 
-import std.collections.*
-import std.string.*
-import std.convert.*
-import std.time.*
-import std.json.*
-import umi.orm.core.*
-import umi.orm.core.database.*
-import umi.orm.core.schema.*
-import httpclient4cj.*
+import std.collections.HashMap
+import std.string.toString
+import std.convert.toInt
+import std.time.DateTime
+import std.json.JsonObject
+import std.json.JsonValue
+import std.json.JsonArray
+import umi.orm.core.DatabaseAdapter
+import umi.orm.core.QueryResult
+import umi.orm.core.database.DatabaseError
+import umi.orm.core.schema.Schema
+import httpclient4cj.HttpClient
+import httpclient4cj.HttpRequest
+import httpclient4cj.HttpResponse
 
 /// NoSQL Query Builder for MongoDB
 /// Implements query building for document-based databases like MongoDB
@@ -139,7 +144,7 @@ public class NoSqlQueryBuilder : QueryBuilder {
     }
     
     /// Add ORDER BY clause (in MongoDB terms, sort)
-    public func orderBy(_ field: String, _ direction: SortDirection = SortDirection.Ascending) -> QueryBuilder {
+    public func orderByField(_ field: String, _ direction: SortDirection = SortDirection.Ascending) -> QueryBuilder {
         let sortValue = direction == SortDirection.Ascending ? JsonValue(1) : JsonValue(-1)
         self.sortOptions.set(key: field, value: sortValue)
         return self
@@ -283,51 +288,39 @@ public class NoSqlQueryBuilder : QueryBuilder {
     }
     
     /// Create a condition object for the filter
-    private func createCondition(field: String, mongoOp: String, value: Any) -> JsonObject {
+    private func createCondition(field: String, mongoOp: String, value: String) -> JsonObject {
         var condition = JsonObject()
         var operatorObj = JsonObject()
         
         switch mongoOp {
             case "$exists" => {
-                if value is Bool {
-                    operatorObj.set(key: mongoOp, value: JsonValue(value as! Bool))
-                } else {
-                    // Default to true for exists
-                    operatorObj.set(key: mongoOp, value: JsonValue(true))
-                }
+                let boolValue = value.toBool()
+                operatorObj.set(key: mongoOp, value: JsonValue(boolValue))
             }
             case "$regex" => {
                 // For LIKE operations, convert SQL LIKE pattern to regex
-                if let valueStr = value as? String {
-                    let regexValue = self.sqlLikeToRegex(likePattern: valueStr)
-                    operatorObj.set(key: mongoOp, value: JsonValue(regexValue))
-                } else {
-                    operatorObj.set(key: mongoOp, value: JsonValue(String(describing: value)))
-                }
+                let regexValue = self.sqlLikeToRegex(likePattern: value)
+                operatorObj.set(key: mongoOp, value: JsonValue(regexValue))
             }
             case "$in", "$nin" => {
                 // Value should be an array for these operators
-                if let valueArray = value as? Array<Any> {
-                    var jsonValues = Array<JsonValue>()
-                    for v in valueArray {
-                        jsonValues.append(JsonValue(String(describing: v)))
-                    }
-                    operatorObj.set(key: mongoOp, value: JsonValue(jsonValues))
-                } else {
-                    // If it's not an array, treat as single-element array
-                    operatorObj.set(key: mongoOp, value: JsonValue([JsonValue(String(describing: value))]))
+                let valueArray = value.split(",")
+                var jsonValues = Array<JsonValue>()
+                for v in valueArray {
+                    jsonValues.append(JsonValue(v.trim()))
                 }
+                operatorObj.set(key: mongoOp, value: JsonValue(jsonValues))
             }
             case "$not" => {
                 // Special handling for NOT operations
                 var notObj = JsonObject()
-                notObj.set(key: mongoOp, value: JsonValue(String(describing: value)))
+                notObj.set(key: mongoOp, value: JsonValue(value))
                 var conditionForField = JsonObject()
                 conditionForField.set(key: field, value: JsonValue(notObj))
                 return conditionForField
             }
             default => {
-                operatorObj.set(key: mongoOp, value: JsonValue(String(describing: value)))
+                operatorObj.set(key: mongoOp, value: JsonValue(value))
             }
         }
         

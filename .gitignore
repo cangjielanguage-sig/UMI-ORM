@@ -10,6 +10,13 @@ target/
 cjpm.lock
 cjpm-output/
 cjpm-cache/
+*.cjdeps
+*.cjlib
+cj-build/
+cj-logs/
+*.cj_test
+*.cj_compiled
+test-output/
 
 # Keep existing Node.js patterns for compatibility
 node_modules
@@ -36,6 +43,8 @@ yarn.lock
 package-lock.json
 .VSCodeCounter
 **/backend-mock/data
+temp.txt
+report
 
 # local env files
 .env.local
@@ -74,3 +83,13 @@ prisma
 sql_builder
 cangjie_docs
 CangjieCorpus
+
+# Schema files
+*.prisma
+*.umi
+*.schema
+
+# Database files
+*.db
+*.sqlite
+*.sqlite3

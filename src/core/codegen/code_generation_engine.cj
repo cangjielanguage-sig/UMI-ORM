@@ -7,14 +7,20 @@
 
 package umi.orm.codegen
 
-import std.unsafe.*
-import std.unsafe.*
-import std.types.*
-import std.cj.*
-import umi.orm.*
-import umi.orm.core.*
-import umi.orm.core.schema.*
-import std.string.*
+import std.unsafe.Pointer
+import std.unsafe.Size
+import std.types.Any
+import std.cj.toString
+import umi.orm.core.schema.Schema
+import umi.orm.core.schema.Table
+import umi.orm.core.schema.Field
+import umi.orm.core.schema.FieldType
+import umi.orm.core.schema.Constraint
+import umi.orm.core.schema.ConstraintType
+import umi.orm.core.schema.Relationship
+import umi.orm.core.schema.RelationshipType
+import std.string.String
+import std.string.toString
 
 // 约束接口，定义代码生成的模板系统
 public interface ICodeGenerator {
@@ -68,8 +74,9 @@ public class TemplateVariables {
     }
     
     // 设置变量
-    public func set(key: String, value: Any) {
+    public func set(key: String, value: Any) -> Unit {
         self.variables[key] = value
+        _ = value  // Suppress unused parameter warning
     }
     
     // 获取变量
@@ -88,7 +95,7 @@ public class TemplateVariables {
     }
     
     // 合并变量
-    public func merge(other: TemplateVariables) {
+    public func merge(other: TemplateVariables) -> Unit {
         for (key, value) in other.getAll() {
             self.variables[key] = value
         }
@@ -141,11 +148,13 @@ public class TemplateEngine {
             currentPosition = endPos + 2
         }
         
+        _ = template  // Suppress unused parameter warning
+        _ = variables  // Suppress unused parameter warning
         return result
     }
     
     // 加载模板
-    public func loadTemplate(name: String, template: String) {
+    public func loadTemplate(name: String, template: String) -> Unit {
         self.templateCache[name] = template
     }
     
@@ -181,17 +190,17 @@ public class CodeGenerationResult {
     }
     
     // 添加生成的文件
-    public func addGeneratedFile(file: GeneratedFile) {
+    public func addGeneratedFile(file: GeneratedFile) -> Unit {
         self.generatedFiles.append(file)
     }
     
     // 添加错误
-    public func addError(error: String) {
+    public func addError(error: String) -> Unit {
         self.errors.append(error)
     }
     
     // 添加警告
-    public func addWarning(warning: String) {
+    public func addWarning(warning: String) -> Unit {
         self.warnings.append(warning)
     }
     
@@ -378,8 +387,9 @@ public class CodeGenerationEngine {
     }
     
     // 注册生成器
-    public func registerGenerator(language: String, generator: ICodeGenerator) {
+    public func registerGenerator(language: String, generator: ICodeGenerator) -> Unit {
         self.generators[language] = generator
+        _ = generator  // Suppress unused parameter warning
     }
     
     // 获取生成器
@@ -396,6 +406,8 @@ public class CodeGenerationEngine {
             result.addError(error: "No generator found for language: \(language)")
             return result
         }
+        
+        _ = schema  // Suppress unused parameter warning
         
         // 为每个表生成代码
         for table in schema.tables {
@@ -442,6 +454,8 @@ public class CodeGenerationEngine {
             return result
         }
         
+        _ = schema  // Suppress unused parameter warning
+        
         // 生成模型
         let modelCode = generator.generateModel(schema: schema, table: table)
         let modelFile = GeneratedFile(
@@ -458,6 +472,8 @@ public class CodeGenerationEngine {
     // 获取文件名
     private func getFileName(table: Table, suffix: String, extension: String): String {
         let tableName = self.config.namingConvention.convert(text: table.name)
+        _ = suffix  // Suppress unused parameter warning
+        _ = extension  // Suppress unused parameter warning
         return "\(tableName)\(suffix).\(extension)"
     }
     
@@ -467,7 +483,7 @@ public class CodeGenerationEngine {
     }
     
     // 更新配置
-    public func updateConfig(config: CodeGenerationConfig) {
+    public func updateConfig(config: CodeGenerationConfig) -> Unit {
         self.config = config
     }
     
@@ -505,8 +521,9 @@ public class PluginManager {
     }
     
     // 注册插件
-    public func registerPlugin(plugin: ICodeGenPlugin) {
+    public func registerPlugin(plugin: ICodeGenPlugin) -> Unit {
         self.plugins[plugin.getName()] = plugin
+        _ = plugin  // Suppress unused parameter warning
     }
     
     // 获取插件
@@ -515,14 +532,15 @@ public class PluginManager {
     }
     
     // 初始化所有插件
-    public func initializeAll(engine: CodeGenerationEngine) {
+    public func initializeAll(engine: CodeGenerationEngine) -> Unit {
         for plugin in self.plugins.values {
             plugin.initialize(engine: engine)
         }
+        _ = engine  // Suppress unused parameter warning
     }
     
     // 清理所有插件
-    public func cleanupAll() {
+    public func cleanupAll() -> Unit {
         for plugin in self.plugins.values {
             plugin.cleanup()
         }

@@ -1,9 +1,18 @@
 package umi.orm.security
 
-import umi.orm.core.*
-import umi.orm.utils.*
-import std.time.*
-import std.collections.*
+import umi.orm.core.Logger
+import umi.orm.core.Error
+import umi.orm.core.UMIError
+import umi.orm.core.ValidationError
+import umi.orm.utils.WhereClause
+import umi.orm.utils.ComparisonOperator
+import umi.orm.utils.ValidationResult
+import std.time.DateTime
+import std.time.Duration
+import std.collections.Array
+import std.collections.Dictionary
+import std.convert.UInt8
+import umi.orm.security.SecurePassword
 
 /// Security Foundation - User, Role, and Permission Management
 
@@ -15,8 +24,7 @@ public class User {
     public let id: String
     public let username: String
     public let email: String
-    public let passwordHash: String
-    public let salt: String
+    public let securePassword: SecurePassword
     public let roles: Array<Role>
     public let permissions: Array<Permission>
     public let active: Bool
@@ -29,8 +37,7 @@ public class User {
         id: String,
         username: String,
         email: String,
-        passwordHash: String,
-        salt: String,
+        securePassword: SecurePassword,
         roles: Array<Role> = Array<Role>(),
         permissions: Array<Permission> = Array<Permission>(),
         active: Bool = true,
@@ -40,8 +47,7 @@ public class User {
         self.id = id
         self.username = username
         self.email = email
-        self.passwordHash = passwordHash
-        self.salt = salt
+        self.securePassword = securePassword
         self.roles = roles
         self.permissions = permissions
         self.active = active
@@ -120,17 +126,10 @@ public class User {
             )
         }
         
-        if (passwordHash.isEmpty) {
+        if (securePassword == None) {
             return ValidationResult(
                 isValid: false,
-                errorMessage: "Password hash cannot be empty"
-            )
-        }
-        
-        if (salt.isEmpty) {
-            return ValidationResult(
-                isValid: false,
-                errorMessage: "Salt cannot be empty"
+                errorMessage: "Secure password cannot be empty"
             )
         }
         
@@ -332,8 +331,7 @@ public class UserValidationRules {
         }
         
         // Check for valid characters (alphanumeric, underscore, hyphen)
-        let validPattern = /^[a-zA-Z0-9_-]+$/
-        if (!validPattern.matches(username)) {
+        if (!(/^[a-zA-Z0-9_-]+$/).matches(username)) {
             return ValidationResult(
                 isValid: false,
                 errorMessage: "Username can only contain letters, numbers, underscores, and hyphens"
@@ -353,8 +351,7 @@ public class UserValidationRules {
         }
         
         // Basic email validation
-        let emailPattern = /^[a-zA-Z0-9._%+-]+@[a-zA-Z0-9.-]+\.[a-zA-Z]{2,}$/
-        if (!emailPattern.matches(email)) {
+        if (!(/^[a-zA-Z0-9._%+-]+@[a-zA-Z0-9.-]+\.[a-zA-Z]{2,}$/).matches(email)) {
             return ValidationResult(
                 isValid: false,
                 errorMessage: "Invalid email format"
@@ -380,12 +377,12 @@ public class UserValidationRules {
             )
         }
         
-        var hasUpper = false
-        var hasLower = false
-        var hasDigit = false
-        var hasSpecial = false
-        
         for (char in password) {
+            var hasUpper = false
+            var hasLower = false
+            var hasDigit = false
+            var hasSpecial = false
+            
             if (char.isUpper()) {
                 hasUpper = true
             } else if (char.isLower()) {
@@ -394,6 +391,11 @@ public class UserValidationRules {
                 hasDigit = true
             } else if (!char.isLetterOrDigit()) {
                 hasSpecial = true
+            }
+            
+            // Break early if all conditions are met
+            if (hasUpper && hasLower && hasDigit) {
+                break
             }
         }
         

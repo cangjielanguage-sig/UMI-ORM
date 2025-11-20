@@ -1,9 +1,10 @@
 package umi.orm.core.schema
 
-import umi.orm.core.*
-import umi.orm.utils.*
-import std.time.*
-import std.collections.*
+import umi.orm.core.SchemaValidationError
+import umi.orm.utils.Array
+import std.time
+import std.collections.Dictionary
+import std.collections.Array
 
 /// Enum Entity
 /// Represents a database enum definition
@@ -73,10 +74,10 @@ public class Enum {
     }
     
     /// Convert to dictionary for serialization
-    public func toDictionary(): Dictionary<String, Any> {
+    public func ToDictionary(): Dictionary<String, Any> {
         var result = Dictionary<String, Any>()
         result["name"] = name
-        result["values"] = values.map { v -> v.toDictionary() }
+        result["values"] = values.map { v -> v.ToDictionary() }
         if (metadata.size > 0) {
             result["metadata"] = metadata
         }
@@ -129,7 +130,7 @@ public class EnumValue {
     }
     
     /// Convert to dictionary for serialization
-    public func toDictionary(): Dictionary<String, Any> {
+    public func ToDictionary(): Dictionary<String, Any> {
         var result = Dictionary<String, Any>()
         result["value"] = value
         if (label != None) {
@@ -161,18 +162,6 @@ public class EnumValidationResult {
 /// Enum Validation Result
 /// Result of enum value validation
 public class EnumValueValidationResult {
-    public let isValid: Bool
-    public let errors: Array<String>
-    
-    public init(isValid: Bool, errors: Array<String>) {
-        self.isValid = isValid
-        self.errors = errors
-    }
-}
-
-/// Enum Validation Result
-/// Result of enum validation
-public class EnumValidationResult {
     public let isValid: Bool
     public let errors: Array<String>
     
