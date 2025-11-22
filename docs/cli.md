@@ -1,4 +1,4 @@
-# UMI-ORM 命令行工具 (CLI) 文档
+# UMI 命令行工具 (CLI) 文档
 
 ## 目录
 1. [概述](#概述)
@@ -16,7 +16,7 @@
 
 ## 概述
 
-UMI-ORM CLI 是一个功能强大的命令行工具，提供了对 UMI-ORM 所有功能的完整访问。通过 CLI，您可以管理数据库模式、执行查询操作、同步数据、配置系统设置等。
+UMI CLI 是一个功能强大的命令行工具，提供了对 UMI 所有功能的完整访问。通过 CLI，您可以管理数据库模式、执行查询操作、同步数据、配置系统设置等。
 
 主要特性：
 - 模式定义和代码生成
@@ -27,31 +27,31 @@ UMI-ORM CLI 是一个功能强大的命令行工具，提供了对 UMI-ORM 所�
 
 ## 安装
 
-UMI-ORM CLI 作为 UMI-ORM 包的一部分自动安装：
+UMI CLI 作为 UMI 包的一部分自动安装：
 
 ```bash
 # 使用 cjpm 安装
-cjpm add umi-orm
+cjpm add umi
 ```
 
 安装后，可以通过以下命令访问 CLI：
 
 ```bash
-umi-orm <command> [subcommand] [options]
+umi <command> [subcommand] [options]
 ```
 
 ## 基本用法
 
 ```bash
 # 显示帮助信息
-umi-orm --help
-umi-orm help
+umi --help
+umi help
 
 # 显示版本信息
-umi-orm --version
+umi --version
 
 # 执行特定命令
-umi-orm <command> <subcommand> [options]
+umi <command> <subcommand> [options]
 ```
 
 ## 命令参考
@@ -555,122 +555,122 @@ Config 命令用于管理配置设置。
 
 ```bash
 # 初始化新项目
-umi-orm schema init --name myapp --database postgresql
+umi schema init --name myapp --database postgresql
 
 # 验证模式文件
-umi-orm schema validate --file ./schemas/myapp.json --strict
+umi schema validate --file ./schemas/myapp.json --strict
 
 # 生成客户端代码
-umi-orm schema generate --schema ./schemas/myapp.json --lang cangjie --output ./src/models
+umi schema generate --schema ./schemas/myapp.json --lang cangjie --output ./src/models
 
 # 列出所有表
-umi-orm schema list --type tables
+umi schema list --type tables
 
 # 显示特定表的详细信息
-umi-orm schema show --type table --name users
+umi schema show --type table --name users
 
 # 从数据库拉取模式（Prisma 兼容）
-umi-orm pull --url postgresql://user:pass@localhost:5432/mydb
+umi pull --url postgresql://user:pass@localhost:5432/mydb
 
 # 将模式推送到数据库（Prisma 兼容）
-umi-orm push --schema ./schema.prisma --url postgresql://user:pass@localhost:5432/mydb
+umi push --schema ./schema.prisma --url postgresql://user:pass@localhost:5432/mydb
 ```
 
 ### 查询操作示例
 
 ```bash
 # 查询用户表中的活跃用户
-umi-orm query select --table users --where "active = true" --limit 10 --format json
+umi query select --table users --where "active = true" --limit 10 --format json
 
 # 插入新用户
-umi-orm query insert --table users --data "name=John Doe,email=john@example.com,active=true"
+umi query insert --table users --data "name=John Doe,email=john@example.com,active=true"
 
 # 更新用户状态
-umi-orm query update --table users --set "active=false" --where "id = 123"
+umi query update --table users --set "active=false" --where "id = 123"
 
 # 删除用户
-umi-orm query delete --table users --where "id = 123" --force
+umi query delete --table users --where "id = 123" --force
 
 # 计算用户总数
-umi-orm query count --table users --where "active = true"
+umi query count --table users --where "active = true"
 ```
 
 ### 数据同步示例
 
 ```bash
 # 启动连续同步
-umi-orm sync start --source mysql://user:pass@localhost/source_db --target postgresql://user:pass@localhost/target_db --type incremental --interval 30
+umi sync start --source mysql://user:pass@localhost/source_db --target postgresql://user:pass@localhost/target_db --type incremental --interval 30
 
 # 执行一次性同步
-umi-orm sync run --source ./source.db --target ./target.db --tables users,orders --conflict last_write_wins
+umi sync run --source ./source.db --target ./target.db --tables users,orders --conflict last_write_wins
 
 # 查看同步状态
-umi-orm sync status --operation sync_12345
+umi sync status --operation sync_12345
 
 # 监控同步操作
-umi-orm sync monitor --continuous --interval 5
+umi sync monitor --continuous --interval 5
 ```
 
 ### 系统管理示例
 
 ```bash
 # 查看配置
-umi-orm admin config --get database.host
+umi admin config --get database.host
 
 # 设置配置值
-umi-orm admin config --set database.poolSize 20
+umi admin config --set database.poolSize 20
 
 # 监控系统状态
-umi-orm admin monitor --continuous --interval 10
+umi admin monitor --continuous --interval 10
 
 # 查看连接池统计信息
-umi-orm admin stats --component connection
+umi admin stats --component connection
 
 # 检查系统健康状况
-umi-orm admin health --detailed
+umi admin health --detailed
 
 # 运行性能测试
-umi-orm admin perf --type insert --iterations 1000 --concurrency 10
+umi admin perf --type insert --iterations 1000 --concurrency 10
 
 # 创建数据库备份
-umi-orm admin backup --path ./backups --compress
+umi admin backup --path ./backups --compress
 
 # 清理旧日志
-umi-orm admin cleanup --type logs --older-than 7
+umi admin cleanup --type logs --older-than 7
 ```
 
 ### 配置管理示例
 
 ```bash
 # 获取配置值
-umi-orm config get database.host
+umi config get database.host
 
 # 设置配置值
-umi-orm config set database.poolSize 20
+umi config set database.poolSize 20
 
 # 列出所有配置键
-umi-orm config list --filter database
+umi config list --filter database
 
 # 验证配置
-umi-orm config validate
+umi config validate
 
 # 导出配置
-umi-orm config export --output production-config.json
+umi config export --output production-config.json
 
 # 导入配置
-umi-orm config import --input staging-config.json
+umi config import --input staging-config.json
 
 # 比较两个配置
-umi-orm config diff --config1 dev.json --config2 prod.json
+umi config diff --config1 dev.json --config2 prod.json
 ```
 
 ## Prisma 兼容性
 
-UMI-ORM 提供与 Prisma ORM 命令行工具兼容的接口，使熟悉 Prisma 的开发人员能够轻松过渡到 UMI-ORM。
+UMI 提供与 Prisma ORM 命令行工具兼容的接口，使熟悉 Prisma 的开发人员能够轻松过渡到 UMI。
 
 ### Pull 命令兼容性
 
-`umi-orm pull` 命令与 `npx prisma db pull` 功能相同：
+`umi pull` 命令与 `npx prisma db pull` 功能相同：
 
 - 支持相同的命令行参数和行为
 - 生成与 Prisma 兼容的模式定义文件
@@ -678,7 +678,7 @@ UMI-ORM 提供与 Prisma ORM 命令行工具兼容的接口，使熟悉 Prisma �
 
 ### Push 命令兼容性
 
-`umi-orm push` 命令与 `npx prisma db push` 功能相同：
+`umi push` 命令与 `npx prisma db push` 功能相同：
 
 - 支持相同的命令行参数和行为
 - 从 Prisma 兼容的模式定义文件应用数据库结构更改
@@ -687,7 +687,7 @@ UMI-ORM 提供与 Prisma ORM 命令行工具兼容的接口，使熟悉 Prisma �
 
 ### 数据库支持
 
-UMI-ORM 支持与 Prisma 相同的数据库，具有等效的连接字符串格式：
+UMI 支持与 Prisma 相同的数据库，具有等效的连接字符串格式：
 
 - **PostgreSQL**: `postgresql://user:pass@host:port/database`
 - **MySQL**: `mysql://user:pass@host:port/database`
@@ -755,16 +755,16 @@ UMI-ORM 支持常见的 Prisma 属性：
 
 ```bash
 # 启用详细日志记录：在任何命令中添加 --verbose 或 -v 标志
-umi-orm schema generate --schema schema.json --verbose
+umi schema generate --schema schema.json --verbose
 
 # 检查系统健康状况
-umi-orm admin health --detailed
+umi admin health --detailed
 
 # 查看最近的日志
-umi-orm admin log --lines 50
+umi admin log --lines 50
 
 # 检查配置
-umi-orm admin config --get database.host
+umi admin config --get database.host
 ```
 
 ### 获取更多帮助

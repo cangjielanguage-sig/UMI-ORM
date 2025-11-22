@@ -1,3 +1,8 @@
+// Schema Validator Utility
+// Implements Prisma-compatible schema validation logic
+
+package umi.lib
+
 // Schema Validator
 // Validates Prisma-compatible schema definitions for correctness and compatibility
 

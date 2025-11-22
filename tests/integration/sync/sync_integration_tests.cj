@@ -1,24 +1,24 @@
 /*
- * UMI-ORM - Data Synchronization Integration Tests
+ * UMI - Data Synchronization Integration Tests
  *
  * Integration tests for data synchronization functionality to validate
  * end-to-end synchronization workflows between different data sources.
  */
 
-package umi.orm.tests.integration.sync
+package umi.tests.integration.sync
 
-import std.collections.*
+import std.collection.*
 import std.string.*
 import std.convert.*
 import std.time.*
 import std.unittest.*
-import umi.orm.core.*
-import umi.orm.core.database.*
-import umi.orm.core.schema.*
-import umi.orm.core.sync.*
-import umi.orm.core.sync.engine.*
-import umi.orm.core.sync.cdc.*
-import umi.orm.utils.*
+import umi.core.*
+import umi.core.database.*
+import umi.core.schema.*
+import umi.core.sync.*
+import umi.core.sync.engine.*
+import umi.core.sync.cdc.*
+import umi.utils.*
 
 @TestClass
 public class SyncIntegrationTests {

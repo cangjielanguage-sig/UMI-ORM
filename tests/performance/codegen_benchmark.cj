@@ -1,22 +1,22 @@
 /*
- * UMI-ORM - Code Generation Performance Benchmarks
+ * UMI - Code Generation Performance Benchmarks
  *
  * Performance benchmarks to validate code generation time and efficiency per SC-001 requirement:
  * "Schema Generation Time: < 30 seconds for generation engine, < 5 minutes total"
  */
 
-package umi.orm.tests.performance
+package umi.tests.performance
 
-import std.collections.*
+import std.collection.*
 import std.string.*
 import std.convert.*
 import std.time.*
 import std.unittest.*
-import umi.orm.core.*
-import umi.orm.core.schema.*
-import umi.orm.core.generator.*
-import umi.orm.core.generator.cangjie.*
-import umi.orm.core.generator.typescript.*
+import umi.core.*
+import umi.core.schema.*
+import umi.core.generator.*
+import umi.core.generator.cangjie.*
+import umi.core.generator.typescript.*
 
 @TestClass
 public class CodeGenerationBenchmark {

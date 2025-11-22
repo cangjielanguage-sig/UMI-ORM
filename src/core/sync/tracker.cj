@@ -5,14 +5,14 @@
  * for synchronization operations.
  */
 
-package umi.orm.core.sync
+package umi.core.sync
 
-import std.collections.{Array, HashMap}
+import std.collection.{Array, HashMap}
 import std.string.{String}
 import std.convert.{Int32, Int64, Double}
 import std.time.{DateTime, Duration}
-import umi.orm.core.{Any, Error, Logger}
-import umi.orm.utils.{NodeInfo, NodeStatus}
+import umi.core.{Any, Error, Logger}
+import umi.utils.{NodeInfo, NodeStatus}
 
 /// Sync Status Tracker Interface
 /// Defines the interface for tracking sync operation status and progress

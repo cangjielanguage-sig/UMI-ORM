@@ -5,15 +5,15 @@
  * that latency stays under the 500ms target.
  */
 
-package umi.orm.core.sync
+package umi.core.sync
 
-import std.collections.{Array, HashMap}
+import std.collection.{Array, HashMap}
 import std.string.{String}
 import std.convert.{Int32, Int64, Double}
 import std.time.{DateTime, Duration}
-import umi.orm.core.{Any, Error, Logger, Thread}
-import umi.orm.core.database.{SyncOperation, SyncType}
-import umi.orm.utils.{NodeInfo, NodeStatus}
+import umi.core.{Any, Error, Logger, Thread}
+import umi.core.database.{SyncOperation, SyncType}
+import umi.utils.{NodeInfo, NodeStatus}
 
 /// Performance Benchmark Interface
 /// Defines the interface for sync performance benchmarking

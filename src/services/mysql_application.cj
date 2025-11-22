@@ -1,3 +1,5 @@
+package umi.services
+
 // MySQL Schema Application Service
 // Service for applying schema changes to a MySQL database
 

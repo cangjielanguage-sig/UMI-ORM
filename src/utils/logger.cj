@@ -1,4 +1,4 @@
-package umi.orm.utils
+package umi.utils
 
 import std.`unsafe`.Pointer
 import std.time.DateTime
@@ -6,8 +6,8 @@ import std.io.File
 import std.io.IOException
 import std.io.print
 import std.fs
-import std.collections.Array
-import std.collections.Dictionary
+import std.collection.Array
+import std.collection.Dictionary
 import std.convert.toString
 import std.thread.Mutex
 

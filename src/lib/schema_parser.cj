@@ -1,6 +1,8 @@
 // Schema Parser Utility
 // Implements Prisma-compatible schema parsing logic
 
+package umi.lib
+
 import io.File
 import string.StringBuilder
 

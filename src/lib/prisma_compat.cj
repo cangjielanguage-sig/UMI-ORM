@@ -1,3 +1,8 @@
+// Prisma Compatibility Utility
+// Implements Prisma-compatible data structures and utilities
+
+package umi.lib
+
 // Prisma Compatibility Utilities
 // Helper functions and utilities for maintaining Prisma compatibility
 

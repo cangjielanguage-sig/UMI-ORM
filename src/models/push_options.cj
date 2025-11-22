@@ -1,3 +1,4 @@
+package umi.models
 // PushOptions model
 // Represents additional push operation options matching Prisma parameters
 

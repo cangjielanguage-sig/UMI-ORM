@@ -1,25 +1,25 @@
 /*
- * UMI-ORM - CLI Internationalization Implementation
+ * UMI - CLI Internationalization Implementation
  *
  * This file implements internationalization for CLI commands to provide
  * localized help text and messages for Chinese and English users.
  */
 
-package umi.orm.src.cli
+package umi.src.cli
 
-import std.collections.*
+import std.collection.*
 import std.string.*
 import std.convert.*
 import std.time.*
-import umi.orm.core.*
-import umi.orm.core.database.*
-import umi.orm.core.schema.*
-import umi.orm.core.sync.*
-import umi.orm.core.query.*
-import umi.orm.utils.*
-import umi.orm.i18n.*
-import umi.orm.i18n.zh_CN.*
-import umi.orm.i18n.en_US.*
+import umi.core.*
+import umi.core.database.*
+import umi.core.schema.*
+import umi.core.sync.*
+import umi.core.query.*
+import umi.utils.*
+import umi.i18n.*
+import umi.i18n.zh_CN.*
+import umi.i18n.en_US.*
 
 /// CLI Command Internationalization Interface
 public interface CliInternationalization {

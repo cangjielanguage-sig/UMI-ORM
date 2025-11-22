@@ -5,22 +5,22 @@
  * appropriate error messages based on the current locale (Chinese or English).
  */
 
-package umi.orm.i18n
+package umi.i18n
 
-import std.collections.HashMap
-import std.collections.ArrayList
+import std.collection.HashMap
+import std.collection.ArrayList
 import std.string.String
 import std.convert.Int
 import std.convert.Double
 import std.time.DateTime
-import std.json.JsonValue
-import std.json.JsonObject
-import std.json.JsonArray
-import umi.orm.core.Logger
-import umi.orm.core.LogLevel
-import umi.orm.core.database.DatabaseAdapter
-import umi.orm.core.schema.Schema
-import umi.orm.utils.fs
+import stdx.encoding.json.JsonValue
+import stdx.encoding.json.JsonObject
+import stdx.encoding.json.JsonArray
+import umi.core.Logger
+import umi.core.LogLevel
+import umi.core.database.DatabaseAdapter
+import umi.core.schema.Schema
+import umi.utils.fs
 
 /// Locale-Aware Error Message Interface
 public interface LocaleAwareErrorMessage {

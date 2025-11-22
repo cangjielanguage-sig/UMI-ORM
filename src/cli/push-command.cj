@@ -1,5 +1,5 @@
 // Push Command Implementation
-// Implements the umi-orm push command with Prisma-compatible parameters
+// Implements the umi push command with Prisma-compatible parameters
 
 import io.File
 import os.Args

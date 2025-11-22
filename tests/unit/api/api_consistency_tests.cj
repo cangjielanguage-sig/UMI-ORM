@@ -1,26 +1,26 @@
 /*
- * UMI-ORM - API Consistency Unit Tests
+ * UMI - API Consistency Unit Tests
  *
  * This file contains unit tests for API consistency validation
- * ensuring that all interfaces and behaviors remain predictable 
+ * ensuring that all interfaces and behaviors remain predictable
  * for AI code generation.
  */
 
-package umi.orm.tests.unit.api
+package umi.tests.unit.api
 
-import std.collections.*
+import std.collection.*
 import std.string.*
 import std.convert.*
 import std.time.*
 import std.unittest.*
-import umi.orm.core.*
-import umi.orm.core.database.*
-import umi.orm.core.schema.*
-import umi.orm.api.*
-import umi.orm.api.types.*
-import umi.orm.api.consistency_validator.*
-import umi.orm.api.error_response.*
-import umi.orm.api.analytics.*
+import umi.core.*
+import umi.core.database.*
+import umi.core.schema.*
+import umi.api.*
+import umi.types.*
+import umi.api.consistency_validator.*
+import umi.api.error_response.*
+import umi.api.analytics.*
 
 @TestClass
 public class ApiConsistencyUnitTests {

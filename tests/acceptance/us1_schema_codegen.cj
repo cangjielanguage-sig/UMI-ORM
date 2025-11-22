@@ -1,23 +1,23 @@
 /*
- * UMI-ORM - User Story 1 Acceptance Test: Simple Schema to CRUD Operations
+ * UMI - User Story 1 Acceptance Test: Simple Schema to CRUD Operations
  *
  * Acceptance test for: Simple schema → generate code → compile → CRUD operations verify
  * Validating that the schema-to-code-to-operation workflow functions as expected.
  */
 
-package umi.orm.tests.acceptance.us1_schema_codegen
+package umi.tests.acceptance.us1_schema_codegen
 
-import std.collections.*
+import std.collection.*
 import std.string.*
 import std.convert.*
 import std.time.*
 import std.unittest.*
-import umi.orm.core.*
-import umi.orm.core.schema.*
-import umi.orm.core.generator.*
-import umi.orm.core.database.*
-import umi.orm.core.orm.*
-import umi.orm.utils.*
+import umi.core.*
+import umi.core.schema.*
+import umi.core.generator.*
+import umi.core.database.*
+import umi.core.orm.*
+import umi.utils.*
 
 @TestClass
 public class Us1SchemaCodegenAcceptanceTest {

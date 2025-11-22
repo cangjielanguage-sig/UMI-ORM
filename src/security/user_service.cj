@@ -1,22 +1,22 @@
-package umi.orm.security
+package umi.security
 
-import umi.orm.core.Logger
-import umi.orm.core.Error
-import umi.orm.core.UMIError
-import umi.orm.core.ValidationError
-import umi.orm.utils.WhereClause
-import umi.orm.utils.ComparisonOperator
-import umi.orm.utils.ValidationResult
+import umi.core.Logger
+import umi.core.Error
+import umi.core.UMIError
+import umi.core.ValidationError
+import umi.utils.WhereClause
+import umi.utils.ComparisonOperator
+import umi.utils.ValidationResult
 import std.time.DateTime
 import std.time.Duration
-import std.collections.Array
-import std.collections.Dictionary
+import std.collection.Array
+import std.collection.Dictionary
 import std.convert.Int32
 import std.convert.UInt8
 import std.crypto.Sha256
-import umi.orm.security.SecurePassword
-import umi.orm.security.SecurityConfig
-import umi.orm.security.PasswordPolicy
+import umi.security.SecurePassword
+import umi.security.SecurityConfig
+import umi.security.PasswordPolicy
 
 /// User Management Service
 /// Provides CRUD operations for user management with security
@@ -29,15 +29,15 @@ public class UserService : IUserRepository {
     private let userRepository: IUserRepository
     private let roleRepository: IRoleRepository
     private let permissionRepository: IPermissionRepository
-    private let config: umi.orm.security.SecurityConfig
+    private let config: umi.security.SecurityConfig
     private let logger: Logger
-    private let passwordPolicy: umi.orm.security.PasswordPolicy
+    private let passwordPolicy: umi.security.PasswordPolicy
     
     public init(
         userRepository: IUserRepository,
         roleRepository: IRoleRepository,
         permissionRepository: IPermissionRepository,
-        config: umi.orm.security.SecurityConfig,
+        config: umi.security.SecurityConfig,
         logger: Logger
     ) {
         self.userRepository = userRepository
@@ -647,7 +647,7 @@ public class UserServiceFactory {
         userRepository: IUserRepository,
         roleRepository: IRoleRepository,
         permissionRepository: IPermissionRepository,
-        config: umi.orm.security.SecurityConfig,
+        config: umi.security.SecurityConfig,
         logger: Logger
     ): UserService {
         return UserService(
@@ -660,7 +660,7 @@ public class UserServiceFactory {
     }
     
     /// Create user service with default implementations
-    public static func createWithDefaults(config: umi.orm.security.SecurityConfig, logger: Logger): UserService {
+    public static func createWithDefaults(config: umi.security.SecurityConfig, logger: Logger): UserService {
         // This would create default repository implementations
         // For now, return a mock service
         return UserService(

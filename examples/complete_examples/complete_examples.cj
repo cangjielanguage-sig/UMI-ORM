@@ -1,26 +1,26 @@
 /*
- * UMI-ORM - Complete Example Application Demonstrating All Features
+ * UMI - Complete Example Application Demonstrating All Features
  *
- * This example application demonstrates the full capabilities of UMI-ORM
+ * This example application demonstrates the full capabilities of UMI
  * including schema definition, code generation, multi-database access,
  * data synchronization, and AI-friendly features.
  */
 
-package umi.orm.examples.complete_examples
+package umi.examples.complete_examples
 
-import std.collections.*
+import std.collection.*
 import std.string.*
 import std.convert.*
 import std.time.*
-import umi.orm.core.*
-import umi.orm.core.database.*
-import umi.orm.core.schema.*
-import umi.orm.core.sync.*
-import umi.orm.core.orm.*
-import umi.orm.core.query.*
-import umi.orm.core.generator.*
-import umi.orm.utils.*
-import umi.orm.i18n.*
+import umi.core.*
+import umi.core.database.*
+import umi.core.schema.*
+import umi.core.sync.*
+import umi.core.orm.*
+import umi.core.query.*
+import umi.core.generator.*
+import umi.utils.*
+import umi.i18n.*
 
 /// Example Application: User Management System
 public class UserManagementExample {

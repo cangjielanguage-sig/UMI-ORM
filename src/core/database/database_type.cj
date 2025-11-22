@@ -1,11 +1,11 @@
-package umi.orm.core.database
+package umi.core.database
 
-import umi.orm.core.DatabaseType
-import umi.orm.core.UMIError
-import umi.orm.core.ValidationError
-import umi.orm.utils.logWarn
+import umi.core.DatabaseType
+import umi.core.UMIError
+import umi.core.ValidationError
+import umi.utils.logWarn
 import std.time.Duration
-import std.collections.Dictionary
+import std.collection.Dictionary
 import std.convert.toString
 
 /// Database Configuration Classes
@@ -365,7 +365,7 @@ public class PostgreSQLConfig : DatabaseConfig {
         username: String = "postgres",
         password: String = "",
         schema: String = "public",
-        applicationName: String = "umi.orm",
+        applicationName: String = "umi",
         sslMode: SslMode = SslMode.Prefer,
         binaryMessages: Bool = true,
         preparedStatementCacheQueries: Int32 = 256,

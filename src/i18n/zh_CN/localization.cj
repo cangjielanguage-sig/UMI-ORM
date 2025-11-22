@@ -5,22 +5,22 @@
  * Contains translations for error messages, success messages, and UI elements.
  */
 
-package umi.orm.i18n.zh_cn
+package umi.i18n.zh_CN
 
-import std.collections.HashMap
+import std.collection.HashMap
 import std.string.String
 import std.convert.Int
 import std.convert.Double
-import umi.orm.i18n.I18nManager
-import umi.orm.i18n.Locale
-import umi.orm.i18n.TranslationSource
-import umi.orm.i18n.NumberFormatOptions
-import umi.orm.i18n.DateFormatOptions
-import umi.orm.i18n.PluralForm
-import umi.orm.i18n.AlertLevel
-import umi.orm.i18n.SyncAlert
-import umi.orm.i18n.Duration
-import umi.orm.i18n.DateTime
+import umi.i18n.I18nManager
+import umi.i18n.Locale
+import umi.i18n.TranslationSource
+import umi.i18n.NumberFormatOptions
+import umi.i18n.DateFormatOptions
+import umi.i18n.PluralForm
+import umi.i18n.AlertLevel
+import umi.i18n.SyncAlert
+import umi.i18n.Duration
+import umi.i18n.DateTime
 
 /// Chinese Localization Resources for User-Facing Messages
 public class ZhCnLocalizationResources {

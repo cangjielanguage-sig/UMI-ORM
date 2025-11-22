@@ -1,3 +1,4 @@
+package umi.models
 // DatabaseConnection model
 // Represents the connection configuration needed to access a database
 

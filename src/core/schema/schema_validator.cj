@@ -1,29 +1,28 @@
 /*
- * UMI-ORM Schema Validation System
- * 
+ * UMI Schema Validation System
+ *
  * Provides comprehensive validation for database schemas, tables, fields,
  * and relationships with detailed error reporting and suggestions.
  */
 
-package umi.orm.schema
+package umi.schema
 
-import std.unsafe
+import std.`unsafe`
 import std.types
-import std.cj
-import umi.orm.UMIError
-import umi.orm.core.Schema
-import umi.orm.core.schema.Field
-import umi.orm.core.schema.Table
-import umi.orm.core.schema.Index
-import umi.orm.core.schema.Constraint
-import umi.orm.core.schema.Enum
-import umi.orm.core.schema.FieldType
-import umi.orm.core.schema.ConstraintType
-import umi.orm.core.schema.IndexType
+import umi.UMIError
+import umi.core.Schema
+import umi.core.schema.Field
+import umi.core.schema.Table
+import umi.core.schema.Index
+import umi.core.schema.Constraint
+import umi.core.schema.Enum
+import umi.core.schema.FieldType
+import umi.core.schema.ConstraintType
+import umi.core.schema.IndexType
 import std.string
 import std.regex.Regex
-import std.collections.Array
-import std.collections.HashSet
+import std.collection.Array
+import std.collection.HashSet
 
 // 验证规则接口
 public interface IValidationRule {

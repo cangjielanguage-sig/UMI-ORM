@@ -1,20 +1,19 @@
 /*
- * UMI-ORM CLI Query Commands
+ * UMI CLI Query Commands
  *
  * Command-line interface for database operations: select, insert, update, delete.
  * Provides direct database access through command-line interface.
  */
 
-package umi.orm.cli
+package umi.cli
 
 import std.unsafe.*
 import std.types.*
-import std.cj.*
-import umi.orm.*
-import umi.orm.core.*
-import umi.orm.core.schema.*
-import umi.orm.core.database.*
-import umi.orm.utils.*
+import umi.*
+import umi.core.*
+import umi.core.schema.*
+import umi.core.database.*
+import umi.utils.*
 import std.string.*
 import std.io.*
 import std.fs.*
@@ -220,9 +219,9 @@ public class QueryCommands {
 
         // Output result
         if result != nil {
-            print("✓ Insert successful")
+            println("✓ Insert successful")
         } else {
-            print("✗ Insert failed")
+            println("✗ Insert failed")
         }
     }
 
@@ -291,7 +290,7 @@ public class QueryCommands {
             condition: whereClause.isEmpty ? "1=1" : whereClause
         )
 
-        print("✓ Updated \(updatedRows) rows in \(table)")
+        println("✓ Updated \(updatedRows) rows in \(table)")
     }
 
     // Handle delete command
@@ -326,8 +325,8 @@ public class QueryCommands {
 
         // If no where clause is provided, require force flag
         if whereClause.isEmpty && !force {
-            print("⚠️  Warning: This will delete all records in the table '\(table)'")
-            print("Use --force flag to confirm")
+            println("⚠️  Warning: This will delete all records in the table '\(table)'")
+            println("Use --force flag to confirm")
             return
         }
 
@@ -341,7 +340,7 @@ public class QueryCommands {
             condition: condition
         )
 
-        print("✓ Deleted \(deletedRows) rows from \(table)")
+        println("✓ Deleted \(deletedRows) rows from \(table)")
     }
 
     // Handle count command
@@ -386,9 +385,9 @@ public class QueryCommands {
         
         if results.length > 0 {
             // Assuming the result contains a count value
-            print("Count: \(results[0])")
+            println("Count: \(results[0])")
         } else {
-            print("Count: 0")
+            println("Count: 0")
         }
     }
 
@@ -496,18 +495,18 @@ public class QueryCommands {
         match format.lowercased() {
             case "json" => {
                 let json = formatAsJson(data: results)
-                print(json)
+                println(json)
             }
             case "table" => {
                 formatAsTable(data: results)
             }
             case "csv" => {
                 let csv = formatAsCsv(data: results)
-                print(csv)
+                println(csv)
             }
             case _ => {
-                print("Unsupported format: \(format)")
-                print("Available formats: json, table, csv")
+                println("Unsupported format: \(format)")
+                println("Available formats: json, table, csv")
             }
         }
     }
@@ -528,9 +527,9 @@ public class QueryCommands {
 
     private func formatAsTable(data: Array<Any>) {
         // Simplified table formatting
-        print("Table format implementation")
+        println("Table format implementation")
         for item in data {
-            print(item)
+            println(item)
         }
     }
 
@@ -545,36 +544,36 @@ public class QueryCommands {
 
     // Show usage information
     private func showUsage() {
-        print("UMI-ORM Query CLI v1.0.0")
-        print("")
-        print("Usage: umi-orm query <command> [options]")
-        print("")
-        print("Commands:")
-        print("  select, query    Execute SELECT query")
-        print("  insert           Execute INSERT operation")
-        print("  update           Execute UPDATE operation")
-        print("  delete           Execute DELETE operation")
-        print("  count            Execute COUNT query")
-        print("  raw              Execute raw SQL query")
-        print("  help             Show this help message")
-        print("")
-        print("Use 'umi-orm query help <command>' for command-specific help")
+        println("UMI Query CLI v1.0.0")
+        println("")
+        println("Usage: umi-orm query <command> [options]")
+        println("")
+        println("Commands:")
+        println("  select, query    Execute SELECT query")
+        println("  insert           Execute INSERT operation")
+        println("  update           Execute UPDATE operation")
+        println("  delete           Execute DELETE operation")
+        println("  count            Execute COUNT query")
+        println("  raw              Execute raw SQL query")
+        println("  help             Show this help message")
+        println("")
+        println("Use 'umi query help <command>' for command-specific help")
     }
 
     // Show help information
     private func showHelp() {
-        print("UMI-ORM Query CLI Help")
-        print("")
-        print("Execute database operations through command-line interface.")
-        print("")
-        print("Available commands: select, insert, update, delete, count, raw")
-        print("")
-        print("Examples:")
-        print("  umi-orm query select --table users --where \"id > 10\" --limit 5")
-        print("  umi-orm query insert --table users --data \"name=John,email=john@example.com\"")
-        print("  umi-orm query update --table users --set \"status=active\" --where \"id = 1\"")
-        print("  umi-orm query delete --table users --where \"inactive = true\" --force")
-        print("  umi-orm query count --table users --where \"created_at > '2023-01-01'\"")
-        print("  umi-orm query raw --query \"SELECT COUNT(*) FROM users\"")
+        println("UMI Query CLI Help")
+        println("")
+        println("Execute database operations through command-line interface.")
+        println("")
+        println("Available commands: select, insert, update, delete, count, raw")
+        println("")
+        println("Examples:")
+        println("  umi query select --table users --where \"id > 10\" --limit 5")
+        println("  umi query insert --table users --data \"name=John,email=john@example.com\"")
+        println("  umi query update --table users --set \"status=active\" --where \"id = 1\"")
+        println("  umi query delete --table users --where \"inactive = true\" --force")
+        println("  umi query count --table users --where \"created_at > '2023-01-01'\"")
+        println("  umi query raw --query \"SELECT COUNT(*) FROM users\"")
     }
 }

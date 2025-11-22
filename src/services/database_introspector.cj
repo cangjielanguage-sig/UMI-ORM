@@ -1,6 +1,8 @@
 // Database Introspection Service
 // Service for introspecting database schema and generating Prisma-compatible definitions
 
+package umi.services
+
 import io.File
 
 class DatabaseIntrospector {

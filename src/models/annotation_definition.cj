@@ -1,3 +1,4 @@
+package umi.models
 // PrismaAnnotation model
 // Represents an annotation applied to a model in Prisma schema format
 

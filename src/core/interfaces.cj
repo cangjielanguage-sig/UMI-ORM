@@ -1,8 +1,8 @@
-package umi.orm.core
+package umi.core
 
-import umi.orm.utils.{NodeInfo, NodeStatus}
+import umi.utils.{NodeInfo, NodeStatus}
 import std.time.{DateTime, Duration}
-import std.collections.{Array, Dictionary, Iterator}
+import std.collection.{Array, Dictionary, Iterator}
 
 /// Common interfaces and base classes for UMI-ORM core components
 

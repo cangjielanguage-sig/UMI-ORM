@@ -1,3 +1,5 @@
+package umi.models
+
 // PrismaModelDefinition model
 // Represents a model/table definition in the Prisma schema
 

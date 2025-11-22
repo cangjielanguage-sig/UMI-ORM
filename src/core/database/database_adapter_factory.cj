@@ -5,18 +5,18 @@
  * appropriate adapters based on database type configuration.
  */
 
-package umi.orm.core.database
+package umi.core.database
 
-import std.collections.HashMap
+import std.collection.HashMap
 import std.string.toString
 import std.convert.toInt
 import std.time.DateTime
-import umi.orm.core.DatabaseConfig
-import umi.orm.core.DatabaseType
-import umi.orm.core.Logger
-import umi.orm.core.ValidationResult
-import umi.orm.core.DatabaseAdapter
-import umi.orm.core.schema.DatabaseCapabilities
+import umi.core.DatabaseConfig
+import umi.core.DatabaseType
+import umi.core.Logger
+import umi.core.ValidationResult
+import umi.core.DatabaseAdapter
+import umi.core.schema.DatabaseCapabilities
 
 /// Database Adapter Factory Interface
 public interface DatabaseAdapterFactory {

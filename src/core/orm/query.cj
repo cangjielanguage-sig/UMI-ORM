@@ -5,19 +5,19 @@
  * and provides a consistent API for all supported database types.
  */
 
-package umi.orm.core.orm
+package umi.core.orm
 
-import std.collections.HashMap
+import std.collection.HashMap
 import std.string.toString
 import std.convert.toInt
 import std.time.DateTime
-import umi.orm.core.DatabaseAdapter
-import umi.orm.core.QueryResult
-import umi.orm.core.database.DatabaseType
-import umi.orm.core.query.QueryBuilder
-import umi.orm.core.query.NoSqlQueryBuilder
-import umi.orm.core.query.SqlQueryBuilder
-import umi.orm.core.schema.SchemaManager
+import umi.core.DatabaseAdapter
+import umi.core.QueryResult
+import umi.core.database.DatabaseType
+import umi.core.query.QueryBuilder
+import umi.core.query.NoSqlQueryBuilder
+import umi.core.query.SqlQueryBuilder
+import umi.core.schema.SchemaManager
 
 /// Unified ORM Query Interface
 /// Abstracts database differences and provides a consistent API across all supported databases

@@ -1,3 +1,4 @@
+package umi.models
 // PrismaDatasourceDefinition model
 // Represents the datasource configuration in Prisma schema format
 

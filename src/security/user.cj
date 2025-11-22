@@ -1,18 +1,18 @@
-package umi.orm.security
+package umi.security
 
-import umi.orm.core.Logger
-import umi.orm.core.Error
-import umi.orm.core.UMIError
-import umi.orm.core.ValidationError
-import umi.orm.utils.WhereClause
-import umi.orm.utils.ComparisonOperator
-import umi.orm.utils.ValidationResult
+import umi.core.Logger
+import umi.core.Error
+import umi.core.UMIError
+import umi.core.ValidationError
+import umi.utils.WhereClause
+import umi.utils.ComparisonOperator
+import umi.utils.ValidationResult
 import std.time.DateTime
 import std.time.Duration
-import std.collections.Array
-import std.collections.Dictionary
+import std.collection.Array
+import std.collection.Dictionary
 import std.convert.UInt8
-import umi.orm.security.SecurePassword
+import umi.security.SecurePassword
 
 /// Security Foundation - User, Role, and Permission Management
 

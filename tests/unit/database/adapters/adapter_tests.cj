@@ -1,21 +1,21 @@
 /*
- * UMI-ORM - Database Adapter Unit Tests
+ * UMI - Database Adapter Unit Tests
  *
  * Unit tests for individual database adapters to ensure proper functionality
  * across all supported database types.
  */
 
-package umi.orm.tests.unit.database.adapters
+package umi.tests.unit.database.adapters
 
-import std.collections.*
+import std.collection.*
 import std.string.*
 import std.convert.*
 import std.time.*
 import std.unittest.*
-import umi.orm.core.*
-import umi.orm.core.database.*
-import umi.orm.core.schema.*
-import umi.orm.utils.*
+import umi.core.*
+import umi.core.database.*
+import umi.core.schema.*
+import umi.utils.*
 
 @TestClass
 public class DatabaseAdapterUnitTests {

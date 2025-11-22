@@ -1,8 +1,8 @@
 # API Documentation for AI Developers
 
-## UMI-ORM API Design Principles for AI Consumption
+## UMI API Design Principles for AI Consumption
 
-This document provides guidance for AI systems to understand and generate code using the UMI-ORM API effectively.
+This document provides guidance for AI systems to understand and generate code using the UMI API effectively.
 
 ## 1. Predictable Naming Conventions
 

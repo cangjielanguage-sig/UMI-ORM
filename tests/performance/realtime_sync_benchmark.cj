@@ -1,19 +1,19 @@
 /*
- * UMI-ORM - Sync Performance Benchmark Implementation
+ * UMI - Sync Performance Benchmark Implementation
  *
  * This file creates performance benchmarks for real-time sync to validate
  * that latency stays under the 500ms target.
  */
 
-package umi.orm.core.sync
+package umi.core.sync
 
-import std.collections.*
+import std.collection.*
 import std.string.*
 import std.convert.*
 import std.time.*
-import umi.orm.core.*
-import umi.orm.core.database.*
-import umi.orm.utils.*
+import umi.core.*
+import umi.core.database.*
+import umi.utils.*
 
 /// Performance Benchmark Interface
 /// Defines the interface for sync performance benchmarking

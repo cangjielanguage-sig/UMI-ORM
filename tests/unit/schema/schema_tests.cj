@@ -1,6 +1,6 @@
 /*
- * UMI-ORM Unit Tests for Schema Entities
- * 
+ * UMI Unit Tests for Schema Entities
+ *
  * Comprehensive unit tests for schema validation, parsing, and code generation.
  */
 
@@ -9,10 +9,9 @@ package tests.unit.schema
 import std.unsafe.*
 import std.unsafe.*
 import std.types.*
-import std.cj.*
 import std.test.*
-import umi.orm.core.schema.*
-import umi.orm.core.codegen.*
+import umi.core.schema.*
+import umi.codegen.*
 import std.string.*
 
 // Schema测试类
@@ -530,7 +529,7 @@ public class ConstraintTests {
 public class SchemaTestRunner {
     // 运行所有Schema测试
     public static func runAllTests() {
-        print("Running Schema Tests...")
+        println("Running Schema Tests...")
         
         // 运行Schema测试
         let schemaTests = SchemaTests()
@@ -573,6 +572,6 @@ public class SchemaTestRunner {
         constraintTests.testCheckConstraint()
         constraintTests.testCompositeConstraint()
         
-        print("All Schema Tests Completed! ✓")
+        println("All Schema Tests Completed! ✓")
     }
 }

@@ -1,3 +1,4 @@
+package umi.models
 // SecurePassword model
 // Securely stores password data that can be cleared immediately after use
 

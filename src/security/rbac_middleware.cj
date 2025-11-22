@@ -1,19 +1,19 @@
-package umi.orm.security
+package umi.security
 
-import umi.orm.core.Logger
-import umi.orm.core.Error
-import umi.orm.core.UMIError
-import umi.orm.core.AuthorizationError
-import umi.orm.utils.WhereClause
-import umi.orm.utils.ComparisonOperator
-import umi.orm.utils.ValidationResult
-import umi.orm.utils.JwtPayload
-import umi.orm.utils.TokenValidationResult
+import umi.core.Logger
+import umi.core.Error
+import umi.core.UMIError
+import umi.core.AuthorizationError
+import umi.utils.WhereClause
+import umi.utils.ComparisonOperator
+import umi.utils.ValidationResult
+import umi.utils.JwtPayload
+import umi.utils.TokenValidationResult
 import std.time.DateTime
 import std.time.Duration
-import std.collections.Array
-import std.collections.Dictionary
-import umi.orm.security.SecurityConfig
+import std.collection.Array
+import std.collection.Dictionary
+import umi.security.SecurityConfig
 
 /// RBAC Authorization Middleware
 /// Provides role-based access control for UMI-ORM operations
@@ -81,7 +81,7 @@ public class RbacAuthService : IAuthService {
     private let userRepository: IUserRepository
     private let roleRepository: IRoleRepository
     private let permissionRepository: IPermissionRepository
-    private let config: umi.orm.security.SecurityConfig
+    private let config: umi.security.SecurityConfig
     private let logger: Logger
     
     // Caching for performance
@@ -93,7 +93,7 @@ public class RbacAuthService : IAuthService {
         userRepository: IUserRepository,
         roleRepository: IRoleRepository,
         permissionRepository: IPermissionRepository,
-        config: umi.orm.security.SecurityConfig,
+        config: umi.security.SecurityConfig,
         logger: Logger
     ) {
         self.userRepository = userRepository

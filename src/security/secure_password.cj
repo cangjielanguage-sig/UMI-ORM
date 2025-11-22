@@ -1,9 +1,9 @@
-package umi.orm.security
+package umi.security
 
 import std.crypto.Sha256
 import std.base64.Base64
 import std.time.DateTime
-import std.collections.Array
+import std.collection.Array
 import std.convert.UInt8
 
 /// Secure Password

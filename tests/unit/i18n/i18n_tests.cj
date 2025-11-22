@@ -1,24 +1,24 @@
 /*
- * UMI-ORM - Internationalization Unit Tests
+ * UMI - Internationalization Unit Tests
  *
  * Unit tests for internationalization functionality to validate that localization
  * works correctly for Chinese and English languages.
  */
 
-package umi.orm.tests.unit.i18n
+package umi.tests.unit.i18n
 
-import std.collections.*
+import std.collection.*
 import std.string.*
 import std.convert.*
 import std.time.*
 import std.unittest.*
-import umi.orm.core.*
-import umi.orm.core.database.*
-import umi.orm.core.schema.*
-import umi.orm.i18n.*
-import umi.orm.i18n.zh_CN.*
-import umi.orm.i18n.en_US.*
-import umi.orm.utils.*
+import umi.core.*
+import umi.core.database.*
+import umi.core.schema.*
+import umi.i18n.*
+import umi.i18n.zh_CN.*
+import umi.i18n.en_US.*
+import umi.utils.*
 
 @TestClass
 public class I18nUnitTests {

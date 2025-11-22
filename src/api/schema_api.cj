@@ -6,27 +6,27 @@
  * standardized formats.
  */
 
-package umi.orm.api.schema
+package umi.api.schema
 
-import std.collections.HashMap
-import std.collections.Array
-import std.collections.JsonObject
-import std.collections.JsonArray
+import std.collection.HashMap
+import std.collection.Array
+import std.collection.JsonObject
+import std.collection.JsonArray
 import std.string.String
 import std.convert.Int64
 import std.convert.Double
 import std.convert.Int32
 import std.time.DateTime
 import std.time.Duration
-import std.json.JsonValue
-import umi.orm.core.HttpMethod
-import umi.orm.core.Logger
-import umi.orm.core.Future
-import umi.orm.core.database.DatabaseAdapter
-import umi.orm.core.schema.Schema
-import umi.orm.core.query.QueryResult
-import umi.orm.core.query.QueryError
-import umi.orm.utils.ConfigManager
+import stdx.encoding.json.JsonValue
+import umi.core.HttpMethod
+import umi.core.Logger
+import umi.core.Future
+import umi.core.database.DatabaseAdapter
+import umi.core.schema.Schema
+import umi.core.query.QueryResult
+import umi.core.query.QueryError
+import umi.utils.ConfigManager
 
 /// Schema Entity Definition
 public class SchemaEntity {
@@ -922,7 +922,7 @@ public class SchemaApiImpl : SchemaApi {
         var proto = "// UMI-ORM Protocol Buffers Schema\n"
         proto += "// Auto-generated for AI consumption\n\n"
         proto += "syntax = \"proto3\";\n\n"
-        proto += "package umi.orm;\n\n"
+        proto += "package umi;\n\n"
         
         var importsAdded = false
         

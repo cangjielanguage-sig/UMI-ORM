@@ -5,14 +5,14 @@
  * synchronization operations.
  */
 
-package umi.orm.core.sync
+package umi.core.sync
 
-import std.collections.{Array, HashMap}
+import std.collection.{Array, HashMap}
 import std.string.{String}
 import std.convert.{Int32, Int64, Double}
 import std.time.{DateTime, Duration}
-import umi.orm.core.{Error, Logger}
-import umi.orm.utils.{NodeInfo, NodeStatus}
+import umi.core.{Error, Logger}
+import umi.utils.{NodeInfo, NodeStatus}
 
 /// Network Resilience Interface
 /// Defines the interface for handling network resilience and retry mechanisms

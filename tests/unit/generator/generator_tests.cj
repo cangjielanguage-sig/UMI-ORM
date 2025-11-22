@@ -1,23 +1,23 @@
 /*
- * UMI-ORM - Code Generator Unit Tests
+ * UMI - Code Generator Unit Tests
  *
- * Unit tests for code generation functionality to validate that the 
+ * Unit tests for code generation functionality to validate that the
  * generator correctly creates code from schema definitions.
  */
 
-package umi.orm.tests.unit.generator
+package umi.tests.unit.generator
 
-import std.collections.*
+import std.collection.*
 import std.string.*
 import std.convert.*
 import std.time.*
 import std.unittest.*
-import umi.orm.core.*
-import umi.orm.core.schema.*
-import umi.orm.core.generator.*
-import umi.orm.core.generator.cangjie.*
-import umi.orm.core.generator.typescript.*
-import umi.orm.utils.*
+import umi.core.*
+import umi.core.schema.*
+import umi.core.generator.*
+import umi.core.generator.cangjie.*
+import umi.core.generator.typescript.*
+import umi.utils.*
 
 @TestClass
 public class CodeGeneratorUnitTests {

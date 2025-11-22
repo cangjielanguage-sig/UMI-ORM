@@ -2,7 +2,7 @@
 
 ## Overview
 
-The UMI-ORM schema definition format provides a standardized way to define database schemas for code generation and data modeling. This format is designed to be both human-readable and machine-readable, enabling AI tools to understand and generate appropriate code with high accuracy.
+The UMI schema definition format provides a standardized way to define database schemas for code generation and data modeling. This format is designed to be both human-readable and machine-readable, enabling AI tools to understand and generate appropriate code with high accuracy.
 
 ## Schema Structure
 

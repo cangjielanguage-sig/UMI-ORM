@@ -5,10 +5,10 @@
  * RBAC (Role-Based Access Control) and JWT (JSON Web Token) support.
  */
 
-package umi.orm.security
+package umi.security
 
-import std.collections.HashMap
-import std.collections.Array
+import std.collection.HashMap
+import std.collection.Array
 import std.string.String
 import std.convert.Int64
 import std.convert.Double
@@ -17,12 +17,12 @@ import std.time.Duration
 import std.crypto.Sha256
 import std.crypto.HmacSha256
 import std.base64.Base64
-import umi.orm.core.Logger
-import umi.orm.core.Error
-import umi.orm.core.database.UserDao
-import umi.orm.utils.JsonObject
-import umi.orm.utils.JsonValue
-import umi.orm.utils.JsonArray
+import umi.core.Logger
+import umi.core.Error
+import umi.core.database.UserDao
+import umi.utils.JsonObject
+import umi.utils.JsonValue
+import umi.utils.JsonArray
 
 /// Secure Password
 /// A class for securely handling password data that automatically clears memory

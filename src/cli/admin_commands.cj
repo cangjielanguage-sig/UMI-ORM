@@ -1,21 +1,19 @@
 /*
- * UMI-ORM CLI Admin Commands
+ * UMI CLI Admin Commands
  *
  * Command-line interface for administration and monitoring operations.
  * Provides configuration management, monitoring, and system administration tools.
  */
 
-package umi.orm.cli
+package umi.cli
 
 import std.unsafe.Pointer
 import std.types.Array
-import std.cj.print
-import umi.orm.client.ORMClient
-import umi.orm.core.schema.Schema
-import umi.orm.core.database.DatabaseConfig
-import umi.orm.utils.ConfigManager
+import umi.client.ORMClient
+import umi.core.schema.Schema
+import umi.core.database.DatabaseConfig
+import umi.utils.ConfigManager
 import std.string.String
-import std.io.println
 import std.fs.exists
 import std.time.DateTime
 
@@ -116,13 +114,13 @@ public class AdminCommands {
         match action {
             case "show" => {
                 let config = try self.configManager.loadConfig()
-                print("Current Configuration:")
-                print("  Database Type: \(config.database.type.rawValue)")
-                print("  Host: \(config.database.host)")
-                print("  Port: \(config.database.port)")
-                print("  Database: \(config.database.database)")
-                print("  Pool Size: \(config.database.poolSize)")
-                print("  Options: \(config.database.options)")
+                println("Current Configuration:")
+                println("  Database Type: \(config.database.type.rawValue)")
+                println("  Host: \(config.database.host)")
+                println("  Port: \(config.database.port)")
+                println("  Database: \(config.database.database)")
+                println("  Pool Size: \(config.database.poolSize)")
+                println("  Options: \(config.database.options)")
             }
             case "get" => {
                 if key == nil {
@@ -130,30 +128,30 @@ public class AdminCommands {
                 }
                 let config = try self.configManager.loadConfig()
                 let value = try getConfigValue(config: config, key: key!)
-                print("Config value for '\(key!)': \(value)")
+                println("Config value for '\(key!)': \(value)")
             }
             case "set" => {
                 if key == nil || value == nil {
                     throw CLIError.missingArgument(argument: "key and value")
                 }
                 try await setConfigValue(key: key!, value: value!, configFile: configFile)
-                print("✓ Configuration updated: \(key!) = \(value!)")
+                println("✓ Configuration updated: \(key!) = \(value!)")
             }
             case "validate" => {
                 let config = try self.configManager.loadConfig()
                 let isValid = validateConfig(config: config)
                 if isValid {
-                    print("✓ Configuration is valid")
+                    println("✓ Configuration is valid")
                 } else {
-                    print("✗ Configuration validation failed")
+                    println("✗ Configuration validation failed")
                 }
             }
             case "reset" => {
                 try await resetConfig(configFile: configFile)
-                print("✓ Configuration reset to default values")
+                println("✓ Configuration reset to default values")
             }
             case _ => {
-                print("Unknown config action: \(action)")
+                println("Unknown config action: \(action)")
             }
         }
     }
@@ -178,10 +176,10 @@ public class AdminCommands {
         }
 
         if continuous {
-            print("Starting continuous monitoring (Press Ctrl+C to stop)...")
+            println("Starting continuous monitoring (Press Ctrl+C to stop)...")
             while true {
                 try await printMonitorStatus()
-                print("---")
+                println("---")
                 try await Task.delay(for: Duration.seconds(interval))
             }
         } else {
@@ -211,29 +209,29 @@ public class AdminCommands {
         match component {
             case "all", "connection" => {
                 let poolStats = client.getConnectionPoolStats()
-                print("Connection Pool Statistics:")
-                print("  Active Connections: \(poolStats.activeConnections)")
-                print("  Idle Connections: \(poolStats.idleConnections)")
-                print("  Total Connections: \(poolStats.totalConnections)")
-                print("  Max Connections: \(poolStats.maxConnections)")
-                print("  Connection Requests: \(poolStats.connectionRequests)")
-                print("  Failed Connection Requests: \(poolStats.failedConnectionRequests)")
-                print("  Average Wait Time: \(poolStats.averageWaitTime)ms")
+                println("Connection Pool Statistics:")
+                println("  Active Connections: \(poolStats.activeConnections)")
+                println("  Idle Connections: \(poolStats.idleConnections)")
+                println("  Total Connections: \(poolStats.totalConnections)")
+                println("  Max Connections: \(poolStats.maxConnections)")
+                println("  Connection Requests: \(poolStats.connectionRequests)")
+                println("  Failed Connection Requests: \(poolStats.failedConnectionRequests)")
+                println("  Average Wait Time: \(poolStats.averageWaitTime)ms")
             }
             case "query" => {
-                print("Query statistics not implemented yet")
+                println("Query statistics not implemented yet")
                 // In a real implementation, query stats would come from a query monitor
             }
             case "cache" => {
-                print("Cache statistics not implemented yet")
+                println("Cache statistics not implemented yet")
                 // In a real implementation, cache stats would come from a cache monitor
             }
             case "sync" => {
-                print("Sync statistics not implemented yet")
+                println("Sync statistics not implemented yet")
                 // In a real implementation, sync stats would come from a sync monitor
             }
             case _ => {
-                print("Unknown component: \(component)")
+                println("Unknown component: \(component)")
             }
         }
     }
@@ -274,23 +272,23 @@ public class AdminCommands {
         if !basicOpsHealth { overallHealth = false }
 
         // Print health summary
-        print("Health Check Results:")
+        println("Health Check Results:")
         for check in healthChecks {
-            print("  \(check)")
+            println("  \(check)")
         }
 
         if overallHealth {
-            print("\n✓ System is healthy")
+            println("\n✓ System is healthy")
         } else {
-            print("\n✗ System has health issues")
+            println("\n✗ System has health issues")
         }
 
         if detailed {
-            print("\nDetailed health information:")
-            print("  - Database connectivity: \(dbHealth ? 'Established' : 'Failed')")
-            print("  - Configuration: \(configHealth ? 'Valid' : 'Invalid')")
-            print("  - Schema integrity: \(schemaHealth ? 'Valid' : 'Invalid')")
-            print("  - Basic operations: \(basicOpsHealth ? 'Working' : 'Failed')")
+            println("\nDetailed health information:")
+            println("  - Database connectivity: \(dbHealth ? 'Established' : 'Failed')")
+            println("  - Configuration: \(configHealth ? 'Valid' : 'Invalid')")
+            println("  - Schema integrity: \(schemaHealth ? 'Valid' : 'Invalid')")
+            println("  - Basic operations: \(basicOpsHealth ? 'Working' : 'Failed')")
         }
     }
 
@@ -325,18 +323,18 @@ public class AdminCommands {
 
         match action {
             case "status", "info" => {
-                print("Cache Status:")
-                print("  Schema cache: Active")
-                print("  Query cache: Active")
-                print("  Result cache: Active")
+                println("Cache Status:")
+                println("  Schema cache: Active")
+                println("  Query cache: Active")
+                println("  Result cache: Active")
                 // In a real implementation, actual cache stats would be provided
             }
             case "clear", "flush" => {
                 client.clearCache()
-                print("✓ All caches cleared")
+                println("✓ All caches cleared")
             }
             case _ => {
-                print("Unknown cache action: \(action)")
+                println("Unknown cache action: \(action)")
             }
         }
     }
@@ -383,14 +381,14 @@ public class AdminCommands {
             }
             case "clear", "flush" => {
                 try await clearLogs(file: logFile)
-                print("✓ Logs cleared")
+                println("✓ Logs cleared")
             }
             case "rotate" => {
                 try await rotateLogs(file: logFile)
-                print("✓ Logs rotated")
+                println("✓ Logs rotated")
             }
             case _ => {
-                print("Unknown log action: \(action)")
+                println("Unknown log action: \(action)")
             }
         }
     }
@@ -435,9 +433,9 @@ public class AdminCommands {
             throw CLIError.clientNotInitialized
         }
 
-        print("Running performance test: \(testType)")
-        print("Iterations: \(iterations)")
-        print("Concurrency: \(concurrency)")
+        println("Running performance test: \(testType)")
+        println("Iterations: \(iterations)")
+        println("Concurrency: \(concurrency)")
 
         // Perform performance tests
         let results = try await runPerformanceTest(
@@ -447,12 +445,12 @@ public class AdminCommands {
             tableName: tableName ?? "users"
         )
 
-        print("\nPerformance Test Results:")
-        print("  Total Time: \(results.totalTime)ms")
-        print("  Operations: \(results.operations)")
-        print("  Average Time: \(results.averageTime)ms")
-        print("  Operations/sec: \(results.opsPerSecond)")
-        print("  Success Rate: \(results.successRate)%")
+        println("\nPerformance Test Results:")
+        println("  Total Time: \(results.totalTime)ms")
+        println("  Operations: \(results.operations)")
+        println("  Average Time: \(results.averageTime)ms")
+        println("  Operations/sec: \(results.opsPerSecond)")
+        println("  Success Rate: \(results.successRate)%")
     }
 
     // Handle migrate command (database migration)
@@ -491,26 +489,26 @@ public class AdminCommands {
         match action {
             case "up", "migrate", "run" => {
                 if dryRun {
-                    print("Dry run - would run migrations")
+                    println("Dry run - would run migrations")
                 } else {
                     try await runMigrations(path: migrationPath, toVersion: version)
-                    print("✓ Migrations applied")
+                    println("✓ Migrations applied")
                 }
             }
             case "down", "rollback" => {
                 if dryRun {
-                    print("Dry run - would rollback migrations")
+                    println("Dry run - would rollback migrations")
                 } else {
                     try await rollbackMigrations(path: migrationPath, toVersion: version)
-                    print("✓ Migrations rolled back")
+                    println("✓ Migrations rolled back")
                 }
             }
             case "status", "check", "list" => {
                 let migrations = try await checkMigrationStatus(path: migrationPath)
-                print("Migration Status:")
+                println("Migration Status:")
                 for migration in migrations {
                     let status = migration.applied ? "✓" : "○"
-                    print("  \(status) \(migration.name) - \(migration.version)")
+                    println("  \(status) \(migration.name) - \(migration.version)")
                 }
             }
             case "create", "new" => {
@@ -518,10 +516,10 @@ public class AdminCommands {
                     throw CLIError.missingArgument(argument: "version for new migration")
                 }
                 try await createMigration(path: migrationPath, version: version!)
-                print("✓ Migration created: \(version!)")
+                println("✓ Migration created: \(version!)")
             }
             case _ => {
-                print("Unknown migration action: \(action)")
+                println("Unknown migration action: \(action)")
             }
         }
     }
@@ -573,7 +571,7 @@ public class AdminCommands {
             compress: compress
         )
 
-        print("✓ Backup created: \(backupFile)")
+        println("✓ Backup created: \(backupFile)")
     }
 
     // Handle restore command
@@ -611,10 +609,10 @@ public class AdminCommands {
         }
 
         if dryRun {
-            print("Dry run - would restore from: \(backupFile!)")
+            println("Dry run - would restore from: \(backupFile!)")
         } else {
             try await restoreFromBackup(file: backupFile!, database: databaseName ?? "default")
-            print("✓ Database restored from: \(backupFile!)")
+            println("✓ Database restored from: \(backupFile!)")
         }
     }
 
@@ -642,19 +640,19 @@ public class AdminCommands {
 
         let cleanDir = try await performCleanup(type: cleanupType, olderThanDays: olderThanDays)
         
-        print("✓ Cleanup completed")
-        print("  Type: \(cleanupType)")
-        print("  Files processed: \(cleanDir.filesProcessed)")
-        print("  Files removed: \(cleanDir.filesRemoved)")
-        print("  Space freed: \(cleanDir.spaceFreed) bytes")
+        println("✓ Cleanup completed")
+        println("  Type: \(cleanupType)")
+        println("  Files processed: \(cleanDir.filesProcessed)")
+        println("  Files removed: \(cleanDir.filesRemoved)")
+        println("  Space freed: \(cleanDir.spaceFreed) bytes")
     }
 
     // Handle version command
     private func handleVersion(args: Array<String>) async throws {
-        print("UMI-ORM Admin CLI v1.0.0")
-        print("UMI-ORM Core: v1.0.0")
-        print("Cangjie Runtime: \(CangjieVersion.current)")
-        print("Build: \(BuildInfo.buildDate)")
+        println("UMI-ORM Admin CLI v1.0.0")
+        println("UMI-ORM Core: v1.0.0")
+        println("Cangjie Runtime: \(CangjieVersion.current)")
+        println("Build: \(BuildInfo.buildDate)")
     }
 
     // Helper methods for monitoring
@@ -665,10 +663,10 @@ public class AdminCommands {
 
         let poolStats = client.getConnectionPoolStats()
         
-        print("Status: \(DateTime.now())")
-        print("Connections: Active=\(poolStats.activeConnections), Idle=\(poolStats.idleConnections), Total=\(poolStats.totalConnections)")
-        print("Pool Utilization: \(Int32((Double(poolStats.activeConnections) / Double(poolStats.maxConnections)) * 100))%")
-        print("Recent Operations: TBD")  // Would be populated by an operation monitor
+        println("Status: \(DateTime.now())")
+        println("Connections: Active=\(poolStats.activeConnections), Idle=\(poolStats.idleConnections), Total=\(poolStats.totalConnections)")
+        println("Pool Utilization: \(Int32((Double(poolStats.activeConnections) / Double(poolStats.maxConnections)) * 100))%")
+        println("Recent Operations: TBD")  // Would be populated by an operation monitor
     }
 
     // Helper methods for health checks
@@ -732,14 +730,14 @@ public class AdminCommands {
             let logLines = logContent.split(separator: "\n")
             let startIdx = max(0, logLines.length - Int(lines))
             
-            print("Recent log entries from: \(logPath)")
+            println("Recent log entries from: \(logPath)")
             for i in startIdx..<logLines.length {
                 if level == nil || logLines[i].contains(level!) {
-                    print(logLines[i])
+                    println(logLines[i])
                 }
             }
         } else {
-            print("Log file does not exist: \(logPath)")
+            println("Log file does not exist: \(logPath)")
         }
     }
 
@@ -757,7 +755,7 @@ public class AdminCommands {
             let content = try await fs.readFile(path: logPath)
             try await fs.writeFile(path: backupPath, content: content)
             try await fs.writeFile(path: logPath, content: "")
-            print("Log rotated: \(logPath) -> \(backupPath)")
+            println("Log rotated: \(logPath) -> \(backupPath)")
         }
     }
 
@@ -871,23 +869,23 @@ public class AdminCommands {
     // Helper methods for migrations
     private func runMigrations(path: String, toVersion: String?) async throws {
         // In a real implementation, this would run actual migration scripts
-        print("Running migrations in: \(path)")
+        println("Running migrations in: \(path)")
         if toVersion != nil {
-            print("Target version: \(toVersion!)")
+            println("Target version: \(toVersion!)")
         }
     }
 
     private func rollbackMigrations(path: String, toVersion: String?) async throws {
         // In a real implementation, this would rollback migration scripts
-        print("Rolling back migrations in: \(path)")
+        println("Rolling back migrations in: \(path)")
         if toVersion != nil {
-            print("Target version: \(toVersion!)")
+            println("Target version: \(toVersion!)")
         }
     }
 
     private func checkMigrationStatus(path: String) async throws -> Array<MigrationStatus> {
         // In a real implementation, this would check migration status from database
-        print("Checking migration status in: \(path)")
+        println("Checking migration status in: \(path)")
         return [
             MigrationStatus(name: "migration_001", version: "1.0.0", applied: true),
             MigrationStatus(name: "migration_002", version: "1.1.0", applied: true),
@@ -926,7 +924,7 @@ public class AdminCommands {
 
     private func restoreFromBackup(file: String, database: String) async throws {
         // In a real implementation, this would restore from a backup file
-        print("Restoring database: \(database) from backup: \(file)")
+        println("Restoring database: \(database) from backup: \(file)")
     }
 
     // Helper method for cleanup
@@ -985,7 +983,7 @@ public class AdminCommands {
 
     private func setConfigValue(key: String, value: String, configFile: String) async throws {
         // In a real implementation, this would update the actual config file
-        print("Config update would set \(key) = \(value) in \(configFile)")
+        println("Config update would set \(key) = \(value) in \(configFile)")
     }
 
     private func validateConfig(config: Config) -> Bool {
@@ -995,51 +993,51 @@ public class AdminCommands {
 
     private func resetConfig(configFile: String) async throws {
         // In a real implementation, this would reset config to default values
-        print("Config reset would reset \(configFile)")
+        println("Config reset would reset \(configFile)")
     }
 
     // Show usage information
     private func showUsage() {
-        print("UMI-ORM Admin CLI v1.0.0")
-        print("")
-        print("Usage: umi-orm admin <command> [options]")
-        print("")
-        print("Commands:")
-        print("  config            Manage configuration")
-        print("  monitor           Monitor system status")
-        print("  stats             Show statistics")
-        print("  health            Check system health")
-        print("  cache             Manage cache")
-        print("  log               Manage logs")
-        print("  perf              Performance testing")
-        print("  migrate           Database migrations")
-        print("  backup            Create database backups")
-        print("  restore           Restore from backups")
-        print("  cleanup           Clean up system files")
-        print("  version           Show version information")
-        print("  help              Show this help message")
-        print("")
-        print("Use 'umi-orm admin help <command>' for command-specific help")
+        println("UMI Admin CLI v1.0.0")
+        println("")
+        println("Usage: umi admin <command> [options]")
+        println("")
+        println("Commands:")
+        println("  config            Manage configuration")
+        println("  monitor           Monitor system status")
+        println("  stats             Show statistics")
+        println("  health            Check system health")
+        println("  cache             Manage cache")
+        println("  log               Manage logs")
+        println("  perf              Performance testing")
+        println("  migrate           Database migrations")
+        println("  backup            Create database backups")
+        println("  restore           Restore from backups")
+        println("  cleanup           Clean up system files")
+        println("  version           Show version information")
+        println("  help              Show this help message")
+        println("")
+        println("Use 'umi admin help <command>' for command-specific help")
     }
 
     // Show help information
     private func showHelp() {
-        print("UMI-ORM Admin CLI Help")
-        print("")
-        print("Administrative tools for managing UMI-ORM system operations.")
-        print("")
-        print("Examples:")
-        print("  umi-orm admin config --get database.host")
-        print("  umi-orm admin config --set database.poolSize 20")
-        print("  umi-orm admin monitor --continuous --interval 10")
-        print("  umi-orm admin stats --component connection")
-        print("  umi-orm admin health --detailed")
-        print("  umi-orm admin cache --action clear --type all")
-        print("  umi-orm admin log --lines 100 --level ERROR")
-        print("  umi-orm admin perf --type insert --iterations 1000 --concurrency 10")
-        print("  umi-orm admin migrate --action up --version 1.2.0")
-        print("  umi-orm admin backup --path ./backups --compress")
-        print("  umi-orm admin cleanup --type logs --older-than 7")
+        println("UMI Admin CLI Help")
+        println("")
+        println("Administrative tools for managing UMI system operations.")
+        println("")
+        println("Examples:")
+        println("  umi admin config --get database.host")
+        println("  umi admin config --set database.poolSize 20")
+        println("  umi admin monitor --continuous --interval 10")
+        println("  umi admin stats --component connection")
+        println("  umi admin health --detailed")
+        println("  umi admin cache --action clear --type all")
+        println("  umi admin log --lines 100 --level ERROR")
+        println("  umi admin perf --type insert --iterations 1000 --concurrency 10")
+        println("  umi admin migrate --action up --version 1.2.0")
+        println("  umi admin backup --path ./backups --compress")
+        println("  umi admin cleanup --type logs --older-than 7")
     }
 }
 

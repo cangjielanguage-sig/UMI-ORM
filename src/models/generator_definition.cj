@@ -1,3 +1,4 @@
+package umi.models
 // PrismaGeneratorDefinition model
 // Represents the generator configuration in Prisma schema format
 

@@ -1,3 +1,4 @@
+package umi.models
 // PullOperation model
 // Represents the operation of pulling database schema to generate Prisma-compatible schema definition
 

@@ -5,19 +5,19 @@
  * that constructs queries for document-based databases.
  */
 
-package umi.orm.core.query
+package umi.core.query
 
-import std.collections.HashMap
+import std.collection.HashMap
 import std.string.toString
 import std.convert.toInt
 import std.time.DateTime
-import std.json.JsonObject
-import std.json.JsonValue
-import std.json.JsonArray
-import umi.orm.core.DatabaseAdapter
-import umi.orm.core.QueryResult
-import umi.orm.core.database.DatabaseError
-import umi.orm.core.schema.Schema
+import stdx.encoding.json.JsonObject
+import stdx.encoding.json.JsonValue
+import stdx.encoding.json.JsonArray
+import umi.core.DatabaseAdapter
+import umi.core.QueryResult
+import umi.core.database.DatabaseError
+import umi.core.schema.Schema
 import httpclient4cj.HttpClient
 import httpclient4cj.HttpRequest
 import httpclient4cj.HttpResponse

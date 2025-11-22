@@ -1,18 +1,17 @@
 /*
- * UMI-ORM CLI Help System
+ * UMI CLI Help System
  *
- * Comprehensive help system for UMI-ORM command-line interface.
+ * Comprehensive help system for UMI command-line interface.
  * Provides contextual help, command documentation, and usage examples.
  */
 
-package umi.orm.cli
+package umi.cli
 
 import std.unsafe.*
 import std.types.*
-import std.cj.*
-import umi.orm.*
-import umi.orm.core.*
-import umi.orm.utils.*
+import umi.*
+import umi.core.*
+import umi.utils.*
 import std.string.*
 import std.io.*
 import std.fs.*
@@ -44,72 +43,72 @@ public class HelpSystem {
             description: "Commands for schema definition, validation, and code generation",
             content: getSchemaCommandsContent(),
             examples: [
-                "umi-orm schema init --name myapp --database postgresql",
-                "umi-orm schema validate --file ./schemas/myapp.json",
-                "umi-orm schema generate --schema ./schemas/myapp.json --lang typescript"
+                "umi schema init --name myapp --database postgresql",
+                "umi schema validate --file ./schemas/myapp.json",
+                "umi schema generate --schema ./schemas/myapp.json --lang typescript"
             ]
         )
-        
+
         addHelpTopic(
             name: "query",
             title: "Query Commands",
             description: "Commands for database operations (select, insert, update, delete)",
             content: getQueryCommandsContent(),
             examples: [
-                "umi-orm query select --table users --where \"status = 'active'\" --limit 10",
-                "umi-orm query insert --table users --data \"name=John,email=john@example.com\"",
-                "umi-orm query update --table users --set \"status=inactive\" --where \"last_login < '2023-01-01'\"",
-                "umi-orm query delete --table users --where \"inactive = true\" --force"
+                "umi query select --table users --where \"status = 'active'\" --limit 10",
+                "umi query insert --table users --data \"name=John,email=john@example.com\"",
+                "umi query update --table users --set \"status=inactive\" --where \"last_login < '2023-01-01'\"",
+                "umi query delete --table users --where \"inactive = true\" --force"
             ]
         )
-        
+
         addHelpTopic(
             name: "sync",
             title: "Sync Commands",
             description: "Commands for data synchronization between sources",
             content: getSyncCommandsContent(),
             examples: [
-                "umi-orm sync start --source postgresql://src --target mysql://target",
-                "umi-orm sync run --tables users,orders --conflict last_write_wins",
-                "umi-orm sync status --operation sync-12345",
-                "umi-orm sync monitor --continuous --interval 5"
+                "umi sync start --source postgresql://src --target mysql://target",
+                "umi sync run --tables users,orders --conflict last_write_wins",
+                "umi sync status --operation sync-12345",
+                "umi sync monitor --continuous --interval 5"
             ]
         )
-        
+
         addHelpTopic(
             name: "admin",
             title: "Admin Commands",
             description: "Administrative commands for configuration, monitoring, and maintenance",
             content: getAdminCommandsContent(),
             examples: [
-                "umi-orm admin config --get database.host",
-                "umi-orm admin stats --component connection",
-                "umi-orm admin health --detailed",
-                "umi-orm admin perf --type insert --iterations 1000"
+                "umi admin config --get database.host",
+                "umi admin stats --component connection",
+                "umi admin health --detailed",
+                "umi admin perf --type insert --iterations 1000"
             ]
         )
-        
+
         addHelpTopic(
             name: "config",
             title: "Configuration Management",
-            description: "Managing UMI-ORM configuration settings",
+            description: "Managing UMI configuration settings",
             content: getConfigContent(),
             examples: [
-                "umi-orm config --get database.type",
-                "umi-orm config --set database.poolSize 20",
-                "umi-orm admin config --file ./custom.json --validate"
+                "umi config --get database.type",
+                "umi config --set database.poolSize 20",
+                "umi admin config --file ./custom.json --validate"
             ]
         )
-        
+
         addHelpTopic(
             name: "troubleshooting",
             title: "Troubleshooting",
             description: "Common issues and solutions",
             content: getTroubleshootingContent(),
             examples: [
-                "umi-orm admin health",
-                "umi-orm admin log --lines 100",
-                "umi-orm admin stats --component connection"
+                "umi admin health",
+                "umi admin log --lines 100",
+                "umi admin stats --component connection"
             ]
         )
     }
@@ -167,10 +166,10 @@ public class HelpSystem {
 
     // Show main help
     private func showMainHelp() {
-        print("UMI-ORM Command-Line Interface Help")
+        print("UMI Command-Line Interface Help")
         print("===================================")
         print("")
-        print("Usage: umi-orm <command> [subcommand] [options]")
+        print("Usage: umi <command> [subcommand] [options]")
         print("")
         print("Commands:")
         print("  schema    Schema definition, validation, and code generation")
@@ -190,15 +189,15 @@ public class HelpSystem {
         }
         print("")
         print("Examples:")
-        print("  umi-orm help schema           # Help for schema commands")
-        print("  umi-orm help query            # Help for query commands")
-        print("  umi-orm help sync             # Help for sync commands")
-        print("  umi-orm help admin            # Help for admin commands")
-        print("  umi-orm schema --help         # Schema command help")
-        print("  umi-orm query select --help   # Query select help")
+        print("  umi help schema           # Help for schema commands")
+        print("  umi help query            # Help for query commands")
+        print("  umi help sync             # Help for sync commands")
+        print("  umi help admin            # Help for admin commands")
+        print("  umi schema --help         # Schema command help")
+        print("  umi query select --help   # Query select help")
         print("")
-        print("For detailed help on a topic, use: umi-orm help <topic>")
-        print("For command-specific help, use: umi-orm <command> --help")
+        print("For detailed help on a topic, use: umi help <topic>")
+        print("For command-specific help, use: umi <command> --help")
     }
 
     // Show help for a specific topic
@@ -267,28 +266,28 @@ public class HelpSystem {
     // Get help content for each topic
     private func getOverviewContent() -> String {
         return """
-        UMI-ORM is an AI-Driven Universal Model Interface ORM designed for the Cangjie programming language.
-        
+        UMI is an AI-Driven Universal Model Interface ORM designed for the Cangjie programming language.
+
         Key Features:
         - Multi-database support (MySQL, PostgreSQL, SQLite, Oracle, MSSQL, MongoDB)
         - Schema definition and code generation
         - Data synchronization with conflict resolution
         - AI-friendly API design
         - Comprehensive CLI tools
-        
+
         The CLI provides commands for:
         - Schema management and code generation
         - Direct database operations
         - Data synchronization
         - System administration and monitoring
         - Configuration management
-        
+
         Getting Started:
-        1. Initialize a new project: umi-orm schema init --name myapp
+        1. Initialize a new project: umi schema init --name myapp
         2. Define your schema in JSON format
-        3. Validate your schema: umi-orm schema validate --file myapp.json
-        4. Generate code: umi-orm schema generate --schema myapp.json --lang cangjie
-        5. Connect to your database and run operations: umi-orm query select --table users
+        3. Validate your schema: umi schema validate --file myapp.json
+        4. Generate code: umi schema generate --schema myapp.json --lang cangjie
+        5. Connect to your database and run operations: umi query select --table users
         """
     }
 
@@ -420,7 +419,7 @@ public class HelpSystem {
     private func getAdminCommandsContent() -> String {
         return """
         Admin commands provide system administration and monitoring tools.
-        
+
         Available Subcommands:
         - config: Manage configuration settings
         - monitor: Monitor system status continuously
@@ -434,32 +433,32 @@ public class HelpSystem {
         - restore: Restore from backups
         - cleanup: Clean up system files
         - version: Show version information
-        
+
         Configuration Management:
         --get: Get configuration value
         --set: Set configuration value
         --file: Specify configuration file
         --validate: Validate configuration
         --reset: Reset to default values
-        
+
         Monitoring and Statistics:
         --continuous, -c: Run continuously
         --interval, -i: Refresh interval in seconds
         --component, -C: Specific component to monitor
         --detailed, -d: Show detailed information
-        
+
         Performance Testing:
         --type, -t: Test type (basic, insert, update, delete, stress)
         --iterations, -i: Number of test iterations
         --concurrency, -c: Concurrency level
         --table, -T: Table to test against
-        
+
         Backup and Restore:
         --path, -p: Backup/restore path
         --database, -d: Specific database
         --format, -f: Backup format
         --compress, -C: Enable compression
-        
+
         System Maintenance:
         --older-than, -o: Days for cleanup operations
         --type, -t: Type of cleanup (temp, logs, cache, old_backups, all)
@@ -571,7 +570,7 @@ public class HelpSystem {
             case "init" => {
                 print("schema init - Initialize a new schema project")
                 print("")
-                print("Usage: umi-orm schema init [OPTIONS]")
+                print("Usage: umi schema init [OPTIONS]")
                 print("")
                 print("Options:")
                 print("  --name, -n NAME          Project name")
@@ -580,13 +579,13 @@ public class HelpSystem {
                 print("  --overwrite, -f          Overwrite existing files")
                 print("")
                 print("Examples:")
-                print("  umi-orm schema init --name myapp --database mysql")
-                print("  umi-orm schema init --name ecommerce --output ./my-schemas")
+                print("  umi schema init --name myapp --database mysql")
+                print("  umi schema init --name ecommerce --output ./my-schemas")
             }
             case "validate" => {
                 print("schema validate - Validate schema definitions")
                 print("")
-                print("Usage: umi-orm schema validate [OPTIONS] --file SCHEMA_FILE")
+                print("Usage: umi schema validate [OPTIONS] --file SCHEMA_FILE")
                 print("")
                 print("Options:")
                 print("  --file, -f FILE      Schema file to validate")
@@ -594,13 +593,13 @@ public class HelpSystem {
                 print("  --quiet, -q          Suppress warning messages")
                 print("")
                 print("Examples:")
-                print("  umi-orm schema validate --file ./schemas/myapp.json")
-                print("  umi-orm schema validate --file ./schemas/myapp.json --strict")
+                print("  umi schema validate --file ./schemas/myapp.json")
+                print("  umi schema validate --file ./schemas/myapp.json --strict")
             }
             case "generate" => {
                 print("schema generate - Generate client code from schema")
                 print("")
-                print("Usage: umi-orm schema generate [OPTIONS] --schema SCHEMA_FILE")
+                print("Usage: umi schema generate [OPTIONS] --schema SCHEMA_FILE")
                 print("")
                 print("Options:")
                 print("  --schema, -s FILE      Schema file to generate from")
@@ -610,21 +609,21 @@ public class HelpSystem {
                 print("  --overwrite, -f        Overwrite existing files")
                 print("")
                 print("Examples:")
-                print("  umi-orm schema generate --schema ./schemas/myapp.json --lang cangjie")
-                print("  umi-orm schema generate --schema ./schemas/myapp.json --lang typescript --output ./src/models")
+                print("  umi schema generate --schema ./schemas/myapp.json --lang cangjie")
+                print("  umi schema generate --schema ./schemas/myapp.json --lang typescript --output ./src/models")
             }
             case "list" => {
                 print("schema list - List schemas, tables, fields, indexes, or constraints")
                 print("")
-                print("Usage: umi-orm schema list [OPTIONS]")
+                print("Usage: umi schema list [OPTIONS]")
                 print("")
                 print("Options:")
                 print("  --type, -t TYPE      Type to list (schemas, tables, fields, indexes, constraints)")
                 print("  --filter, -f FILTER  Filter results")
                 print("")
                 print("Examples:")
-                print("  umi-orm schema list --type tables")
-                print("  umi-orm schema list --type indexes --filter user")
+                print("  umi schema list --type tables")
+                print("  umi schema list --type indexes --filter user")
             }
             case _ => {
                 print("schema \(command) - Help for schema subcommand \(command)")

@@ -5,11 +5,11 @@
  * unified access to MySQL databases through the DatabaseAdapter interface.
  */
 
-package umi.orm.database
+package umi.database
 
 import std.unittest.TestCase
-import std.json.JsonObject
-import std.json.JsonValue
+import stdx.encoding.json.JsonObject
+import stdx.encoding.json.JsonValue
 import std.time.Time
 import std.time.Duration
 import std.async.Future

@@ -1,20 +1,19 @@
 /*
- * UMI-ORM CLI Sync Commands
+ * UMI CLI Sync Commands
  *
  * Command-line interface for data synchronization operations.
  * Supports various sync strategies and conflict resolution.
  */
 
-package umi.orm.cli
+package umi.cli
 
 import std.unsafe.*
 import std.types.*
-import std.cj.*
-import umi.orm.*
-import umi.orm.core.*
-import umi.orm.core.schema.*
-import umi.orm.core.sync.*
-import umi.orm.utils.*
+import umi.*
+import umi.core.*
+import umi.core.schema.*
+import umi.core.sync.*
+import umi.utils.*
 import std.string.*
 import std.io.*
 import std.fs.*
@@ -157,13 +156,13 @@ public class SyncCommands {
         // Start continuous synchronization
         try await syncMgr.startContinuousSync()
         
-        print("✓ Continuous synchronization started")
-        print("Source: \(sourceDb!)")
-        print("Target: \(targetDb!)")
-        print("Type: \(syncType)")
-        print("Interval: \(intervalSeconds)s")
-        print("Tables: \(tables.isEmpty ? "all" : tables.joined(separator: ", "))")
-        print("Conflict strategy: \(conflictStrategy)")
+        println("✓ Continuous synchronization started")
+        println("Source: \(sourceDb!)")
+        println("Target: \(targetDb!)")
+        println("Type: \(syncType)")
+        println("Interval: \(intervalSeconds)s")
+        println("Tables: \(tables.isEmpty ? "all" : tables.joined(separator: ", "))")
+        println("Conflict strategy: \(conflictStrategy)")
     }
 
     // Handle stop command (stop continuous sync)
@@ -173,7 +172,7 @@ public class SyncCommands {
         }
 
         try await syncMgr.stopContinuousSync()
-        print("✓ Continuous synchronization stopped")
+        println("✓ Continuous synchronization stopped")
     }
 
     // Handle status command (show sync status)
@@ -198,24 +197,24 @@ public class SyncCommands {
         if operationId != nil {
             // Get status of specific operation
             let status = try await syncMgr.getOperationStatus(operationId: operationId!)
-            print("Sync Operation Status:")
-            print("  ID: \(status.id)")
-            print("  Type: \(status.type.rawValue)")
-            print("  Status: \(status.status.rawValue)")
-            print("  Source: \(status.source)")
-            print("  Target: \(status.target)")
-            print("  Progress: \(status.progress.percentage)% (\(status.progress.processed)/\(status.progress.total))")
-            print("  Conflicts: \(status.conflicts.length)")
-            print("  Started: \(status.timestamp)")
+            println("Sync Operation Status:")
+            println("  ID: \(status.id)")
+            println("  Type: \(status.type.rawValue)")
+            println("  Status: \(status.status.rawValue)")
+            println("  Source: \(status.source)")
+            println("  Target: \(status.target)")
+            println("  Progress: \(status.progress.percentage)% (\(status.progress.processed)/\(status.progress.total))")
+            println("  Conflicts: \(status.conflicts.length)")
+            println("  Started: \(status.timestamp)")
         } else {
             // Get overall sync status
             let status = try await syncMgr.getOverallStatus()
-            print("Overall Sync Status:")
-            print("  Active Operations: \(status.activeOperations.length)")
-            print("  Pending Operations: \(status.pendingOperations.length)")
-            print("  Last Sync: \(status.lastSyncTime)")
-            print("  Last Duration: \(status.lastDuration)")
-            print("  Success Rate: \(status.successRate)%")
+            println("Overall Sync Status:")
+            println("  Active Operations: \(status.activeOperations.length)")
+            println("  Pending Operations: \(status.pendingOperations.length)")
+            println("  Last Sync: \(status.lastSyncTime)")
+            println("  Last Duration: \(status.lastDuration)")
+            println("  Success Rate: \(status.successRate)%")
         }
     }
 
@@ -296,12 +295,12 @@ public class SyncCommands {
         // Execute one-time synchronization
         let result = try await syncMgr.executeSync()
         
-        print("✓ Sync completed successfully")
-        print("  Type: \(syncType)")
-        print("  Tables synchronized: \(result.syncedTables.joined(separator: ", "))")
-        print("  Records processed: \(result.totalRecords)")
-        print("  Conflicts resolved: \(result.conflictsResolved)")
-        print("  Duration: \(result.duration)")
+        println("✓ Sync completed successfully")
+        println("  Type: \(syncType)")
+        println("  Tables synchronized: \(result.syncedTables.joined(separator: ", "))")
+        println("  Records processed: \(result.totalRecords)")
+        println("  Conflicts resolved: \(result.conflictsResolved)")
+        println("  Duration: \(result.duration)")
     }
 
     // Handle list command (list sync operations)
@@ -343,16 +342,16 @@ public class SyncCommands {
             target: targetFilter
         )
 
-        print("Sync Operations:")
+        println("Sync Operations:")
         if operations.isEmpty {
-            print("  No operations found")
+            println("  No operations found")
             return
         }
 
         for op in operations {
-            print("  \(op.id) | \(op.type.rawValue) | \(op.status.rawValue) | \(op.source) -> \(op.target)")
-            print("      Progress: \(op.progress.percentage)% (\(op.progress.processed)/\(op.progress.total))")
-            print("      Started: \(op.timestamp)")
+            println("  \(op.id) | \(op.type.rawValue) | \(op.status.rawValue) | \(op.source) -> \(op.target)")
+            println("      Progress: \(op.progress.percentage)% (\(op.progress.processed)/\(op.progress.total))")
+            println("      Started: \(op.timestamp)")
         }
     }
 
@@ -429,7 +428,7 @@ public class SyncCommands {
         )
 
         try await fs.writeFile(path: configPath, content: configContent)
-        print("✓ Sync configuration created: \(configPath)")
+        println("✓ Sync configuration created: \(configPath)")
     }
 
     // Handle delete command (delete sync operation)
@@ -456,7 +455,7 @@ public class SyncCommands {
         }
 
         try await syncMgr.deleteOperation(operationId: operationId!)
-        print("✓ Sync operation deleted: \(operationId!)")
+        println("✓ Sync operation deleted: \(operationId!)")
     }
 
     // Handle config command (show or modify sync configuration)
@@ -482,13 +481,13 @@ public class SyncCommands {
         let config = syncMgr.getConfig()
         
         if show {
-            print("Sync Configuration:")
-            print("  Sync Type: \(config.syncType.rawValue)")
-            print("  Conflict Resolution: \(config.conflictResolution.rawValue)")
-            print("  Batch Size: \(config.batchSize)")
-            print("  Sync Interval: \(config.syncInterval)")
-            print("  Max Retries: \(config.maxRetries)")
-            print("  Tables: \(config.tablesToSync.isEmpty ? "all" : config.tablesToSync.joined(separator: ", "))")
+            println("Sync Configuration:")
+            println("  Sync Type: \(config.syncType.rawValue)")
+            println("  Conflict Resolution: \(config.conflictResolution.rawValue)")
+            println("  Batch Size: \(config.batchSize)")
+            println("  Sync Interval: \(config.syncInterval)")
+            println("  Max Retries: \(config.maxRetries)")
+            println("  Tables: \(config.tablesToSync.isEmpty ? "all" : config.tablesToSync.joined(separator: ", "))")
         }
     }
 
@@ -523,14 +522,14 @@ public class SyncCommands {
         }
 
         if continuous {
-            print("Starting continuous monitoring (Press Ctrl+C to stop)...")
+            println("Starting continuous monitoring (Press Ctrl+C to stop)...")
             while true {
                 if operationId != nil {
                     let status = try await syncMgr.getOperationStatus(operationId: operationId!)
-                    print("\(DateTime.now()): [\(status.id)] \(status.status.rawValue) - \(status.progress.percentage)% (\(status.progress.processed)/\(status.progress.total))")
+                    println("\(DateTime.now()): [\(status.id)] \(status.status.rawValue) - \(status.progress.percentage)% (\(status.progress.processed)/\(status.progress.total))")
                 } else {
                     let overallStatus = try await syncMgr.getOverallStatus()
-                    print("\(DateTime.now()): Active operations: \(overallStatus.activeOperations.length), Pending: \(overallStatus.pendingOperations.length)")
+                    println("\(DateTime.now()): Active operations: \(overallStatus.activeOperations.length), Pending: \(overallStatus.pendingOperations.length)")
                 }
                 
                 // Sleep for the specified interval
@@ -540,17 +539,17 @@ public class SyncCommands {
             // Show current status once
             if operationId != nil {
                 let status = try await syncMgr.getOperationStatus(operationId: operationId!)
-                print("Operation: \(status.id)")
-                print("Status: \(status.status.rawValue)")
-                print("Progress: \(status.progress.percentage)% (\(status.progress.processed)/\(status.progress.total))")
-                print("Conflicts: \(status.conflicts.length)")
+                println("Operation: \(status.id)")
+                println("Status: \(status.status.rawValue)")
+                println("Progress: \(status.progress.percentage)% (\(status.progress.processed)/\(status.progress.total))")
+                println("Conflicts: \(status.conflicts.length)")
             } else {
                 let overallStatus = try await syncMgr.getOverallStatus()
-                print("Overall Sync Status:")
-                print("Active operations: \(overallStatus.activeOperations.length)")
-                print("Pending operations: \(overallStatus.pendingOperations.length)")
-                print("Last sync: \(overallStatus.lastSyncTime)")
-                print("Success rate: \(overallStatus.successRate)%")
+                println("Overall Sync Status:")
+                println("Active operations: \(overallStatus.activeOperations.length)")
+                println("Pending operations: \(overallStatus.pendingOperations.length)")
+                println("Last sync: \(overallStatus.lastSyncTime)")
+                println("Success rate: \(overallStatus.successRate)%")
             }
         }
     }
@@ -604,37 +603,37 @@ public class SyncCommands {
 
     // Show usage information
     private func showUsage() {
-        print("UMI-ORM Sync CLI v1.0.0")
-        print("")
-        print("Usage: umi-orm sync <command> [options]")
-        print("")
-        print("Commands:")
-        print("  start             Start continuous synchronization")
-        print("  stop              Stop continuous synchronization")
-        print("  status            Show synchronization status")
-        print("  run               Execute one-time synchronization")
-        print("  list              List synchronization operations")
-        print("  create            Create sync configuration")
-        print("  delete            Delete sync operation")
-        print("  config            Show or modify sync configuration")
-        print("  monitor           Monitor sync operations")
-        print("  help              Show this help message")
-        print("")
-        print("Use 'umi-orm sync help <command>' for command-specific help")
+        println("UMI Sync CLI v1.0.0")
+        println("")
+        println("Usage: umi sync <command> [options]")
+        println("")
+        println("Commands:")
+        println("  start             Start continuous synchronization")
+        println("  stop              Stop continuous synchronization")
+        println("  status            Show synchronization status")
+        println("  run               Execute one-time synchronization")
+        println("  list              List synchronization operations")
+        println("  create            Create sync configuration")
+        println("  delete            Delete sync operation")
+        println("  config            Show or modify sync configuration")
+        println("  monitor           Monitor sync operations")
+        println("  help              Show this help message")
+        println("")
+        println("Use 'umi sync help <command>' for command-specific help")
     }
 
     // Show help information
     private func showHelp() {
-        print("UMI-ORM Sync CLI Help")
-        print("")
-        print("Manage data synchronization between different data sources.")
-        print("")
-        print("Examples:")
-        print("  umi-orm sync start --source postgresql://user:pass@localhost/source --target mysql://user:pass@localhost/target")
-        print("  umi-ORM sync run --type full --tables users,orders --conflict last_write_wins")
-        print("  umi-orm sync status --operation op-12345")
-        print("  umi-orm sync list --status running")
-        print("  umi-orm sync create --config my-sync.json --source ./source.db --target ./target.db --tables users,products")
-        print("  umi-orm sync monitor --continuous --interval 5")
+        println("UMI Sync CLI Help")
+        println("")
+        println("Manage data synchronization between different data sources.")
+        println("")
+        println("Examples:")
+        println("  umi sync start --source postgresql://user:pass@localhost/source --target mysql://user:pass@localhost/target")
+        println("  umi sync run --type full --tables users,orders --conflict last_write_wins")
+        println("  umi sync status --operation op-12345")
+        println("  umi sync list --status running")
+        println("  umi sync create --config my-sync.json --source ./source.db --target ./target.db --tables users,products")
+        println("  umi sync monitor --continuous --interval 5")
     }
 }

@@ -1,27 +1,27 @@
 /*
- * UMI-ORM - Final End-to-End Integration Tests
+ * UMI - Final End-to-End Integration Tests
  *
  * Final comprehensive integration tests covering all user stories to ensure
  * the entire system works as expected in an integrated environment.
  */
 
-package umi.orm.tests.integration.full_system
+package umi.tests.integration.full_system
 
-import std.collections.*
+import std.collection.*
 import std.string.*
 import std.convert.*
 import std.time.*
 import std.unittest.*
-import umi.orm.core.*
-import umi.orm.core.database.*
-import umi.orm.core.schema.*
-import umi.orm.core.query.*
-import umi.orm.core.sync.*
-import umi.orm.core.orm.*
-import umi.orm.core.generator.*
-import umi.orm.core.security.*
-import umi.orm.core.api.*
-import umi.orm.utils.*
+import umi.core.*
+import umi.core.database.*
+import umi.core.schema.*
+import umi.core.query.*
+import umi.core.sync.*
+import umi.core.orm.*
+import umi.core.generator.*
+import umi.core.security.*
+import umi.core.api.*
+import umi.utils.*
 
 @TestClass
 public class FullSystemIntegrationTests {

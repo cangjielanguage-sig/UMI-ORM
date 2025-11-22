@@ -1,14 +1,14 @@
-package umi.orm.security
+package umi.security
 
-import umi.orm.core.Logger
-import umi.orm.core.Error
-import umi.orm.core.UMIError
-import umi.orm.core.ConfigManager
-import umi.orm.utils.ValidationResult
+import umie.Logger
+import umi.core.Error
+import umi.core.UMIError
+import umi.core.ConfigManager
+import umi.utils.ValidationResult
 import std.time.DateTime
 import std.time.Duration
-import std.collections.Array
-import std.collections.Dictionary
+import std.collection.Array
+import std.collection.Dictionary
 import std.convert.Int32
 import std.convert.Float64
 import std.string.String
@@ -23,7 +23,7 @@ import std.string.String
 public class SecurityConfigManager {
     private let config: ConfigManager
     private let logger: Logger
-    private var securityConfig: umi.orm.security.SecurityConfig
+    private var securityConfig: umi.security.SecurityConfig
     private var isLoaded: Bool = false
     
     public init(config: ConfigManager, logger: Logger) {
@@ -34,7 +34,7 @@ public class SecurityConfigManager {
     }
     
     /// Get current security configuration
-    public func getConfig(): umi.orm.security.SecurityConfig {
+    public func getConfig(): umi.security.SecurityConfig {
         if (!isLoaded) {
             reloadConfig()
         }
@@ -42,7 +42,7 @@ public class SecurityConfigManager {
     }
     
     /// Update security configuration
-    public func updateConfig(config: umi.orm.security.SecurityConfig): Unit {
+    public func updateConfig(config: umi.security.SecurityConfig): Unit {
         securityConfig = config
         saveConfig()
     }
@@ -59,7 +59,7 @@ public class SecurityConfigManager {
     }
     
     /// Validate security configuration
-    public func validateConfig(config: umi.orm.security.SecurityConfig): ValidationResult {
+    public func validateConfig(config: umi.security.SecurityConfig): ValidationResult {
         // Validate JWT settings
         if (config.jwtSecret.length < 32) {
             return ValidationResult(
@@ -76,7 +76,7 @@ public class SecurityConfigManager {
         }
         
         // Validate password policy
-        let passwordValidation = umi.orm.security.PasswordPolicy.validate(password: "testPassword")
+        let passwordValidation = umi.security.PasswordPolicy.validate(password: "testPassword")
         if (!passwordValidation.isValid) {
             return ValidationResult(
                 isValid: false,
@@ -88,7 +88,7 @@ public class SecurityConfigManager {
     }
     
     /// Get effective password policy
-    public func getPasswordPolicy(): umi.orm.security.PasswordPolicy {
+    public func getPasswordPolicy(): umi.security.PasswordPolicy {
         return securityConfig.passwordPolicy
     }
     
@@ -124,7 +124,7 @@ public class SecurityConfigManager {
     
     // Private methods
     
-    private func loadSecurityConfig(config: ConfigManager): umi.orm.security.SecurityConfig {
+    private func loadSecurityConfig(config: ConfigManager): umi.security.SecurityConfig {
         let jwtSecret = config.getNested(key: "security.jwtSecret", defaultValue: "change-me-in-production")
         let jwtExpiration = Duration.seconds(config.getNested(key: "security.jwtExpiration", defaultValue: 3600))
         let jwtIssuer = config.getNested(key: "security.jwtIssuer", defaultValue: "umi-orm")
@@ -140,7 +140,7 @@ public class SecurityConfigManager {
         let blockDuration = Duration.minutes(config.getNested(key: "security.blockDuration", defaultValue: 15))
         let enableBruteForceProtection = config.getNested(key: "security.enableBruteForceProtection", defaultValue: true)
         
-        let passwordPolicy = umi.orm.security.PasswordPolicy(
+        let passwordPolicy = umi.security.PasswordPolicy(
             minLength: config.getNested(key: "security.password.minLength", defaultValue: 8),
             maxLength: config.getNested(key: "security.password.maxLength", defaultValue: 128),
             requireUppercase: config.getNested(key: "security.password.requireUppercase", defaultValue: true),

@@ -1,5 +1,5 @@
 // Pull Command Implementation
-// Implements the umi-orm pull command with Prisma-compatible parameters
+// Implements the umi pull command with Prisma-compatible parameters
 
 import io.File
 import os.Args

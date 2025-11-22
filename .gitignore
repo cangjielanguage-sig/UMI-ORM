@@ -44,7 +44,7 @@ package-lock.json
 .VSCodeCounter
 **/backend-mock/data
 temp.txt
-report
+report/
 
 # local env files
 .env.local
@@ -79,10 +79,14 @@ vite.config.ts.*
 .history/*
 
 # reference
-prisma
-sql_builder
-cangjie_docs
-CangjieCorpus
+prisma/
+sql_builder/
+cangjie_docs/
+CangjieCorpus/
+CangjieMagic/
+fountain/
+cangjie_runtime/
+cangjie_stdx/
 
 # Schema files
 *.prisma

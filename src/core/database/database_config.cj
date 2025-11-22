@@ -5,12 +5,12 @@
  * settings and configuration for all supported database types.
  */
 
-package umi.orm.database
+package umi.database
 
 import std.unittest.TestCase
 import std.regex.Regex
-import std.json.JsonValue
-import std.json.JsonObject
+import stdx.encoding.json.JsonValue
+import stdx.encoding.json.JsonObject
 import std.io.File
 import std.net.Uri
 import std.time.Time

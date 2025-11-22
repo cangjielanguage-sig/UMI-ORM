@@ -1,11 +1,11 @@
-package umi.orm.core.schema
+package umi.core.schema
 
-import umi.orm.core.DatabaseType
-import umi.orm.utils.Array
+import umi.core.DatabaseType
+import umi.utils.Array
 import std.time.DateTime
 import std.time.TimeOfDay
-import std.collections.Dictionary
-import std.collections.Array
+import std.collection.Dictionary
+import std.collection.Array
 
 /// Field Type Enumeration
 /// Defines all supported field types in UMI-ORM

@@ -328,7 +328,7 @@ CREATE INDEX idx_posts_published ON posts(published_at);
 #### 4.2 Cangjie Operations Test
 
 ```cangjie
-import umi.orm.*
+import umi.*
 import generated.*
 
 // Initialize ORM client

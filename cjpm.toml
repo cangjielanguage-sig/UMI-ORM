@@ -1,15 +1,40 @@
 [package]
-name = "umiOrm"
-version = "0.1.0"
-edition = "2024"
-cjc-version = "0.53.4"
-output-type = "executable"
-[[bin]]
-name = "umiOrm"
-path = "src/cli/main.cj"
+name = "umi"
+description = "AI-Driven Universal Model Interface for Cangjie Programming Language"
+version = "0.0.1"
+edition = "2025"
+cjc-version = "1.0.4"
+output-type = "static"
+package-configuration = {}
 
 [dependencies]
-# Add Cangjie ORM and database driver dependencies here
-# These will be filled in based on the specific database drivers needed
+  [dependencies.stdx]
+    path = "${CANGJIE_STDX_PATH}"
+  [dependencies.cjjson]
+    git = "https://gitcode.com/Cangjie-TPC/cangjieJSON.git"
+    branch = "dev"
 
-[dev-dependencies]
+  [dependencies.httpclient4cj]
+    git = "https://gitcode.com/Cangjie-TPC/httpclient4cj.git"
+    branch = "develop"
+
+  [dependencies.sql_builder]
+    path = "./sql_builder"
+
+
+# 需要将stdx依赖路径添加到环境变量CANGJIE_STDX_PATH中
+
+[target.x86_64-w64-mingw32]                                                   
+  compile-option = "-Woff unused --diagnostic-format=noColor -Woff deprecated -lcrypt32"
+  [target.x86_64-w64-mingw32.bin-dependencies]
+    path-option = ["${CANGJIE_STDX_PATH}"]
+
+[target.x86_64-unknown-linux-gnu]
+  compile-option = "-Woff unused --diagnostic-format=noColor -Woff deprecated -ldl"
+  [target.x86_64-unknown-linux-gnu.bin-dependencies]
+    path-option = ["${CANGJIE_STDX_PATH}"]
+
+[target.aarch64-unknown-linux-gnu]
+  compile-option = "-Woff unused --diagnostic-format=noColor -Woff deprecated -ldl"
+  [target.aarch64-unknown-linux-gnu.bin-dependencies]
+    path-option = ["${CANGJIE_STDX_PATH}"]

@@ -5,15 +5,15 @@
  * database queries in a type-safe manner.
  */
 
-package umi.orm.query
+package umi.core.query
 
 import std.unittest.TestResult
-import std.json.JsonObject
+import stdx.encoding.json.JsonObject
 import std.time.DateTime
 import std.async.Future
 import std.concurrent.Mutex
 
-import umi.orm.database.DatabaseError
+import umi.database.DatabaseError
 
 /**
  * Query builder interface

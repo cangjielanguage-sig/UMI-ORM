@@ -1,5 +1,7 @@
-// Schema Generator
-// Generates Prisma-compatible schema definitions from model definitions
+// Schema Generator Utility
+// Implements Prisma-compatible schema generation logic
+
+package umi.lib
 
 import io.File
 

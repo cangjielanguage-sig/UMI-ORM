@@ -1,19 +1,19 @@
 /*
- * UMI-ORM - Example Schema Files
+ * UMI - Example Schema Files
  *
  * This file contains various example schemas demonstrating different features
- * and capabilities of the UMI-ORM schema definition system.
+ * and capabilities of the UMI schema definition system.
  */
 
-package umi.orm.examples.schemas
+package umi.examples.schemas
 
-import std.collections.*
+import std.collection.*
 import std.string.*
 import std.convert.*
 import std.time.*
-import umi.orm.core.*
-import umi.orm.core.schema.*
-import umi.orm.core.database.*
+import umi.core.*
+import umi.core.schema.*
+import umi.core.database.*
 
 /// Example Schema Manager
 public class ExampleSchemaManager {

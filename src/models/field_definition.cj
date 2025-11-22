@@ -1,3 +1,5 @@
+package umi.models
+
 // PrismaFieldDefinition model
 // Represents a field/column definition in a Prisma model
 

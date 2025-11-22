@@ -1,33 +1,32 @@
 /*
- * UMI-ORM Schema Definition Parser
- * 
+ * UMI Schema Definition Parser
+ *
  * Parses schema definitions from JSON and YAML formats into schema objects.
  * Supports validation, error handling, and transformation for database schemas.
  */
 
-package umi.orm.schema
+package umi.schema
 
-import std.unsafe
+import std.`unsafe`
 import std.types
-import std.cj
-import umi.orm.UMIError
-import umi.orm.core.Schema
-import umi.orm.core.schema.Field
-import umi.orm.core.schema.Table
-import umi.orm.core.schema.Index
-import umi.orm.core.schema.Constraint
-import umi.orm.core.schema.Enum
-import umi.orm.core.schema.DatabaseConfig
-import umi.orm.core.schema.TableOptions
-import umi.orm.core.schema.FieldType
-import umi.orm.core.schema.IndexType
-import umi.orm.core.schema.ConstraintType
-import umi.orm.core.schema.DatabaseType
-import umi.orm.core.schema.ActionType
+import umi.UMIError
+import umi.core.Schema
+import umi.core.schema.Field
+import umi.core.schema.Table
+import umi.core.schema.Index
+import umi.core.schema.Constraint
+import umi.core.schema.Enum
+import umi.core.schema.DatabaseConfig
+import umi.core.schema.TableOptions
+import umi.core.schema.FieldType
+import umi.core.schema.IndexType
+import umi.core.schema.ConstraintType
+import umi.core.schema.DatabaseType
+import umi.core.schema.ActionType
 import std.string
-import std.json.Json
-import std.json.JsonValue
-import std.json.JsonObject
+import stdx.encoding.json.Json
+import stdx.encoding.json.JsonValue
+import stdx.encoding.json.JsonObject
 import std.regex
 
 // 模式解析器接口

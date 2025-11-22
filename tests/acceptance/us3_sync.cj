@@ -1,24 +1,24 @@
 /*
- * UMI-ORM - User Story 3 Acceptance Tests
+ * UMI - User Story 3 Acceptance Tests
  *
  * Acceptance tests for User Story 3: Data synchronization with consistency guarantee.
  * Tests the end-to-end flow: Modify data in nodes → sync operation → consistent state.
  */
 
-package umi.orm.tests.acceptance.us3_sync
+package umi.tests.acceptance.us3_sync
 
-import std.collections.*
+import std.collection.*
 import std.string.*
 import std.convert.*
 import std.time.*
 import std.unittest.*
-import umi.orm.core.*
-import umi.orm.core.database.*
-import umi.orm.core.schema.*
-import umi.orm.core.sync.*
-import umi.orm.core.sync.engine.*
-import umi.orm.core.sync.cdc.*
-import umi.orm.utils.*
+import umi.core.*
+import umi.core.database.*
+import umi.core.schema.*
+import umi.core.sync.*
+import umi.core.sync.engine.*
+import umi.core.sync.cdc.*
+import umi.utils.*
 
 /// Acceptance Test for User Story 3: Data Synchronization
 @TestClass

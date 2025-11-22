@@ -1,21 +1,20 @@
 /*
- * UMI-ORM CLI Schema Commands
- * 
+ * UMI CLI Schema Commands
+ *
  * Command-line interface for schema operations: init, validate, generate.
  * Provides comprehensive schema management with validation and code generation.
  */
 
-package umi.orm.cli
+package umi.cli
 
 import std.unsafe.*
 import std.unsafe.*
 import std.types.*
-import std.cj.*
-import umi.orm.*
-import umi.orm.core.*
-import umi.orm.core.schema.*
-import umi.orm.core.codegen.*
-import umi.orm.utils.*
+import umi.*
+import umi.core.*
+import umi.core.schema.*
+import umi.codegen.*
+import umi.utils.*
 import std.string.*
 import std.io.*
 import std.fs.*
@@ -113,9 +112,9 @@ public class SchemaCommands {
             overwrite: overwrite
         )
         
-        print("✓ Schema project '\(projectName)' initialized successfully")
-        print("Database type: \(databaseType)")
-        print("Output path: \(outputPath)")
+        println("✓ Schema project '\(projectName)' initialized successfully")
+        println("Database type: \(databaseType)")
+        println("Output path: \(outputPath)")
     }
     
     // 处理validate命令
@@ -154,14 +153,14 @@ public class SchemaCommands {
         )
         
         if validation.isValid {
-            print("✓ Schema validation passed")
+            println("✓ Schema validation passed")
         } else {
-            print("✗ Schema validation failed")
+            println("✗ Schema validation failed")
             for error in validation.errors {
-                print("  Error: \(error)")
+                println("  Error: \(error)")
             }
             for warning in validation.warnings {
-                print("  Warning: \(warning)")
+                println("  Warning: \(warning)")
             }
             throw CLIError.validationFailed(errors: validation.errors)
         }
@@ -218,9 +217,9 @@ public class SchemaCommands {
             overwrite: overwrite
         )
         
-        print("✓ Code generation completed")
-        print("Language: \(targetLanguage)")
-        print("Output path: \(outputPath)")
+        println("✓ Code generation completed")
+        println("Language: \(targetLanguage)")
+        println("Output path: \(outputPath)")
     }
     
     // 处理list命令
@@ -332,7 +331,7 @@ public class SchemaCommands {
             mergeMode: mergeMode
         )
         
-        print("✓ Schema import completed")
+        println("✓ Schema import completed")
     }
     
     // 处理export命令
@@ -379,7 +378,7 @@ public class SchemaCommands {
             includeData: includeData
         )
         
-        print("✓ Schema export completed")
+        println("✓ Schema export completed")
     }
     
     // 处理diff命令
@@ -434,7 +433,7 @@ public class SchemaCommands {
             try await saveDiffResult(diff: diff, outputFile: outputFile)
         }
         
-        print("✓ Schema comparison completed")
+        println("✓ Schema comparison completed")
     }
     
     // 处理migrate命令
@@ -486,10 +485,10 @@ public class SchemaCommands {
             backup: backup
         )
         
-        print("✓ Schema migration completed")
-        print("Migration: \(sourceVersion) -> \(targetVersion)")
+        println("✓ Schema migration completed")
+        println("Migration: \(sourceVersion) -> \(targetVersion)")
         if dryRun {
-            print("(Dry run - no actual changes made)")
+            println("(Dry run - no actual changes made)")
         }
     }
     
@@ -533,7 +532,7 @@ public class SchemaCommands {
         
         if showWarnings {
             for warning in validation.warnings {
-                print("Warning: \(warning)")
+                println("Warning: \(warning)")
             }
         }
         
@@ -563,12 +562,12 @@ public class SchemaCommands {
             let filePath = "\(outputPath)/\(generatedFile.path)"
             
             if await fs.exists(path: filePath) && !overwrite {
-                print("Warning: File exists and will not be overwritten: \(filePath)")
+                println("Warning: File exists and will not be overwritten: \(filePath)")
                 continue
             }
             
             try await fs.writeFile(path: filePath, content: generatedFile.content)
-            print("Generated: \(filePath)")
+            println("Generated: \(filePath)")
         }
     }
     
@@ -579,12 +578,12 @@ public class SchemaCommands {
         
         let schemas = try await client.listSchemas(filter: filter)
         
-        print("Available schemas:")
+        println("Available schemas:")
         for schema in schemas {
             let indicator = schema.active ? "●" : "○"
-            print("  \(indicator) \(schema.name) - \(schema.version)")
+            println("  \(indicator) \(schema.name) - \(schema.version)")
             if !schema.description.isEmpty {
-                print("      \(schema.description)")
+                println("      \(schema.description)")
             }
         }
     }
@@ -596,11 +595,11 @@ public class SchemaCommands {
         
         let tables = try await client.listTables(filter: filter)
         
-        print("Available tables:")
+        println("Available tables:")
         for table in tables {
-            print("  ● \(table.name)")
+            println("  ● \(table.name)")
             if !table.comment.isEmpty {
-                print("      \(table.comment)")
+                println("      \(table.comment)")
             }
         }
     }
@@ -612,11 +611,11 @@ public class SchemaCommands {
         
         let fields = try await client.listFields(filter: filter)
         
-        print("Available fields:")
+        println("Available fields:")
         for field in fields {
-            print("  ● \(field.name): \(field.type)")
+            println("  ● \(field.name): \(field.type)")
             if !field.comment.isEmpty {
-                print("      \(field.comment)")
+                println("      \(field.comment)")
             }
         }
     }
@@ -628,11 +627,11 @@ public class SchemaCommands {
         
         let indexes = try await client.listIndexes(filter: filter)
         
-        print("Available indexes:")
+        println("Available indexes:")
         for index in indexes {
             let unique = index.unique ? "UNIQUE" : ""
-            print("  ● \(index.name) (\(unique))")
-            print("      Fields: \(index.fields.joined(separator: ", "))")
+            println("  ● \(index.name) (\(unique))")
+            println("      Fields: \(index.fields.joined(separator: ", "))")
         }
     }
     
@@ -643,11 +642,11 @@ public class SchemaCommands {
         
         let constraints = try await client.listConstraints(filter: filter)
         
-        print("Available constraints:")
+        println("Available constraints:")
         for constraint in constraints {
-            print("  ● \(constraint.name): \(constraint.type)")
+            println("  ● \(constraint.name): \(constraint.type)")
             if !constraint.expression.isEmpty {
-                print("      \(constraint.expression)")
+                println("      \(constraint.expression)")
             }
         }
     }
@@ -659,18 +658,18 @@ public class SchemaCommands {
         
         let schema = try await client.getSchema(name: name)
         
-        print("Schema: \(schema.name)")
-        print("Version: \(schema.version)")
-        print("Tables: \(schema.tables.length)")
-        print("Description: \(schema.description)")
+        println("Schema: \(schema.name)")
+        println("Version: \(schema.version)")
+        println("Tables: \(schema.tables.length)")
+        println("Description: \(schema.description)")
         
         if !schema.tables.isEmpty {
-            print("\nTables:")
+            println("\nTables:")
             for table in schema.tables {
-                print("  ● \(table.name)")
-                print("    Fields: \(table.fields.length)")
-                print("    Indexes: \(table.indexes.length)")
-                print("    Constraints: \(table.constraints.length)")
+                println("  ● \(table.name)")
+                println("    Fields: \(table.fields.length)")
+                println("    Indexes: \(table.indexes.length)")
+                println("    Constraints: \(table.constraints.length)")
             }
         }
     }
@@ -682,35 +681,35 @@ public class SchemaCommands {
         
         let table = try await client.getTable(name: name)
         
-        print("Table: \(table.name)")
-        print("Comment: \(table.comment)")
+        println("Table: \(table.name)")
+        println("Comment: \(table.comment)")
         
-        print("\nFields:")
+        println("\nFields:")
         for field in table.fields {
             let nullable = field.nullable ? "NULL" : "NOT NULL"
-            print("  ● \(field.name): \(field.type) (\(nullable))")
+            println("  ● \(field.name): \(field.type) (\(nullable))")
             if !field.defaultValue.isEmpty {
-                print("    Default: \(field.defaultValue)")
+                println("    Default: \(field.defaultValue)")
             }
             if !field.comment.isEmpty {
-                print("    \(field.comment)")
+                println("    \(field.comment)")
             }
         }
         
         if !table.indexes.isEmpty {
-            print("\nIndexes:")
+            println("\nIndexes:")
             for index in table.indexes {
                 let unique = index.unique ? "UNIQUE" : ""
-                print("  ● \(index.name) (\(unique))")
-                print("    Fields: \(index.fields.joined(separator: ", "))")
+                println("  ● \(index.name) (\(unique))")
+                println("    Fields: \(index.fields.joined(separator: ", "))")
             }
         }
         
         if !table.constraints.isEmpty {
-            print("\nConstraints:")
+            println("\nConstraints:")
             for constraint in table.constraints {
-                print("  ● \(constraint.name): \(constraint.type)")
-                print("    \(constraint.expression)")
+                println("  ● \(constraint.name): \(constraint.type)")
+                println("    \(constraint.expression)")
             }
         }
     }
@@ -722,13 +721,13 @@ public class SchemaCommands {
         
         let field = try await client.getField(name: name)
         
-        print("Field: \(field.name)")
-        print("Type: \(field.type)")
-        print("Nullable: \(field.nullable)")
-        print("Default: \(field.defaultValue)")
-        print("Unique: \(field.unique)")
-        print("Indexed: \(field.indexed)")
-        print("Comment: \(field.comment)")
+        println("Field: \(field.name)")
+        println("Type: \(field.type)")
+        println("Nullable: \(field.nullable)")
+        println("Default: \(field.defaultValue)")
+        println("Unique: \(field.unique)")
+        println("Indexed: \(field.indexed)")
+        println("Comment: \(field.comment)")
     }
     
     private func importSchema(sourceFile: String, format: String, targetSchema: String, mergeMode: Bool) async throws {
@@ -763,7 +762,7 @@ public class SchemaCommands {
         )
         
         if outputFile.isEmpty {
-            print(exportedContent)
+            println(exportedContent)
         } else {
             try await fs.writeFile(path: outputFile, content: exportedContent)
         }
@@ -894,17 +893,17 @@ public class SchemaCommands {
     }
     
     private func printDiffResult(diff: SchemaDiff) {
-        print("Schema Differences:")
-        print("Added tables: \(diff.addedTables.joined(separator: ", "))")
-        print("Removed tables: \(diff.removedTables.joined(separator: ", "))")
-        print("Modified tables: \(diff.modifiedTables.joined(separator: ", "))")
+        println("Schema Differences:")
+        println("Added tables: \(diff.addedTables.joined(separator: ", "))")
+        println("Removed tables: \(diff.removedTables.joined(separator: ", "))")
+        println("Modified tables: \(diff.modifiedTables.joined(separator: ", "))")
         
         if !diff.fieldChanges.isEmpty {
-            print("\nField Changes:")
+            println("\nField Changes:")
             for change in diff.fieldChanges {
-                print("  \(change.tableName).\(change.fieldName): \(change.changeType)")
-                print("    From: \(change.oldValue ?? "NULL")")
-                print("    To: \(change.newValue ?? "NULL")")
+                println("  \(change.tableName).\(change.fieldName): \(change.changeType)")
+                println("    From: \(change.oldValue ?? "NULL")")
+                println("    To: \(change.newValue ?? "NULL")")
             }
         }
     }
@@ -948,32 +947,32 @@ public class SchemaCommands {
     
     // 显示使用说明
     private func showUsage() {
-        print("UMI-ORM Schema CLI v1.0.0")
-        print("")
-        print("Usage: umi-orm schema <command> [options]")
-        print("")
-        print("Commands:")
-        print("  init        Initialize a new schema project")
-        print("  validate    Validate schema definitions")
-        print("  generate    Generate code from schema")
-        print("  list        List schemas, tables, fields, indexes, or constraints")
-        print("  show        Show detailed schema information")
-        print("  import      Import schema from file")
-        print("  export      Export schema to file")
-        print("  diff        Compare two schemas")
-        print("  migrate     Execute schema migration")
-        print("  help        Show this help message")
-        print("")
-        print("Use 'umi-orm schema help <command>' for command-specific help")
+        println("UMI Schema CLI v1.0.0")
+        println("")
+        println("Usage: umi schema <command> [options]")
+        println("")
+        println("Commands:")
+        println("  init        Initialize a new schema project")
+        println("  validate    Validate schema definitions")
+        println("  generate    Generate code from schema")
+        println("  list        List schemas, tables, fields, indexes, or constraints")
+        println("  show        Show detailed schema information")
+        println("  import      Import schema from file")
+        println("  export      Export schema to file")
+        println("  diff        Compare two schemas")
+        println("  migrate     Execute schema migration")
+        println("  help        Show this help message")
+        println("")
+        println("Use 'umi schema help <command>' for command-specific help")
     }
     
     private func showHelp() {
-        print("UMI-ORM Schema CLI Help")
-        print("")
-        print("For detailed help on each command, use:")
-        print("  umi-orm schema help <command>")
-        print("")
-        print("Available commands: init, validate, generate, list, show, import, export, diff, migrate")
+        println("UMI Schema CLI Help")
+        println("")
+        println("For detailed help on each command, use:")
+        println("  umi schema help <command>")
+        println("")
+        println("Available commands: init, validate, generate, list, show, import, export, diff, migrate")
     }
 }
 

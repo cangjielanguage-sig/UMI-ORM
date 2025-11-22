@@ -1,3 +1,5 @@
+package umi.models
+
 // PushOperation model
 // Represents the operation of pushing schema changes to a database from a Prisma-compatible schema definition
 

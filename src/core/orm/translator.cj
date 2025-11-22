@@ -5,18 +5,18 @@
  * unified ORM queries into database-specific SQL or query formats.
  */
 
-package umi.orm.core.orm
+package umi.core.orm
 
-import std.collections.HashMap
+import std.collection.HashMap
 import std.string.toString
 import std.convert.toInt
 import std.time.DateTime
-import umi.orm.core.DatabaseType
-import umi.orm.core.Logger
-import umi.orm.core.database.DatabaseError
-import umi.orm.core.query.QueryBuilder
-import umi.orm.core.schema.Schema
-import umi.orm.core.schema.SchemaManager
+import umi.core.DatabaseType
+import umi.core.Logger
+import umi.core.database.DatabaseError
+import umi.core.query.QueryBuilder
+import umi.core.schema.Schema
+import umi.core.schema.SchemaManager
 
 /// Query Translation Result
 public class TranslationResult {

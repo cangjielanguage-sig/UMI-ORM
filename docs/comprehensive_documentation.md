@@ -1,4 +1,4 @@
-# UMI-ORM - Comprehensive Documentation
+# UMI - Comprehensive Documentation
 
 ## Table of Contents
 1. [Introduction](#introduction)

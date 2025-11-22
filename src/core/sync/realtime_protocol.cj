@@ -5,15 +5,15 @@
  * with a focus on achieving sub-millisecond latency for high-priority operations.
  */
 
-package umi.orm.core.sync
+package umi.core.sync
 
-import std.collections.{Array, HashMap}
+import std.collection.{Array, HashMap}
 import std.string.{String}
 import std.convert.{Int32, Int64, Double}
 import std.time.{DateTime, Duration}
-import umi.orm.core.{Any, Error, Logger}
-import umi.orm.core.database.{SyncOperation}
-import umi.orm.utils.{NodeInfo, NodeStatus}
+import umi.core.{Any, Error, Logger}
+import umi.core.database.{SyncOperation}
+import umi.utils.{NodeInfo, NodeStatus}
 
 /// Protocol Priority
 /// Defines the priority level for sync operations

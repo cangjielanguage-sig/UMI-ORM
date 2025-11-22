@@ -1,10 +1,9 @@
-package umi.orm.core
+package umi.core
 
 import std.time.{DateTime, TimeOfDay}
-import std.collections.{Array, Dictionary}
-import std.convert.{Int32, Int64, Float32, Float64}
+import std.collection.{Array, Dictionary}
 
-/// Type System and Field Type Definitions for UMI-ORM
+/// Type System and Field Type Definitions for UMI
 
 // MARK: - Core Type System
 

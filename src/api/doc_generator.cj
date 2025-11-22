@@ -6,27 +6,27 @@
  * and understanding of the API structure.
  */
 
-package umi.orm.api.doc_generator
+package umi.api.doc_generator
 
-import std.collections.HashMap
-import std.collections.Array
-import std.collections.JsonObject
-import std.collections.JsonArray
+import std.collection.HashMap
+import std.collection.Array
+import std.collection.JsonObject
+import std.collection.JsonArray
 import std.string.String
 import std.convert.Int64
 import std.convert.Double
 import std.convert.Int32
 import std.time.DateTime
 import std.time.Duration
-import std.json.JsonValue
-import umi.orm.core.HttpMethod
-import umi.orm.core.Logger
-import umi.orm.core.Future
-import umi.orm.core.database.DatabaseAdapter
-import umi.orm.core.schema.Schema
-import umi.orm.core.query.QueryResult
-import umi.orm.core.query.QueryError
-import umi.orm.utils.ConfigManager
+import stdx.encoding.json.*.JsonValue
+import umi.core.HttpMethod
+import umi.core.Logger
+import umi.core.Future
+import umi.core.database.DatabaseAdapter
+import umi.core.schema.Schema
+import umi.core.query.QueryResult
+import umi.core.query.QueryError
+import umi.utils.ConfigManager
 
 /// Documentation Format for AI Consumption
 public enum DocumentationFormat {
@@ -1228,7 +1228,7 @@ public class ApiDocumentationGenerator : DocumentationGenerator {
     private func generateProtobufDocumentation(components: Array<DocumentationComponent>, config: DocumentationConfig) -> String {
         var proto = "// Auto-generated protobuf schema for UMI-ORM\n"
         proto += "syntax = \"proto3\";\n\n"
-        proto += "package umi.orm_api;\n\n"
+        proto += "package umi._api;\n\n"
         
         // Add models as messages
         let models = components.filter { $0.type == .Model }

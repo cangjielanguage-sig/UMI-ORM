@@ -1,6 +1,6 @@
-# UMI-ORM Schema Definition & Code Generation Quickstart
+# UMI Schema Definition & Code Generation Quickstart
 
-This quickstart guide demonstrates how to define database schemas with UMI-ORM and generate type-safe client code.
+This quickstart guide demonstrates how to define database schemas with UMI and generate type-safe client code.
 
 ## Prerequisites
 
@@ -14,7 +14,7 @@ This quickstart guide demonstrates how to define database schemas with UMI-ORM a
 
 ```bash
 # Create a new schema project
-umi-orm schema init --name my-app --database postgresql --output ./my-project
+umi schema init --name my-app --database postgresql --output ./my-project
 
 # Navigate to project directory
 cd my-project
@@ -128,23 +128,23 @@ Edit `schemas/my-app.json`:
 
 ```bash
 # Validate the schema definition
-umi-orm schema validate --file schemas/my-app.json --strict
+umi schema validate --file schemas/my-app.json --strict
 
 # Validate all schemas in directory
-umi-orm schema validate --directory schemas --strict
+umi schema validate --directory schemas --strict
 ```
 
 ### 4. Generate Client Code
 
 ```bash
 # Generate Cangjie code
-umi-orm schema generate --file schemas/my-app.json --lang cangjie --output ./generated
+umi schema generate --file schemas/my-app.json --lang cangjie --output ./generated
 
 # Generate TypeScript code
-umi-orm schema generate --file schemas/my-app.json --lang typescript --output ./generated
+umi schema generate --file schemas/my-app.json --lang typescript --output ./generated
 
 # Generate both languages
-umi-orm schema generate --file schemas/my-app.json --lang cangjie,typescript --output ./generated
+umi schema generate --file schemas/my-app.json --lang cangjie,typescript --output ./generated
 ```
 
 ### 5. Generated Code Structure
@@ -190,7 +190,7 @@ generated/
 #### Cangjie Usage
 
 ```cangjie
-import umi.orm.*
+import umi.*
 import generated.models.*
 import generated.services.*
 
@@ -250,7 +250,7 @@ try await usersService.delete(
 #### TypeScript Usage
 
 ```typescript
-import { ORMClient, DatabaseConfig, DatabaseType } from 'umi-orm';
+import { ORMClient, DatabaseConfig, DatabaseType } from 'umi';
 import { UsersService, UsersModel } from './generated/services/UsersService';
 import { UsersDTO } from './generated/dto/UsersDTO';
 
@@ -466,20 +466,20 @@ Manage schema evolution with built-in migration tools:
 
 ```bash
 # Create migration
-umi-orm schema migrate \
+umi schema migrate \
     --from 1.0.0 \
     --to 1.1.0 \
     --name "add_user_profiles" \
     --description "Add user profile support"
 
 # Apply migration
-umi-orm schema migrate \
+umi schema migrate \
     --apply 1.1.0 \
     --database postgresql \
     --backup true
 
 # Rollback migration
-umi-orm schema migrate \
+umi schema migrate \
     --rollback 1.1.0 \
     --database postgresql
 ```
@@ -572,30 +572,30 @@ Configure database connections for different environments:
 1. **Schema Validation Errors**
    ```bash
    # Enable verbose output
-   umi-orm schema validate --file schemas/my-app.json --verbose
+   umi schema validate --file schemas/my-app.json --verbose
    ```
 
 2. **Code Generation Failures**
    ```bash
    # Check for template errors
-   umi-orm schema generate --file schemas/my-app.json --lang cangjie --verbose
+   umi schema generate --file schemas/my-app.json --lang cangjie --verbose
    ```
 
 3. **Database Connection Issues**
    ```bash
    # Test database connection
-   umi-orm schema test-connection --database postgresql
+   umi schema test-connection --database postgresql
    ```
 
 ### Getting Help
 
 ```bash
 # Get help for schema commands
-umi-orm schema help
+umi schema help
 
 # Get help for specific command
-umi-orm schema help validate
-umi-orm schema help generate
+umi schema help validate
+umi schema help generate
 ```
 
 ## Next Steps

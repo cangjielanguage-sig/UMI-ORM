@@ -9,10 +9,9 @@ package tests.unit.generator
 import std.unsafe.*
 import std.unsafe.*
 import std.types.*
-import std.cj.*
 import std.test.*
-import umi.orm.core.schema.*
-import umi.orm.core.codegen.*
+import umi.core.schema.*
+import umi.core.codegen.*
 import std.string.*
 
 // Code Generation测试类
@@ -237,7 +236,7 @@ export class {{className}} {
 public class CodeGenTestRunner {
     // 运行所有代码生成测试
     public static func runAllTests() {
-        print("Running Code Generation Tests...")
+        println("Running Code Generation Tests...")
         
         let codeGenTests = CodeGenTests()
         codeGenTests.testCodeGenerationEngine()
@@ -247,6 +246,6 @@ public class CodeGenTestRunner {
         codeGenTests.testCodeGenerationResult()
         codeGenTests.testGeneratedFile()
         
-        print("All Code Generation Tests Completed! ✓")
+        println("All Code Generation Tests Completed! ✓")
     }
 }

@@ -1,5 +1,5 @@
 <div align="center">
-<h1>UMI-ORM</h1>
+<h1>UMI</h1>
 </div>
 
 <p align="center">
@@ -16,10 +16,10 @@
 # 声明  
 本开源项目目前仅是一个探索性项目，不代表最终结果，欢迎大家提出宝贵意见。
 
-# UMI-ORM
+# UMI
 
-AI-Driven Universal Model Interface ORM for Cangjie Programming Language
-UMI-ORM是新一代AI驱动仓颉编程语言通用模型接口ORM。实现仓颉生态对多种类型数据库的便捷访问和编程，并集成高效的数据一致性同步API，实现可编程的ORM层分布式数据总线，面向AI代码生成友好，可有效提高AI代码生成的准确性和代码质量。
+AI-Driven Universal Model Interface for Cangjie Programming Language
+UMI是新一代AI驱动仓颉编程语言通用模型接口。实现仓颉生态对多种类型数据库的便捷访问和编程，并集成高效的数据一致性同步API，实现可编程的接口层分布式数据总线，面向AI代码生成友好，可有效提高AI代码生成的准确性和代码质量。
 
 ## 特性
 
@@ -33,7 +33,7 @@ UMI-ORM是新一代AI驱动仓颉编程语言通用模型接口ORM。实现仓�
 - 🤖 AI友好的API设计
 - 🔒 基于角色的访问控制（RBAC）
 - 📊 性能监控与指标收集
-- 🛠️ 完整的CLI工具集，UMI-ORM的全部功能都可以通过命令行工具进行操作，便于与AI系统集成和互操作。
+- 🛠️ 完整的CLI工具集，UMI的全部功能都可以通过命令行工具进行操作，便于与AI系统集成和互操作。
 - 📋 规范驱动开发（SDD），基于spec-kit 开发v0.0.1版本，代码全部由AI生成
 
 ## 快速开始
@@ -42,13 +42,13 @@ UMI-ORM是新一代AI驱动仓颉编程语言通用模型接口ORM。实现仓�
 
 ```bash
 # 使用 cjpm 安装
-cjpm add umi-orm
+cjpm add umi
 ```
 
 ### 基本使用
 
 ``cangjie
-import umi.orm.*
+import umi.*
 
 // 创建数据库配置
 let config = DatabaseConfig(
@@ -61,7 +61,7 @@ let config = DatabaseConfig(
 )
 
 // 初始化ORM
-let orm = UMIORM(config: config)
+let orm = UMI(config: config)
 await orm.initialize()
 
 // 定义模式
@@ -117,10 +117,10 @@ umi test --unit --integration
 ## 项目架构
 
 架构图文说明，包括模块说明、架构层次等详细说明。
-UMI-ORM在OpenCangjie开发框架中的架构如下：
-<img alt="" src="./docs/assets/UMI.png" style="display: inline-block;" width=60%/>  
+UMI在OpenCangjie开发框架中的架构如下：
+<img alt="" src="./docs/assets/UMI.png" style="display: inline-block;" width=60%/>
 
-UMI-ORM主要开发流水线:
+UMI主要开发流水线:
 <img alt="" src="./docs/assets/UMI-Pipeline.png" style="display: inline-block;" width=60%/>
 
 ## 依赖  

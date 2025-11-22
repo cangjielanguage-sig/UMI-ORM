@@ -1,10 +1,10 @@
-# Prisma Compatibility in UMI-ORM
+# Prisma Compatibility in UMI
 
-This document outlines how UMI-ORM maintains compatibility with Prisma ORM features, particularly focusing on schema definition and command-line interface compatibility.
+This document outlines how UMI maintains compatibility with Prisma ORM features, particularly focusing on schema definition and command-line interface compatibility.
 
 ## Schema Format Compatibility
 
-UMI-ORM maintains full compatibility with Prisma schema format, allowing developers to use familiar Prisma schema definitions with minimal changes.
+UMI maintains full compatibility with Prisma schema format, allowing developers to use familiar Prisma schema definitions with minimal changes.
 
 ### Supported Prisma Features
 

@@ -5,17 +5,17 @@
  * with a consistent API across all supported database types.
  */
 
-package umi.orm.core.orm
+package umi.core.orm
 
-import std.collections.HashMap
+import std.collection.HashMap
 import std.string.toString
 import std.convert.toInt
 import std.time.DateTime
-import umi.orm.core.DatabaseAdapter
-import umi.orm.core.Result
-import umi.orm.core.database.DatabaseError
-import umi.orm.core.query.QueryTranslator
-import umi.orm.core.schema.SchemaManager
+import umi.core.DatabaseAdapter
+import umi.core.Result
+import umi.core.database.DatabaseError
+import umi.core.query.QueryTranslator
+import umi.core.schema.SchemaManager
 
 /// Unified CRUD Operations Interface
 /// Provides consistent Create, Read, Update, Delete operations across all databases

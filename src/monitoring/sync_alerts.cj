@@ -1,23 +1,23 @@
 /*
- * UMI-ORM - User Story 1 Acceptance Test
+ * UMI - User Story 1 Acceptance Test
  *
  * Acceptance test for: Simple schema → generate code → compile → CRUD operations verify
  * Validating that the schema-to-code-to-operation workflow functions as expected.
  */
 
-package umi.orm.tests.acceptance.us1_schema_codegen
+package umi.tests.acceptance.us1_schema_codegen
 
-import std.collections.{Array, HashMap}
+import std.collection.{Array, HashMap}
 import std.string.{String}
-import std.convert.{Int32, Int64, Double}
+import std.convert.{`Int32`, `Int64`, Double}
 import std.time.{DateTime, Duration}
 import std.unittest.{Test, Before, After}
-import umi.orm.core.{Any, Error, Logger}
-import umi.orm.core.schema.{Schema, EntitySchema, FieldSchema, IndexSchema, ConstraintSchema, RelationshipSchema, FieldSchema, SchemaEnum}
-import umi.orm.core.generator.{CodeGenerator, GeneratedFile, CodeGenerationOptions, CodeLanguage}
-import umi.orm.core.database.{DatabaseConfig}
-import umi.orm.core.orm.{ORMClient}
-import umi.orm.utils.{fs}
+import umi.core.{Any, Error, Logger}
+import umi.core.schema.{Schema, EntitySchema, FieldSchema, IndexSchema, ConstraintSchema, RelationshipSchema, FieldSchema, SchemaEnum}
+import umi.core.generator.{CodeGenerator, GeneratedFile, CodeGenerationOptions, CodeLanguage}
+import umi.core.database.{DatabaseConfig}
+import umi.core.orm.{ORMClient}
+import umi.utils.{fs}
 
 @TestClass
 public class UserStory1AcceptanceTest {

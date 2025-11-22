@@ -1,21 +1,21 @@
 /*
- * UMI-ORM - Quickstart: Schema & Code Generation
+ * UMI - Quickstart: Schema & Code Generation
  *
  * This example demonstrates the basic workflow of defining a schema,
  * generating code from it, and using the generated code for database operations.
  */
 
-package umi.orm.examples.quickstart_schema_codegen
+package umi.examples.quickstart_schema_codegen
 
-import std.collections.*
+import std.collection.*
 import std.string.*
 import std.convert.*
 import std.time.*
-import umi.orm.core.*
-import umi.orm.core.schema.*
-import umi.orm.core.generator.*
-import umi.orm.core.database.*
-import umi.orm.utils.*
+import umi.core.*
+import umi.core.schema.*
+import umi.codegen.*
+import umi.core.database.*
+import umi.utils.*
 
 /// Quickstart example for schema definition and code generation
 public class SchemaCodeGenQuickstart {
@@ -30,7 +30,7 @@ public class SchemaCodeGenQuickstart {
     
     /// Main quickstart method demonstrating the complete workflow
     public func runQuickstart() async throws {
-        self.logger.info("Starting UMI-ORM Schema & Code Generation Quickstart")
+        self.logger.info("Starting UMI Schema & Code Generation Quickstart")
         
         // Step 1: Define a simple schema
         self.logger.info("Step 1: Defining a simple User schema")
@@ -620,8 +620,8 @@ public func runQuickstartExample() async throws {
         let validation = try await quickstart.validateQuickstart()
         
         if validation.isValid {
-            print("✅ UMI-ORM Quickstart completed successfully!")
-            
+            print("✅ UMI Quickstart completed successfully!")
+
             if validation.hasWarnings() {
                 print("⚠️  Warnings: \(validation.getWarningSummary())")
             }

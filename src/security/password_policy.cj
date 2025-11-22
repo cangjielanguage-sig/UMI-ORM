@@ -1,9 +1,9 @@
-package umi.orm.security
+package umi.security
 
 import std.time.DateTime
-import std.collections.Array
+import std.collection.Array
 import std.string.String
-import umi.orm.utils.ValidationResult
+import umi.utils.ValidationResult
 
 /// Password Policy
 /// Defines password strength requirements and validation logic

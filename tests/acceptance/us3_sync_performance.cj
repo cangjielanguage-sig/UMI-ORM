@@ -1,23 +1,23 @@
 /*
- * UMI-ORM - Automated Sync Performance Tests with SLA Validation
+ * UMI - Automated Sync Performance Tests with SLA Validation
  *
  * Acceptance tests for sync performance that validate Service Level Agreements (SLA)
  * ensuring that 95% of sync operations complete within 3 seconds.
  */
 
-package umi.orm.tests.acceptance.us3_sync_performance
+package umi.tests.acceptance.us3_sync_performance
 
-import std.collections.*
+import std.collection.*
 import std.string.*
 import std.convert.*
 import std.time.*
 import std.unittest.*
-import umi.orm.core.*
-import umi.orm.core.database.*
-import umi.orm.core.schema.*
-import umi.orm.core.sync.*
-import umi.orm.core.orm.*
-import umi.orm.utils.*
+import umi.core.*
+import umi.core.database.*
+import umi.core.schema.*
+import umi.core.sync.*
+import umi.core.orm.*
+import umi.utils.*
 
 @TestClass
 public class AutomatedSyncPerformanceAcceptanceTest {

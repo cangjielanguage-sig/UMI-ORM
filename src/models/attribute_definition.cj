@@ -1,3 +1,4 @@
+package umi.models
 // PrismaAttribute model
 // Represents an attribute applied to a field in Prisma schema format
 

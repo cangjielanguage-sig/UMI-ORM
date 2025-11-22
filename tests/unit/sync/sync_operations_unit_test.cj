@@ -1,20 +1,20 @@
 /*
- * UMI-ORM - Sync Operations Unit Tests
+ * UMI - Sync Operations Unit Tests
  *
  * This file contains unit tests for sync operations to validate
  * functionality and performance of the synchronization system.
  */
 
-package umi.orm.tests.unit.sync
+package umi.tests.unit.sync
 
-import std.collections.*
+import std.collection.*
 import std.string.*
 import std.convert.*
 import std.time.*
 import std.unittest.*
-import umi.orm.core.*
-import umi.orm.core.sync.*
-import umi.orm.core.database.*
+import umi.core.*
+import umi.core.sync.*
+import umi.core.database.*
 
 /// Sync Operations Unit Tests
 @TestClass

@@ -1,20 +1,20 @@
 /*
- * UMI-ORM - Sync Configuration Examples
+ * UMI - Sync Configuration Examples
  *
  * This file provides examples of sync configuration for different use cases
  * and database combinations.
  */
 
-package umi.orm.examples.sync_configs
+package umi.examples.sync_configs
 
-import std.collections.*
+import std.collection.*
 import std.string.*
 import std.convert.*
 import std.time.*
-import umi.orm.core.*
-import umi.orm.core.database.*
-import umi.orm.core.sync.*
-import umi.orm.core.schema.*
+import umi.core.*
+import umi.core.database.*
+import umi.core.sync.*
+import umi.core.schema.*
 
 /// Sync Configuration Examples
 public class SyncConfigurationExamples {

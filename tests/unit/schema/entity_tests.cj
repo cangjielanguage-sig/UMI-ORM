@@ -1,20 +1,20 @@
 /*
- * UMI-ORM - Schema Entity Unit Tests
+ * UMI - Schema Entity Unit Tests
  *
  * Unit tests for schema entities to validate the correctness of schema
  * components like entity, table, field, etc.
  */
 
-package umi.orm.tests.unit.schema
+package umi.tests.unit.schema
 
-import std.collections.*
+import std.collection.*
 import std.string.*
 import std.convert.*
 import std.time.*
 import std.unittest.*
-import umi.orm.core.*
-import umi.orm.core.schema.*
-import umi.orm.core.database.*
+import umi.core.*
+import umi.core.schema.*
+import umi.core.database.*
 
 @TestClass
 public class SchemaEntityUnitTests {

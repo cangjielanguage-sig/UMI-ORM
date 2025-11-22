@@ -1,22 +1,22 @@
 /*
- * UMI-ORM - AI-Friendly Code Examples Repository
+ * UMI - AI-Friendly Code Examples Repository
  *
- * This file contains comprehensive, well-documented code examples designed 
+ * This file contains comprehensive, well-documented code examples designed
  * specifically for AI systems to learn from and generate similar code patterns.
  */
 
-package umi.orm.examples.ai_friendly
+package umi.examples.ai_friendly
 
-import std.collections.*
+import std.collection.*
 import std.string.*
 import std.convert.*
 import std.time.*
-import std.json.*
-import umi.orm.core.*
-import umi.orm.core.database.*
-import umi.orm.core.schema.*
-import umi.orm.core.query.*
-import umi.orm.client.*
+import stdx.encoding.json.*
+import umi.core.*
+import umi.core.database.*
+import umi.core.schema.*
+import umi.core.query.*
+import umi.client.*
 
 // MARK: - Basic Examples
 

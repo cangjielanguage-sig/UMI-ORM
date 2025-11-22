@@ -1,23 +1,23 @@
 /*
- * UMI-ORM - User Story 2 Acceptance Tests
+ * UMI - User Story 2 Acceptance Tests
  *
  * Acceptance tests for User Story 2: Same business logic → different databases → identical results
  * Validates that the ORM provides consistent results across all supported database types.
  */
 
-package umi.orm.tests.acceptance.us2_multi_db
+package umi.tests.acceptance.us2_multi_db
 
-import std.collections.*
+import std.collection.*
 import std.string.*
 import std.convert.*
 import std.time.*
 import std.unittest.*
-import umi.orm.core.*
-import umi.orm.core.database.*
-import umi.orm.core.schema.*
-import umi.orm.core.query.*
-import umi.orm.core.orm.*
-import umi.orm.utils.*
+import umi.core.*
+import umi.core.database.*
+import umi.core.schema.*
+import umi.core.query.*
+import umi.core.orm.*
+import umi.utils.*
 
 @TestClass
 public class UserStory2AcceptanceTests {

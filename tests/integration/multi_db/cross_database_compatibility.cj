@@ -1,24 +1,24 @@
 /*
- * UMI-ORM - Cross-Database Compatibility Integration Tests
+ * UMI - Cross-Database Compatibility Integration Tests
  *
  * Integration tests that verify the ORM works consistently across
  * different database types, ensuring the same business logic produces
  * identical results on different databases.
  */
 
-package umi.orm.tests.integration.multi_db
+package umi.tests.integration.multi_db
 
-import std.collections.*
+import std.collection.*
 import std.string.*
 import std.convert.*
 import std.time.*
 import std.unittest.*
-import umi.orm.core.*
-import umi.orm.core.database.*
-import umi.orm.core.schema.*
-import umi.orm.core.query.*
-import umi.orm.core.orm.*
-import umi.orm.utils.*
+import umi.core.*
+import umi.core.database.*
+import umi.core.schema.*
+import umi.core.query.*
+import umi.core.orm.*
+import umi.utils.*
 
 @TestClass
 public class CrossDatabaseCompatibilityIntegrationTests {

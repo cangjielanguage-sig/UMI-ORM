@@ -1,20 +1,19 @@
 /*
- * UMI-ORM CLI Configuration Commands
+ * UMI CLI Configuration Commands
  *
  * Command-line interface for configuration management.
  * Provides tools to view, modify, and validate configuration settings.
  */
 
-package umi.orm.cli
+package umi.cli
 
 import std.unsafe.*
 import std.types.*
-import std.cj.*
-import umi.orm.*
-import umi.orm.core.*
-import umi.orm.core.schema.*
-import umi.orm.core.database.*
-import umi.orm.utils.*
+import umi.*
+import umi.core.*
+import umi.core.schema.*
+import umi.core.database.*
+import umi.utils.*
 import std.string.*
 import std.io.*
 import std.fs.*
@@ -145,7 +144,7 @@ public class ConfigCommands {
         // Save updated configuration
         try await saveConfig(config: config, configFile: configFile)
 
-        print("✓ Configuration updated: \(key!) = \(value!) in \(configFile)")
+        println("✓ Configuration updated: \(key!) = \(value!) in \(configFile)")
     }
 
     // Handle list command (list configuration keys)
@@ -176,14 +175,14 @@ public class ConfigCommands {
         match format {
             case "json" => {
                 let jsonKeys = createJsonFromKeys(keys: keys)
-                print(jsonKeys)
+                println(jsonKeys)
             }
             case "tree" => {
                 printConfigTree(keys: keys)
             }
             case _ => {
                 for key in keys {
-                    print(key)
+                    println(key)
                 }
             }
         }
@@ -250,15 +249,15 @@ public class ConfigCommands {
         let validationResult = validateConfig(config: config)
 
         if validationResult.isValid {
-            print("✓ Configuration is valid")
+            println("✓ Configuration is valid")
         } else {
-            print("✗ Configuration validation failed")
+            println("✗ Configuration validation failed")
             for error in validationResult.errors {
-                print("  Error: \(error)")
+                println("  Error: \(error)")
             }
             if showWarnings {
                 for warning in validationResult.warnings {
-                    print("  Warning: \(warning)")
+                    println("  Warning: \(warning)")
                 }
             }
         }
@@ -295,7 +294,7 @@ public class ConfigCommands {
         let exportedConfig = formatConfigForExport(config: config, includeSensitive: includeSensitive, format: format)
         
         try await fs.writeFile(path: outputFile, content: exportedConfig)
-        print("✓ Configuration exported to: \(outputFile)")
+        println("✓ Configuration exported to: \(outputFile)")
     }
 
     // Handle import command (import configuration)
@@ -341,7 +340,7 @@ public class ConfigCommands {
             try await saveConfig(config: importedConfig, configFile: configFile)
         }
 
-        print("✓ Configuration imported from: \(inputFile!) to: \(configFile)")
+        println("✓ Configuration imported from: \(inputFile!) to: \(configFile)")
     }
 
     // Handle reset command (reset to default configuration)
@@ -364,14 +363,14 @@ public class ConfigCommands {
         }
 
         if !confirm {
-            print("⚠️  This will reset all configuration to default values.")
-            print("Use --confirm flag to proceed.")
+            println("⚠️  This will reset all configuration to default values.")
+            println("Use --confirm flag to proceed.")
             return
         }
 
         let defaultConfig = createDefaultConfig()
         try await saveConfig(config: defaultConfig, configFile: configFile)
-        print("✓ Configuration reset to defaults: \(configFile)")
+        println("✓ Configuration reset to defaults: \(configFile)")
     }
 
     // Handle diff command (compare configurations)
@@ -415,7 +414,7 @@ public class ConfigCommands {
         match format {
             case "json" => {
                 let diffJson = formatDiffAsJson(diff: diff)
-                print(diffJson)
+                println(diffJson)
             }
             case _ => {
                 printDiff(diff: diff)
@@ -449,7 +448,7 @@ public class ConfigCommands {
             case "list" => {
                 let templates = try await listConfigTemplates()
                 for template in templates {
-                    print(template)
+                    println(template)
                 }
             }
             case "show" => {
@@ -457,24 +456,24 @@ public class ConfigCommands {
                     throw ConfigCLIError.missingArgument(argument: "template name")
                 }
                 let templateContent = try await getConfigTemplate(name: templateName!)
-                print(templateContent)
+                println(templateContent)
             }
             case "create" => {
                 if templateName == null {
                     throw ConfigCLIError.missingArgument(argument: "template name")
                 }
                 // In a real implementation, create a new template
-                print("Creating template: \(templateName!)")
+                println("Creating template: \(templateName!)")
             }
             case "delete" => {
                 if templateName == null {
                     throw ConfigCLIError.missingArgument(argument: "template name")
                 }
                 // In a real implementation, delete the template
-                print("Deleting template: \(templateName!)")
+                println("Deleting template: \(templateName!)")
             }
             case _ => {
-                print("Unknown template action: \(action)")
+                println("Unknown template action: \(action)")
             }
         }
     }
@@ -508,13 +507,13 @@ public class ConfigCommands {
         let config = try loadConfigFromFile(configPath: configFile)
 
         if dryRun {
-            print("Dry run - would apply configuration for environment: \(environment)")
-            print("Configuration file: \(configFile)")
+            println("Dry run - would apply configuration for environment: \(environment)")
+            println("Configuration file: \(configFile)")
         } else {
             // In a real implementation, apply the configuration to the environment
             // This might involve updating environment variables, restarting services, etc.
-            print("✓ Configuration applied for environment: \(environment)")
-            print("Configuration file: \(configFile)")
+            println("✓ Configuration applied for environment: \(environment)")
+            println("Configuration file: \(configFile)")
         }
     }
 
@@ -539,7 +538,7 @@ public class ConfigCommands {
     // Update configuration value by path
     private func updateConfigValue(config: inout Config, keyPath: String, value: String) throws {
         // Simplified implementation - in a real system you'd navigate the object structure to update the specific value
-        print("Updating config at path \(keyPath) with value \(value)")
+        println("Updating config at path \(keyPath) with value \(value)")
     }
 
     // Get all configuration keys
@@ -570,11 +569,11 @@ public class ConfigCommands {
         match format {
             case "json" => {
                 let jsonString = formatConfigAsJson(config: config)
-                print(jsonString)
+                println(jsonString)
             }
             case "env" => {
                 let envString = formatConfigAsEnv(config: config)
-                print(envString)
+                println(envString)
             }
             case _ => {
                 printConfigAsText(config: config)
@@ -586,29 +585,29 @@ public class ConfigCommands {
     private func printValue(value: Any, format: String, key: String) {
         match format {
             case "json" => {
-                print("{\"\(key)\": \(String(describing: value))}")
+                println("{\"\(key)\": \(String(describing: value))}")
             }
             case "env" => {
-                print("\(key.uppercased().replace(".", "_"))=\(value)")
+                println("\(key.uppercased().replace(".", "_"))=\(value)")
             }
             case _ => {
-                print("\(key) = \(value)")
+                println("\(key) = \(value)")
             }
         }
     }
 
     // Print configuration as text
     private func printConfigAsText(config: Config) {
-        print("Database Configuration:")
-        print("  Type: \(config.database.type.rawValue)")
-        print("  Host: \(config.database.host)")
-        print("  Port: \(config.database.port)")
-        print("  Database: \(config.database.database)")
-        print("  Pool Size: \(config.database.poolSize)")
+        println("Database Configuration:")
+        println("  Type: \(config.database.type.rawValue)")
+        println("  Host: \(config.database.host)")
+        println("  Port: \(config.database.port)")
+        println("  Database: \(config.database.database)")
+        println("  Pool Size: \(config.database.poolSize)")
         
-        print("\nOptions:")
+        println("\nOptions:")
         for (key, value) in config.database.options {
-            print("  \(key): \(value)")
+            println("  \(key): \(value)")
         }
     }
 
@@ -664,7 +663,7 @@ public class ConfigCommands {
 
     // Print configuration tree
     private func printConfigTree(keys: Array<String>) {
-        print("Configuration Tree:")
+        println("Configuration Tree:")
         
         // Group keys by their first part
         var grouped: Dictionary<String, Array<String>> = [:]
@@ -680,10 +679,10 @@ public class ConfigCommands {
         }
         
         for (group, groupKeys) in grouped {
-            print("├── \(group)")
+            println("├── \(group)")
             for groupKey in groupKeys {
                 let subParts = groupKey.dropFirst(group.length + 1)
-                print("│   └── \(subParts)")
+                println("│   └── \(subParts)")
             }
         }
     }
@@ -749,7 +748,7 @@ public class ConfigCommands {
                 type: DatabaseType.PostgreSQL,
                 host: "localhost",
                 port: 5432,
-                database: "umi.orm",
+                database: "umi",
                 username: "umi_user",
                 password: "",
                 options: [:],
@@ -815,26 +814,26 @@ public class ConfigCommands {
 
     // Print diff
     private func printDiff(diff: ConfigDiff) {
-        print("Configuration Differences:")
+        println("Configuration Differences:")
         
         if !diff.added.isEmpty {
-            print("Added:")
+            println("Added:")
             for item in diff.added {
-                print("  + \(item)")
+                println("  + \(item)")
             }
         }
         
         if !diff.removed.isEmpty {
-            print("Removed:")
+            println("Removed:")
             for item in diff.removed {
-                print("  - \(item)")
+                println("  - \(item)")
             }
         }
         
         if !diff.modified.isEmpty {
-            print("Modified:")
+            println("Modified:")
             for item in diff.modified {
-                print("  ~ \(item)")
+                println("  ~ \(item)")
             }
         }
     }
@@ -875,42 +874,42 @@ public class ConfigCommands {
 
     // Show usage information
     private func showUsage() {
-        print("UMI-ORM Config CLI v1.0.0")
-        print("")
-        print("Usage: umi-orm config <command> [options]")
-        print("")
-        print("Commands:")
-        print("  get                 Get configuration value(s)")
-        print("  set                 Set configuration value")
-        print("  list, ls            List configuration keys")
-        print("  show                Show configuration details")
-        print("  validate            Validate configuration")
-        print("  export              Export configuration")
-        print("  import              Import configuration")
-        print("  reset               Reset to default configuration")
-        print("  diff                Compare two configurations")
-        print("  templates           Manage configuration templates")
-        print("  apply               Apply configuration to environment")
-        print("  help                Show this help message")
-        print("")
-        print("Use 'umi-orm config help <command>' for command-specific help")
+        println("UMI Config CLI v1.0.0")
+        println("")
+        println("Usage: umi config <command> [options]")
+        println("")
+        println("Commands:")
+        println("  get                 Get configuration value(s)")
+        println("  set                 Set configuration value")
+        println("  list, ls            List configuration keys")
+        println("  show                Show configuration details")
+        println("  validate            Validate configuration")
+        println("  export              Export configuration")
+        println("  import              Import configuration")
+        println("  reset               Reset to default configuration")
+        println("  diff                Compare two configurations")
+        println("  templates           Manage configuration templates")
+        println("  apply               Apply configuration to environment")
+        println("  help                Show this help message")
+        println("")
+        println("Use 'umi config help <command>' for command-specific help")
     }
 
     // Show help information
     private func showHelp() {
-        print("UMI-ORM Config CLI Help")
-        print("")
-        print("Manage UMI-ORM configuration settings through command-line interface.")
-        print("")
-        print("Examples:")
-        print("  umi-orm config get --key database.host")
-        print("  umi-orm config set --key database.poolSize --value 20")
-        print("  umi-orm config list --filter database")
-        print("  umi-orm config validate")
-        print("  umi-orm config export --output production-config.json")
-        print("  umi-orm config import --input staging-config.json")
-        print("  umi-orm config diff --config1 dev.json --config2 prod.json")
-        print("  umi-orm config show --format json")
+        println("UMI Config CLI Help")
+        println("")
+        println("Manage UMI configuration settings through command-line interface.")
+        println("")
+        println("Examples:")
+        println("  umi config get --key database.host")
+        println("  umi config set --key database.poolSize --value 20")
+        println("  umi config list --filter database")
+        println("  umi config validate")
+        println("  umi config export --output production-config.json")
+        println("  umi config import --input staging-config.json")
+        println("  umi config diff --config1 dev.json --config2 prod.json")
+        println("  umi config show --format json")
     }
 }
 

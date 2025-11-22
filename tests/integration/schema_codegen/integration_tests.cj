@@ -1,6 +1,6 @@
 /*
- * UMI-ORM Integration Tests for Schema & Code Generation Workflow
- * 
+ * UMI Integration Tests for Schema & Code Generation Workflow
+ *
  * End-to-end tests for the complete workflow from schema definition
  * to code generation and basic CRUD operations.
  */
@@ -10,12 +10,11 @@ package tests.integration.schema_codegen
 import std.unsafe.*
 import std.unsafe.*
 import std.types.*
-import std.cj.*
 import std.test.*
-import umi.orm.core.schema.*
-import umi.orm.core.codegen.*
-import umi.orm.client.*
-import umi.orm.utils.*
+import umi.core.schema.*
+import umi.codegen.*
+import umi.client.*
+import umi.utils.*
 import std.string.*
 import std.fs.*
 import std.io.*
@@ -27,7 +26,7 @@ public class SchemaCodegenIntegrationTests {
     
     // 主入口
     public static func runAllTests() {
-        print("Running Schema & Code Generation Integration Tests...")
+        println("Running Schema & Code Generation Integration Tests...")
         
         try {
             // 清理测试环境
@@ -40,10 +39,10 @@ public class SchemaCodegenIntegrationTests {
             testGeneratedCodeCompiles()
             testGeneratedCodeFunctionality()
             
-            print("✓ All Schema & Code Generation Integration Tests Passed!")
+            println("✓ All Schema & Code Generation Integration Tests Passed!")
             
         } catch error {
-            print("✗ Integration test failed: \(error)")
+            println("✗ Integration test failed: \(error)")
         } finally {
             // 清理测试环境
             try cleanupTestEnvironment()
@@ -74,7 +73,7 @@ public class SchemaCodegenIntegrationTests {
     // 测试完整工作流
     @Test
     public static func testCompleteWorkflow() {
-        print("Testing complete schema definition to code generation workflow...")
+        println("Testing complete schema definition to code generation workflow...")
         
         // 1. 创建模式文件
         let schema = createTestSchema()
@@ -102,13 +101,13 @@ public class SchemaCodegenIntegrationTests {
             try await fs.writeFile(path: outputPath, content: generatedFile.content)
         }
         
-        print("✓ Complete workflow test passed")
+        println("✓ Complete workflow test passed")
     }
     
     // 测试模式验证
     @Test
     public static func testSchemaValidation() {
-        print("Testing schema validation...")
+        println("Testing schema validation...")
         
         // 创建有效的模式
         let validSchema = createValidTestSchema()
@@ -128,7 +127,7 @@ public class SchemaCodegenIntegrationTests {
     // 测试代码生成
     @Test
     public static func testCodeGeneration() {
-        print("Testing code generation...")
+        println("Testing code generation...")
         
         // 创建测试模式
         let schema = createTestSchema()
@@ -151,7 +150,7 @@ public class SchemaCodegenIntegrationTests {
     // 测试生成的代码编译
     @Test
     public static func testGeneratedCodeCompiles() {
-        print("Testing generated code compilation...")
+        println("Testing generated code compilation...")
         
         // 生成测试代码
         let schema = createTestSchema()
@@ -174,7 +173,7 @@ public class SchemaCodegenIntegrationTests {
     // 测试生成的代码功能
     @Test
     public static func testGeneratedCodeFunctionality() {
-        print("Testing generated code functionality...")
+        println("Testing generated code functionality...")
         
         // 创建测试模式
         let schema = createTestSchema()
@@ -207,7 +206,7 @@ public class SchemaCodegenIntegrationTests {
             }
         }
         
-        print("✓ Generated code functionality test passed")
+        println("✓ Generated code functionality test passed")
     }
     
     // 创建测试模式
@@ -441,8 +440,8 @@ public class SchemaCodegenIntegrationTests {
 public class IntegrationTestRunner {
     // 主入口
     public static func run() {
-        print("Starting UMI-ORM Schema & Code Generation Integration Tests")
-        print("=" * 50)
+        println("Starting UMI Schema & Code Generation Integration Tests")
+        println("=" * 50)
         
         try {
             // 设置测试环境
@@ -451,11 +450,11 @@ public class IntegrationTestRunner {
             // 运行集成测试
             SchemaCodegenIntegrationTests.runAllTests()
             
-            print("=" * 50)
-            print("✓ All Integration Tests Passed Successfully!")
+            println("=" * 50)
+            println("✓ All Integration Tests Passed Successfully!")
             
         } catch error {
-            print("✗ Integration Tests Failed: \(error)")
+            println("✗ Integration Tests Failed: \(error)")
         } finally {
             // 清理测试环境
             cleanupTestEnvironment()

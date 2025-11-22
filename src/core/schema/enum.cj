@@ -1,10 +1,10 @@
-package umi.orm.core.schema
+package umi.core.schema
 
-import umi.orm.core.SchemaValidationError
-import umi.orm.utils.Array
+import umi.core.SchemaValidationError
+import umi.utils.Array
 import std.time
-import std.collections.Dictionary
-import std.collections.Array
+import std.collection.Dictionary
+import std.collection.Array
 
 /// Enum Entity
 /// Represents a database enum definition

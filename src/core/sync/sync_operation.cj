@@ -5,13 +5,13 @@
  * a data synchronization operation with id, type, source, target, and status.
  */
 
-package umi.orm.core.sync
+package umi.core.sync
 
-import std.collections.{Array, HashMap}
+import std.collection.{Array, HashMap}
 import std.string.{String}
 import std.convert.{Int32, Int64, Double}
 import std.time.{DateTime, Duration}
-import umi.orm.core.{Any, Error, Logger}
+import umi.core.{Any, Error, Logger}
 
 /// Sync Operation Type
 /// Defines the type of synchronization to perform

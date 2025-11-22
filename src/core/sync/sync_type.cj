@@ -5,9 +5,9 @@
  * types of synchronization operations: FullSync, IncrementalSync, RealTimeSync.
  */
 
-package umi.orm.core.sync
+package umi.core.sync
 
-import std.collections.{Array}
+import std.collection.{Array}
 import std.string.{String}
 import std.convert.{Int64}
 import std.time.{Duration}

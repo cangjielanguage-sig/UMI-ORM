@@ -5,20 +5,17 @@
  * and provide insights for improving the AI-friendliness of the API.
  */
 
-package umi.orm.api.analytics
+package umi.api.analytics
 
-import std.collections.HashMap
-import std.collections.Array
-import std.string.String
-import std.convert.Int64
-import std.convert.Double
+import std.collection.HashMap
+import std.collection.Array
 import std.time.DateTime
 import std.time.Duration
-import umi.orm.core.HttpMethod
-import umi.orm.core.Logger
-import umi.orm.core.LogLevel
-import umi.orm.core.database.DatabaseAdapter
-import umi.orm.utils.ConfigManager
+import umi.core.HttpMethod
+import umi.core.Logger
+import umi.core.LogLevel
+import umi.core.database.DatabaseAdapter
+import umi.utils.ConfigManager
 
 /// API Usage Event
 public class ApiUsageEvent {

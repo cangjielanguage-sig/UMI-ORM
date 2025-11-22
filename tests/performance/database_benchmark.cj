@@ -1,22 +1,22 @@
 /*
- * UMI-ORM - Database Performance Benchmarks
+ * UMI - Database Performance Benchmarks
  *
- * Performance benchmarks for validating database operations across 
+ * Performance benchmarks for validating database operations across
  * different database types to ensure consistent performance characteristics.
  */
 
-package umi.orm.tests.performance
+package umi.tests.performance
 
-import std.collections.*
+import std.collection.*
 import std.string.*
 import std.convert.*
 import std.time.*
 import std.unittest.*
-import umi.orm.core.*
-import umi.orm.core.database.*
-import umi.orm.core.schema.*
-import umi.orm.core.orm.*
-import umi.orm.utils.*
+import umi.core.*
+import umi.core.database.*
+import umi.core.schema.*
+import umi.core.orm.*
+import umi.utils.*
 
 /// Performance Benchmark Result
 public class BenchmarkResult {

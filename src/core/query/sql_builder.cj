@@ -5,16 +5,16 @@
  * sql_builder dependency to construct SQL queries for relational databases.
  */
 
-package umi.orm.core.query
+package umi.core.query
 
-import std.collections.HashMap
+import std.collection.HashMap
 import std.string.toString
 import std.convert.toInt
 import std.time.DateTime
-import umi.orm.core.DatabaseAdapter
-import umi.orm.core.QueryResult
-import umi.orm.core.database.DatabaseError
-import umi.orm.core.schema.Schema
+import umi.core.DatabaseAdapter
+import umi.core.QueryResult
+import umi.core.database.DatabaseError
+import umi.core.schema.Schema
 import sql_builder.SelectQueryBuilder
 import sql_builder.InsertQueryBuilder
 import sql_builder.UpdateQueryBuilder

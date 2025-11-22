@@ -1,24 +1,23 @@
 /*
- * UMI-ORM Code Generation Engine
- * 
+ * UMI Code Generation Engine
+ *
  * Template system for generating type-safe client code from database schemas.
  * Supports multiple target languages with customizable templates and plugins.
  */
 
-package umi.orm.codegen
+package umi.core.codegen
 
-import std.unsafe.Pointer
-import std.unsafe.Size
+import std.`unsafe`.Pointer
+import std.`unsafe`.Size
 import std.types.Any
-import std.cj.toString
-import umi.orm.core.schema.Schema
-import umi.orm.core.schema.Table
-import umi.orm.core.schema.Field
-import umi.orm.core.schema.FieldType
-import umi.orm.core.schema.Constraint
-import umi.orm.core.schema.ConstraintType
-import umi.orm.core.schema.Relationship
-import umi.orm.core.schema.RelationshipType
+import umi.core.schema.Schema
+import umi.core.schema.Table
+import umi.core.schema.Field
+import umi.core.schema.FieldType
+import umi.core.schema.Constraint
+import umi.core.schema.ConstraintType
+import umi.core.schema.Relationship
+import umi.core.schema.RelationshipType
 import std.string.String
 import std.string.toString
 

@@ -1,22 +1,22 @@
 /*
- * UMI-ORM - Schema to Code Generation Integration Tests
+ * UMI - Schema to Code Generation Integration Tests
  *
  * Integration tests for the end-to-end schema to code workflow,
  * validating that schema definitions properly generate functional code.
  */
 
-package umi.orm.tests.integration.schema_codegen
+package umi.tests.integration.schema_codegen
 
-import std.collections.*
+import std.collection.*
 import std.string.*
 import std.convert.*
 import std.time.*
 import std.unittest.*
-import umi.orm.core.*
-import umi.orm.core.schema.*
-import umi.orm.core.generator.*
-import umi.orm.core.database.*
-import umi.orm.utils.*
+import umi.core.*
+import umi.core.schema.*
+import umi.core.generator.*
+import umi.core.database.*
+import umi.utils.*
 
 @TestClass
 public class SchemaToCodeIntegrationTest {

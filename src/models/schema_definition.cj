@@ -1,3 +1,4 @@
+package umi.models
 // PrismaCompatibleSchemaDefinition model
 // Represents a Prisma-compatible schema definition with annotations
 import datetime.DateTime

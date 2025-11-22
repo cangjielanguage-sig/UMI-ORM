@@ -1,3 +1,8 @@
+// Database Adapter Utility
+// Implements database connection and query execution adapters
+
+package umi.lib
+
 // Database Adapter Base
 // Abstract base class for database adapters with common functionality
 

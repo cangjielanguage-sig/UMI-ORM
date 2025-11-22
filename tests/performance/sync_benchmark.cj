@@ -1,23 +1,23 @@
 /*
- * UMI-ORM - Sync Performance Benchmark Implementation
+ * UMI - Sync Performance Benchmark Implementation
  *
- * Performance benchmarks for sync operations to validate that 95% of syncs 
+ * Performance benchmarks for sync operations to validate that 95% of syncs
  * complete within 3 seconds as specified in the requirements.
  */
 
-package umi.orm.tests.performance
+package umi.tests.performance
 
-import std.collections.*
+import std.collection.*
 import std.string.*
 import std.convert.*
 import std.time.*
 import std.unittest.*
-import umi.orm.core.*
-import umi.orm.core.database.*
-import umi.orm.core.schema.*
-import umi.orm.core.sync.*
-import umi.orm.core.sync.engine.*
-import umi.orm.utils.*
+import umi.core.*
+import umi.core.database.*
+import umi.core.schema.*
+import umi.core.sync.*
+import umi.core.sync.engine.*
+import umi.utils.*
 
 /// Sync Performance Benchmark
 @TestClass

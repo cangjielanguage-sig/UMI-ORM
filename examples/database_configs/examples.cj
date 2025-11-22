@@ -1,19 +1,19 @@
 /*
- * UMI-ORM - Database Configuration Examples
+ * UMI - Database Configuration Examples
  *
- * Examples demonstrating how to configure different database types for UMI-ORM
+ * Examples demonstrating how to configure different database types for UMI
  */
 
-package umi.orm.examples.database_configs
+package umi.examples.database_configs
 
-import std.collections.*
+import std.collection.*
 import std.string.*
 import std.convert.*
-import umi.orm.core.database.*
-import umi.orm.core.schema.*
+import umi.core.database.*
+import umi.core.schema.*
 
 /// Database Configuration Examples
-/// Shows how to configure UMI-ORM for different database systems
+/// Shows how to configure UMI for different database systems
 public class DatabaseConfigExamples {
     /// MySQL Configuration Example
     public static func getMySQLConfig() -> DatabaseConfig {

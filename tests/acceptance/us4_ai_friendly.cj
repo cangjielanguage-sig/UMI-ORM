@@ -1,23 +1,23 @@
 /*
- * UMI-ORM - Acceptance Test: AI Code Generation Quality Improvement
+ * UMI - Acceptance Test: AI Code Generation Quality Improvement
  *
  * This test validates that AI code generation achieves 40% accuracy improvement
  * as specified in the requirements.
  */
 
-package umi.orm.tests.acceptance.us4_ai_friendly
+package umi.tests.acceptance.us4_ai_friendly
 
-import std.collections.*
+import std.collection.*
 import std.string.*
 import std.convert.*
 import std.time.*
 import std.unittest.*
-import umi.orm.core.*
-import umi.orm.core.database.*
-import umi.orm.core.schema.*
-import umi.orm.api.*
-import umi.orm.api.analytics.*
-import umi.orm.api.doc_generator.*
+import umi.core.*
+import umi.core.database.*
+import umi.core.schema.*
+import umi.api.*
+import umi.api.analytics.*
+import umi.api.doc_generator.*
 
 /// AI Code Generation Quality Metrics
 public class AICodeGenQualityMetrics {
