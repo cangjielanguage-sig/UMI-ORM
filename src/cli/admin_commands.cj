@@ -7,7 +7,6 @@
 
 package umi.cli
 
-import std.`unsafe`.Pointer
 import std.core.Array
 import umi.client.ORMClient
 import umi.core.schema.Schema

@@ -7,7 +7,6 @@
 
 package umi.schema
 
-import std.`unsafe`
 import std.types
 import umi.UMIError
 import umi.core.Schema

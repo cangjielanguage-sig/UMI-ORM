@@ -7,7 +7,6 @@
 
 package umi.core.codegen
 
-import std.`unsafe`.{Pointer, Size}
 import std.core.{Any, String}
 import umi.core.schema.Schema
 import umi.core.schema.Table

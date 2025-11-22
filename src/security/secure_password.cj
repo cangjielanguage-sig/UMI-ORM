@@ -1,7 +1,7 @@
 package umi.security
 
 import std.crypto.Sha256
-import std.base64.Base64
+import stdx.encoding.base64.{toBase64String, fromBase64String}
 import std.time.DateTime
 import std.collection.Array
 import std.convert.UInt8
@@ -33,12 +33,12 @@ public class SecurePassword {
     
     /// Get the hash as a base64 string
     public func getHashString(): String {
-        return Base64.encode(self.hash)
+        return toBase64String(self.hash)
     }
-    
+
     /// Get the salt as a base64 string
     public func getSaltString(): String {
-        return Base64.encode(self.salt)
+        return toBase64String(self.salt)
     }
     
     /// Get the hash bytes

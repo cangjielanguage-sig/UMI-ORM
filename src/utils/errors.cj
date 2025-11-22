@@ -1,6 +1,5 @@
 package umi.utils
 
-import std.`unsafe`.Pointer
 import std.time.DateTime
 import std.collection.Array
 import std.collection.Dictionary

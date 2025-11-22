@@ -7,7 +7,6 @@
 
 package umi.core.codegen.generators
 
-import std.`unsafe`.{Pointer, Size}
 import std.core.{Any, String}
 import umi.core.schema.Schema
 import umi.core.schema.Table
@@ -387,7 +386,6 @@ package {{schemaName}}.models
 
 import umi.*
 import umi.annotations.*
-import std.`unsafe`.*
 import std.core.*
 import std.convert
 
@@ -457,7 +455,6 @@ package {{schemaName}}.services
 import umi.*
 import umi.repositories.*
 import {{schemaName}}.models.*
-import std.`unsafe`.*
 import std.core.*
 
 public class {{className}} {
@@ -540,7 +537,6 @@ public class {{className}} {
 package {{schemaName}}.dto
 
 import {{schemaName}}.models.*
-import std.`unsafe`.*
 import std.core.*
 
 public class {{className}} {

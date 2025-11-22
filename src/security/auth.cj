@@ -12,7 +12,7 @@ import std.core.String
 import std.convert
 import std.time.{DateTime, Duration}
 import std.crypto.{Sha256, HmacSha256}
-import std.base64
+import stdx.encoding.base64.{toBase64String, fromBase64String}
 import umi.core.Logger
 import umi.core.Error
 import umi.core.database.UserDao
@@ -683,13 +683,13 @@ public class JwtTokenManager {
     /// Decode base64 encoded string
     private func base64Decode(encoded: String) -> String {
         // Implement base64 decoding
-        let decoded = Base64.decode(encoded: encoded.replace("-", "+").replace("_", "/"))
+        let decoded = fromBase64String(encoded.replace("-", "+").replace("_", "/"))
         return String(decoding: decoded, as: UTF8.self)
     }
-    
+
     /// Encode string to base64
     private func base64Encode(str: String) -> String {
-        let encoded = Base64.encode(data: str.bytes)
+        let encoded = toBase64String(str.bytes)
         return encoded.replace("+", "-").replace("/", "_").replace("=", "")  // URL-safe encoding
     }
     

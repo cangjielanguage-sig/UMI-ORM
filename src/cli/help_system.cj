@@ -7,7 +7,6 @@
 
 package umi.cli
 
-import std.`unsafe`.*
 import std.core.*
 import umi.*
 import umi.core.*

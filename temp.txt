@@ -26,3 +26,5 @@ cjlint -f ./src/core/api -o ./report/lint_report_core_api.json -r json
 │   的阅读cangjie_runtime仓颉标准库目录文档和程序以及cangjie_stdx仓颉拓展库文档和程序，总结文档列出其中包含的所有库和方法，将src目录、examples目录、tests          │
 │   目录中的每一个程序文件都加入任务列表，全面细致的复核每一个程序文件的每一条import                                                                               │
 │   语句是否真实存在于仓颉标准库和仓颉拓展库，根据复核的情况再次重构程序确保所有的import都真实有效，所有。
+
+项目中多处使用了import std.base64，但 import std.base64不在仓颉标准库中，参考仓颉标准库和拓展库相关文档和代码采用替代方案重构程序，确保程序逻辑正确。

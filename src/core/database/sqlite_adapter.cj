@@ -18,7 +18,7 @@ import std.regex.Regex
 import std.net.Uri
 import std.io.File
 import std.crypto.Hash
-import std.base64.encode
+import stdx.encoding.base64.toBase64String
 
 /**
  * SQLite-specific adapter implementation

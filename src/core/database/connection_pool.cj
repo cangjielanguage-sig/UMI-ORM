@@ -14,7 +14,7 @@ import std.collection.LinkedList
 import std.collection.HashSet
 import std.sync.Mutex
 import std.sync.ConditionVariable
-import std.`thread`.Random
+import std.random.Random
 
 /// Connection Pool Interface and Base Implementation
 /// Manages database connections efficiently with thread safety
@@ -400,7 +400,7 @@ public class ConnectionPool {
     }
     
     private func generateConnectionId(): String {
-        return "conn-${DateTime.now().toUnixTime()}-${Random.nextInt(upperBound: 9999)}"
+        return "conn-${DateTime.now().toUnixTime()}-${Int.random(in: 0...9999)}"
     }
     
     private func validateOnReturn(): Bool {

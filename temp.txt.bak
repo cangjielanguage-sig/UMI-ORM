@@ -1,0 +1,30 @@
+# 创建专注于代码质量、测试标准等核心原则的宪法
+/speckit.constitution "制定以代码质量、测试标准、用户体验一致性及性能要求为核心的准则。包含治理机制，明确这些准则如何指导技术决策与实施选择。文档使用中文。"
+/speckit.specify "UMI-ORM是新一代AI驱动仓颉编程语言通用模型接口ORM。实现仓颉生态对多种类型数据库的便捷访问和编程，并集成高效的数据一致性同步API，实现可编程的ORM层分布式数据总线，面向AI代码生成友好，可有效提高AI代码生成的准确性和代码质量。"
+/speckit.plan "全部采用仓颉编程语言实现，不依赖其他编程语言，可以从仓颉第三方库中选择仓颉生态已有的第三方作为前置依赖，仓颉官方第三方库git地址https://gitcode.com/org/Cangjie-TPC/repos"
+QWEN_API_KEY=
+
+/speckit.specify "完善当前项目umi-orm库的模式定义功能。1.实现兼容prisma                                                                                        │
+│   orm库的模式定义文件格式，参考docs/uctoo/schema.prisma文件，即可以使用注解方式定义模式文件。每一个模式文件对应一个数据库 2.添加umi-orm                          │
+│   pull命令行工具，实现与prisma orm库中npx prisma db                                                                                                              │
+│   pull相同的功能，即读取数据库的结构信息，通过数据库结构信息生成umi-orm的模式定义文件，命令行参数设计与npx prisma db pull参数兼容一致。3.添加umi-orm             │
+│   push命令行工具，实现与prisma orm库中npx prisma db push相同的功能，即从umi-orm的模式定义文件，推送修改数据库结构。命令行参数设计与npx prisma db                 │
+│   push参数兼容一致"
+
+/speckit.specify "对UMI-ORM库所有代码进行遵循仓颉编程语言规范的检查和修复。已经人工运行cjlint命令，对应的报告输出在report目录，report\lint_report_api.json文件对应src\api目录的报告，report\lint_report_cli.json 文件对应src\cli目录的报告，以此规律对UMI-ORM库所有代码完成了静态分析输出报告。请根据报告逐个目录优化完善UMI-ORM库所有代码。"
+cjlint -f ./src/core/api -o ./report/lint_report_core_api.json -r json
+这表明SecurityConfig和PasswordPolicy类在安全模块中被引用但未定义。这可能是代码不完整或者这些类应该在其他地方定义。
+参考report\lint_report_core_sync.json报告修复完src/core/sync目录的代码。嵌套代码块过深和函数过长问题可以忽略。将sync目录的每个文件加入待办中，不要一次读取多个文件，一个文件一个文件的读取和修复，修复完一个就更新代办列表状态，修复过的文件就不要再次读取了，节省上下文避免总是自动压缩会话，重复执行相同的文件读取任务。
+修复src/core/interfaces.cj的代码从​report\lint_report_core.json报告中检索此文件待修复的问题。嵌套代码块过深和函数过长问题可以忽略。
+对monitoring目录使用cjlint命令会卡死，没有结果输出，可能是cjlint命令有bug。可以完整读取report\lint_report_core_cli.json报告内容，参考其中常见的问题，修复monitoring目录中的程序。嵌套代码块过深和函数过长问题可以忽略。将monitoring目录的每个文件加入待办中，不要一次读取多个文件，一个文件一个文件的读取和修复，修复完一个就更新代办列表状态，修复过的文件就不要再次读取了，节省上下文避免总是自动压缩会话，重复执行相同的文件读取任务。
+
+/speckit.specify "将umi-orm库的名字简化成umi，相应的需要将所有命令工具入口全部重构成umi命名，包头import从umi.orm简化成umi.,程序和文档中的所有umi.orm和umi-orm和umi_orm无论大小写的组合全部简化成umi，其他需要相应简化的地方都全部进行相应的简化。"
+/speckit.specify "补充以下需求。整个UMI-ORM项目的所有示例代码、测试代码、配置文件和所有文档等也都需要同时进行相应的简化成umi。"
+/speckit.specify "当前版本的UMI第三方库项目很多库的引用、函数、方法的使用，并不真实存在于仓颉编程语言的标准库和拓展库当中。现在已经将仓颉标准库放到了cangjie_runtime目录，拓展库放到了cangjie_stdx目录，全面详细阅读cangjie_runtime目录、cangjie_stdx目录内容，总结仓颉编程需要遵循的准则，然后将UMI第三方库项目的src目录源码、examples目录示例、tests目录测试中的每一个程序文件都加入任务列表，全面按仓颉编程需要遵循的准则,全面进行代码的重构。在本次全面重构时也同时复核之前将umi-orm库的名字简化成umi的需求，即将程序和文档中的所有umi.orm和umi-orm和umi_orm无论大小写的组合全部简化成umi，在上一次简化成umi的任务时仍有遗漏的地方，本次全面重构时全部完成umi的简化确保无遗漏。由于在最初创建UMI项目时设置的仓颉版本不是最新版本，本次重构也需要遵循仓颉1.0.4版本进行重构。"
+在\src\api\doc_generator.cj中的import std.string.String 这行代码在cjpm                                                                                         │
+│   check时报错，仓颉标准库中并没有std.string，这样的问题看起来还非常多。上一次的重构任务没有能够解决这样的问题。在spec-kit的tasks.md中添加任务，全面仔细          │
+│   的阅读cangjie_runtime仓颉标准库目录文档和程序以及cangjie_stdx仓颉拓展库文档和程序，总结文档列出其中包含的所有库和方法，将src目录、examples目录、tests          │
+│   目录中的每一个程序文件都加入任务列表，全面细致的复核每一个程序文件的每一条import                                                                               │
+│   语句是否真实存在于仓颉标准库和仓颉拓展库，根据复核的情况再次重构程序确保所有的import都真实有效，所有。
+
+项目中多处使用了import std.base64，但 import std.base64不在仓颉标准库中，参考仓颉标准库和拓展库相关文档采用替代方案重构程序，确保程序逻辑正确。
