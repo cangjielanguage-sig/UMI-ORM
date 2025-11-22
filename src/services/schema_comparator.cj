@@ -1,3 +1,7 @@
+package umi.services
+
+import std.time.DateTime
+
 // Schema Comparison Service
 // Service for comparing schema definitions and identifying differences
 
@@ -62,7 +66,7 @@ class SchemaComparisonService {
         var currentSchema = new PrismaCompatibleSchemaDefinition(
             "current_db_schema",
             "",  // Content will be generated
-            datetime.now(),
+            DateTime.now(),
             currentModels,
             schema.datasource  // Use the same datasource configuration
         )
@@ -233,7 +237,7 @@ class SchemaComparisonService {
         
         // Add SQL comments
         script.append("-- Migration script from schema version to new version\n")
-        script.append("-- Generated on: " + datetime.now().toString() + "\n\n")
+        script.append("-- Generated on: " + DateTime.now().toString() + "\n\n")
         
         // Handle removed tables first
         for (tableName in diff.removedTables) {

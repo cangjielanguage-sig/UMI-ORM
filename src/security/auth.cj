@@ -7,16 +7,12 @@
 
 package umi.security
 
-import std.collection.HashMap
-import std.collection.Array
-import std.string.String
-import std.convert.Int64
-import std.convert.Double
-import std.time.DateTime
-import std.time.Duration
-import std.crypto.Sha256
-import std.crypto.HmacSha256
-import std.base64.Base64
+import std.collection.{HashMap, Array}
+import std.core.String
+import std.convert
+import std.time.{DateTime, Duration}
+import std.crypto.{Sha256, HmacSha256}
+import std.base64
 import umi.core.Logger
 import umi.core.Error
 import umi.core.database.UserDao

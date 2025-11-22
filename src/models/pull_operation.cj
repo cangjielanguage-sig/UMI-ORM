@@ -1,4 +1,6 @@
 package umi.models
+
+import std.time.DateTime
 // PullOperation model
 // Represents the operation of pulling database schema to generate Prisma-compatible schema definition
 
@@ -22,7 +24,7 @@ class PullOperation {
             return false  // Operation already started
         }
         
-        this.startTime = datetime.now()
+        this.startTime = DateTime.now()
         this.status = PullStatus.RUNNING
         return true
     }
@@ -34,7 +36,7 @@ class PullOperation {
         }
         
         this.outputSchema = outputSchema
-        this.endTime = datetime.now()
+        this.endTime = DateTime.now()
         this.status = PullStatus.COMPLETED
         return true
     }
@@ -46,7 +48,7 @@ class PullOperation {
         }
         
         this.errorMessage = errorMessage
-        this.endTime = datetime.now()
+        this.endTime = DateTime.now()
         this.status = PullStatus.FAILED
         return true
     }

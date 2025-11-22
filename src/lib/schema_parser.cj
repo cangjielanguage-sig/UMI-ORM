@@ -3,8 +3,8 @@
 
 package umi.lib
 
-import io.File
-import string.StringBuilder
+import std.io.File
+import std.time.DateTime
 
 class SchemaParser {
     
@@ -85,7 +85,7 @@ class SchemaParser {
         var schemaDef = new PrismaCompatibleSchemaDefinition(
             fileName, 
             content, 
-            datetime.now(), 
+            DateTime.now(), 
             models, 
             datasource!
         )

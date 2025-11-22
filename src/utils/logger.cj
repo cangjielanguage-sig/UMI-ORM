@@ -9,7 +9,7 @@ import std.fs
 import std.collection.Array
 import std.collection.Dictionary
 import std.convert.toString
-import std.thread.Mutex
+import std.`thread`.Mutex
 
 /// Logging Framework
 /// Provides configurable logging with multiple output destinations

@@ -8,14 +8,13 @@
 package umi.client
 
 import std.`unsafe`.Pointer
-import std.types.Array
+import std.core.{Array, String}
 import umi.client.ORMClient
 import umi.core.schema.Schema
 import umi.core.database.DatabaseConfig
 import umi.core.database.ConnectionPool
 import umi.core.database.ConnectionPoolStats
 import umi.utils.ConfigManager
-import std.string.String
 import std.time.DateTime
 
 // ORM客户端类

@@ -19,7 +19,7 @@ import umi.core.schema.Enum
 import umi.core.schema.FieldType
 import umi.core.schema.ConstraintType
 import umi.core.schema.IndexType
-import std.string
+import std.convert
 import std.regex.Regex
 import std.collection.Array
 import std.collection.HashSet

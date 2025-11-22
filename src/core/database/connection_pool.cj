@@ -12,9 +12,9 @@ import std.time.Duration
 import std.collection.Array
 import std.collection.LinkedList
 import std.collection.HashSet
-import std.concurrent.Mutex
-import std.concurrent.ConditionVariable
-import std.thread.Random
+import std.sync.Mutex
+import std.sync.ConditionVariable
+import std.`thread`.Random
 
 /// Connection Pool Interface and Base Implementation
 /// Manages database connections efficiently with thread safety

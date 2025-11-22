@@ -7,18 +7,17 @@
 
 package umi.tests.acceptance
 
-import std.unsafe.*
-import std.types.*
+import std.`unsafe`.*
+import std.core.*
 import umi.*
 import umi.core.*
 import umi.core.schema.*
 import umi.core.database.*
 import umi.cli.*
-import std.string.*
 import std.io.*
 import std.fs.*
 import std.time.*
-import unittest.*
+import std.unittest.*
 
 // CLI Full Coverage Acceptance Tests
 public class CLIFullCoverageAcceptanceTests {

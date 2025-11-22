@@ -3,7 +3,8 @@
 
 package umi.lib
 
-import io.File
+import std.io.File
+import std.time.DateTime
 
 class SchemaGenerator {
     
@@ -47,7 +48,7 @@ class SchemaGenerator {
                               filePath: String, customHeader: String? = null): Bool {
         // Use a StringBuilder for efficient string concatenation
         var schemaBuilder = new StringBuilder()
-        var startTime = datetime.now()
+        var startTime = DateTime.now()
 
         // Add header comment if provided
         if (customHeader != null) {
@@ -84,7 +85,7 @@ class SchemaGenerator {
         var schemaContent = schemaBuilder.toString().trim()
 
         // Measure generation time
-        var generationTime = datetime.now().toMillis() - startTime.toMillis()
+        var generationTime = DateTime.now().toMillis() - startTime.toMillis()
         if (generationTime > 1000) {  // If took more than 1 second
             console.warn("Schema generation took " + generationTime + "ms for " + modelCount + " models")
         }
@@ -93,7 +94,7 @@ class SchemaGenerator {
             File.writeText(filePath, schemaContent)
 
             // Log performance metrics
-            var endTime = datetime.now()
+            var endTime = DateTime.now()
             var totalTime = endTime.toMillis() - startTime.toMillis()
             console.log("Schema generated and saved to " + filePath + " (" +
                        this.formatFileSize(schemaContent.length()) + ", took " + totalTime + "ms)")

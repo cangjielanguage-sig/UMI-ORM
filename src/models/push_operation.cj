@@ -1,5 +1,7 @@
 package umi.models
 
+import std.time.DateTime
+
 // PushOperation model
 // Represents the operation of pushing schema changes to a database from a Prisma-compatible schema definition
 
@@ -27,7 +29,7 @@ class PushOperation {
             return false  // Operation already started
         }
         
-        this.startTime = datetime.now()
+        this.startTime = DateTime.now()
         this.status = PushStatus.RUNNING
         return true
     }
@@ -39,7 +41,7 @@ class PushOperation {
         }
         
         this.appliedChanges = appliedChanges
-        this.endTime = datetime.now()
+        this.endTime = DateTime.now()
         this.status = PushStatus.COMPLETED
         return true
     }
@@ -51,7 +53,7 @@ class PushOperation {
         }
         
         this.errorMessage = errorMessage
-        this.endTime = datetime.now()
+        this.endTime = DateTime.now()
         this.status = PushStatus.FAILED
         return true
     }

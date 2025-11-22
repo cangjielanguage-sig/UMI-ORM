@@ -8,7 +8,7 @@
 package umi.monitoring
 
 import std.collection.{Array, HashMap}
-import std.string.{String}
+import std.core.{String}
 import std.convert.{`Int32`, `Int64`, Double}
 import std.time.{DateTime, Duration}
 import stdx.encoding.json.{JsonObject, JsonValue, JsonArray}
@@ -870,7 +870,7 @@ extension AlertLevel {
 package umi.monitoring.performance
 
 import std.collection.{Array, HashMap}
-import std.string.{String}
+import std.core.{String}
 import std.time.{DateTime, Duration}
 import stdx.encoding.json.{JsonObject, JsonValue}
 import umi.core.{Any, Error, Logger}

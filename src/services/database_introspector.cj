@@ -3,14 +3,15 @@
 
 package umi.services
 
-import io.File
+import std.io.File
+import std.time.DateTime
 
 class DatabaseIntrospector {
     
     // Main method to introspect a database and return Prisma-compatible schema models
     func introspectDatabase(connection: DatabaseConnection, options: PullOptions? = null): [PrismaModelDefinition]? {
         // Log the start of the introspection process
-        var startTime = datetime.now()
+        var startTime = DateTime.now()
         console.log("Starting database introspection for: " + connection.getSafeConnectionUrl())
 
         // Create appropriate database adapter based on connection type
@@ -63,7 +64,7 @@ class DatabaseIntrospector {
             // Disconnect from database
             adapter.disconnect()
 
-            var endTime = datetime.now()
+            var endTime = DateTime.now()
             var duration = this.calculateDuration(startTime, endTime)
 
             console.log("Introspection completed in " + duration + "ms: " +
@@ -148,7 +149,7 @@ class DatabaseIntrospector {
             var models: [PrismaModelDefinition] = []
             var errorCount = 0
             var successfulCount = 0
-            var startTime = datetime.now()
+            var startTime = DateTime.now()
 
             for (tableName in tableNames) {
                 logFunc("Introspecting table: " + tableName)
@@ -175,7 +176,7 @@ class DatabaseIntrospector {
             // Disconnect from database
             adapter.disconnect()
 
-            var endTime = datetime.now()
+            var endTime = DateTime.now()
             var duration = this.calculateDuration(startTime, endTime)
 
             logFunc("Introspection completed in " + duration + "ms: " +

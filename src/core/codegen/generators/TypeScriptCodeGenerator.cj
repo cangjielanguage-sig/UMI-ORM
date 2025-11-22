@@ -7,9 +7,8 @@
 
 package umi.core.codegen.generators
 
-import std.`unsafe`.Pointer
-import std.`unsafe`.Size
-import std.types.Any
+import std.`unsafe`.{Pointer, Size}
+import std.core.{Any, String}
 import umi.core.schema.Schema
 import umi.core.schema.Table
 import umi.core.schema.Field
@@ -22,8 +21,7 @@ import umi.codegen.ICodeGenerator
 import umi.codegen.GeneratorInfo
 import umi.codegen.TemplateVariables
 import umi.codegen.TemplateEngine
-import std.string.String
-import std.string.toString
+import std.convert
 
 // TypeScript代码生成器
 public class TypeScriptCodeGenerator : ICodeGenerator {

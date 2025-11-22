@@ -1,8 +1,7 @@
 // Pull Command Implementation
 // Implements the umi pull command with Prisma-compatible parameters
 
-import io.File
-import os.Args
+import std.io.*
 
 class PullCommand {
     
@@ -71,7 +70,7 @@ class PullCommand {
             var schemaDef = new PrismaCompatibleSchemaDefinition(
                 options.schemaFile ?: "schema.prisma",
                 "",  // Will be filled by generator
-                datetime.now(),
+                DateTime.now(),
                 models,
                 datasource
             )

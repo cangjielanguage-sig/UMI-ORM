@@ -7,15 +7,11 @@
 
 package umi.i18n
 
-import std.collection.HashMap
-import std.collection.ArrayList
-import std.string.String
-import std.convert.Int
-import std.convert.Double
+import std.collection.{HashMap, ArrayList}
+import std.core.String
+import std.convert
 import std.time.DateTime
-import stdx.encoding.json.JsonValue
-import stdx.encoding.json.JsonObject
-import stdx.encoding.json.JsonArray
+import stdx.encoding.json.{JsonValue, JsonObject, JsonArray}
 import umi.core.Logger
 import umi.core.LogLevel
 import umi.core.database.DatabaseAdapter

@@ -8,9 +8,8 @@
 package umi.i18n.zh_CN
 
 import std.collection.HashMap
-import std.string.String
-import std.convert.Int
-import std.convert.Double
+import std.core.String
+import std.convert
 import umi.i18n.I18nManager
 import umi.i18n.Locale
 import umi.i18n.TranslationSource

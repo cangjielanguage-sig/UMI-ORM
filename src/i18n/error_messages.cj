@@ -9,7 +9,7 @@ package umi.i18n
 
 import std.collection.HashMap
 import std.collection.ArrayList
-import std.string.String
+import std.core.String
 import std.convert.Int
 import std.convert.Double
 import std.time.DateTime

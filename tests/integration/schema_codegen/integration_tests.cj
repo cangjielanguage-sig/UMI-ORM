@@ -7,15 +7,13 @@
 
 package tests.integration.schema_codegen
 
-import std.unsafe.*
-import std.unsafe.*
-import std.types.*
-import std.test.*
+import std.`unsafe`.*
+import std.core.*
+import std.unittest.*
 import umi.core.schema.*
 import umi.codegen.*
 import umi.client.*
 import umi.utils.*
-import std.string.*
 import std.fs.*
 import std.io.*
 

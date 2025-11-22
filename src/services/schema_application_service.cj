@@ -1,3 +1,7 @@
+package umi.services
+
+import std.time.DateTime
+
 // Unified Schema Application Service
 // Main service for applying schema changes across different database types
 
@@ -295,7 +299,7 @@ class SchemaApplicationService {
         var schemaDef = new PrismaCompatibleSchemaDefinition(
             "current_schema",
             "",  // Will be filled later
-            datetime.now(),
+            DateTime.now(),
             currentModels,
             datasource
         )

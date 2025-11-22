@@ -7,9 +7,8 @@
 
 package umi.core.codegen
 
-import std.`unsafe`.Pointer
-import std.`unsafe`.Size
-import std.types.Any
+import std.`unsafe`.{Pointer, Size}
+import std.core.{Any, String}
 import umi.core.schema.Schema
 import umi.core.schema.Table
 import umi.core.schema.Field
@@ -18,8 +17,7 @@ import umi.core.schema.Constraint
 import umi.core.schema.ConstraintType
 import umi.core.schema.Relationship
 import umi.core.schema.RelationshipType
-import std.string.String
-import std.string.toString
+import std.convert
 
 // 约束接口，定义代码生成的模板系统
 public interface ICodeGenerator {

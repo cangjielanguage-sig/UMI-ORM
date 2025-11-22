@@ -8,7 +8,7 @@
 package umi.core.sync.conflict_resolver
 
 import std.collection.{Array, HashMap}
-import std.string.{String}
+import std.core.{String}
 import std.convert.{Int64}
 import std.time.{DateTime}
 import umi.core.sync.{Conflict}

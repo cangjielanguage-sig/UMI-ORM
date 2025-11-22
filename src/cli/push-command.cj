@@ -1,8 +1,7 @@
 // Push Command Implementation
 // Implements the umi push command with Prisma-compatible parameters
 
-import io.File
-import os.Args
+import std.io.*
 
 class PushCommand {
     

@@ -7,14 +7,12 @@
 
 package umi.utils
 
-import std.collection.Array
-import std.collection.HashMap
-import std.string.String
+import std.collection.{Array, HashMap}
+import std.core.String
 import std.convert
 import std.time.DateTime
 import std.io.print
-import stdx.encoding.json.JsonObject
-import stdx.encoding.json.JsonValue
+import stdx.encoding.json.{JsonObject, JsonValue}
 import umi.core.Logger
 import umi.core.Error
 import umi.core.UMIError

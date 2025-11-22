@@ -1,7 +1,7 @@
 package umi.models
 // PrismaCompatibleSchemaDefinition model
 // Represents a Prisma-compatible schema definition with annotations
-import datetime.DateTime
+import std.time.DateTime
 
 class PrismaCompatibleSchemaDefinition {
     var fileName: String  // Path to the schema definition file (e.g., schema.prisma)
@@ -54,6 +54,6 @@ class PrismaCompatibleSchemaDefinition {
     
     // Update the updated timestamp
     func updateTimestamp() {
-        this.updatedAt = datetime.now()
+        this.updatedAt = DateTime.now()
     }
 }

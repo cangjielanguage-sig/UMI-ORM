@@ -2,7 +2,7 @@ package umi.security
 
 import std.time.DateTime
 import std.collection.Array
-import std.string.String
+import std.core.String
 import umi.utils.ValidationResult
 
 /// Password Policy

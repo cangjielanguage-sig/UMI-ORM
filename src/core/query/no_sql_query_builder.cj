@@ -8,7 +8,7 @@
 package umi.core.query
 
 import std.collection.HashMap
-import std.string.toString
+import std.convert
 import std.convert.toInt
 import std.time.DateTime
 import stdx.encoding.json.JsonObject
@@ -18,9 +18,6 @@ import umi.core.DatabaseAdapter
 import umi.core.QueryResult
 import umi.core.database.DatabaseError
 import umi.core.schema.Schema
-import httpclient4cj.HttpClient
-import httpclient4cj.HttpRequest
-import httpclient4cj.HttpResponse
 
 /// NoSQL Query Builder for MongoDB
 /// Implements query building for document-based databases like MongoDB

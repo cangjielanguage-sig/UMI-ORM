@@ -7,17 +7,16 @@
 
 package umi.cli
 
-import std.unsafe.*
-import std.types.*
+import std.`unsafe`.*
+import std.core.*
 import umi.*
 import umi.core.*
 import umi.core.schema.*
 import umi.core.database.*
 import umi.utils.*
-import std.string.*
 import std.io.*
 import std.fs.*
-import json.*
+import stdx.encoding.json.*
 
 // CLI Configuration Commands Handler
 public class ConfigCommands {

@@ -11,7 +11,7 @@ import std.collection.Array
 import std.collection.Dictionary
 import std.convert.Int32
 import std.convert.Float64
-import std.string.String
+import std.core.String
 
 /// Security Configuration System
 /// Centralized security policy and configuration management

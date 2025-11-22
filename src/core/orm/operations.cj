@@ -8,8 +8,7 @@
 package umi.core.orm
 
 import std.collection.HashMap
-import std.string.toString
-import std.convert.toInt
+import std.convert
 import std.time.DateTime
 import umi.core.DatabaseAdapter
 import umi.core.Result

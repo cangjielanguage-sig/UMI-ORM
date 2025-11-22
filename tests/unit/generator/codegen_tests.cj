@@ -6,13 +6,11 @@
 
 package tests.unit.generator
 
-import std.unsafe.*
-import std.unsafe.*
-import std.types.*
-import std.test.*
+import std.`unsafe`.*
+import std.core.*
+import std.unittest.*
 import umi.core.schema.*
 import umi.core.codegen.*
-import std.string.*
 
 // Code Generation测试类
 public class CodeGenTests {

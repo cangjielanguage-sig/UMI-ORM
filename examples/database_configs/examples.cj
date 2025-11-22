@@ -21,7 +21,7 @@ public class DatabaseConfigExamples {
             type: DatabaseType.MySQL,
             host: "localhost",
             port: 3306,
-            database: "umi_orm_example",
+            database: "umi_example",
             username: "umi_user",
             password: "umi_password",
             options: [
@@ -45,12 +45,12 @@ public class DatabaseConfigExamples {
             type: DatabaseType.PostgreSQL,
             host: "localhost",
             port: 5432,
-            database: "umi_orm_example",
+            database: "umi_example",
             username: "umi_user",
             password: "umi_password",
             options: [
                 "sslmode": "require",
-                "application_name": "UMI-ORM Application",
+                "application_name": "UMI Application",
                 "connect_timeout": "10",
                 "keepalives_idle": "600",
                 "tcp_keepalives_interval": "30",
@@ -69,7 +69,7 @@ public class DatabaseConfigExamples {
             type: DatabaseType.SQLite,
             host: "",  // SQLite is file-based
             port: 0,
-            database: "./umi_orm_example.db",  // File path
+            database: "./umi_example.db",  // File path
             username: "",
             password: "",
             options: [
@@ -115,7 +115,7 @@ public class DatabaseConfigExamples {
             type: DatabaseType.MSSQL,
             host: "localhost",
             port: 1433,
-            database: "UMI_ORM_Example",
+            database: "umi_example",
             username: "umi_user",
             password: "umi_password",
             options: [
@@ -124,7 +124,7 @@ public class DatabaseConfigExamples {
                 "loginTimeout": "30",
                 "queryTimeout": "120",
                 "multiSubnetFailover": "true",
-                "applicationName": "UMI-ORM Application"
+                "applicationName": "UMI Application"
             ],
             poolSize: 8,
             timeout: Duration.seconds(45),
@@ -139,7 +139,7 @@ public class DatabaseConfigExamples {
             type: DatabaseType.MongoDB,
             host: "localhost",
             port: 27017,
-            database: "umi_orm_example",
+            database: "umi_example",
             username: "umi_user",
             password: "umi_password",
             options: [
@@ -149,7 +149,7 @@ public class DatabaseConfigExamples {
                 "maxPoolSize": "10",
                 "minPoolSize": "5",
                 "maxIdleTimeMS": "300000",
-                "appName": "UMI-ORM Application",
+                "appName": "UMI Application",
                 "retryWrites": "true",
                 "retryReads": "true"
             ],
@@ -166,7 +166,7 @@ public class DatabaseConfigExamples {
             type: DatabaseType.PostgreSQL,
             host: "cluster.example.com",
             port: 5432,
-            database: "umi_orm_prod",
+            database: "umi_prod",
             username: "app_user",
             password: "secure_password",
             options: [
@@ -218,7 +218,7 @@ public class DatabaseConfigExamples {
             type: DatabaseType.PostgreSQL,
             host: "dev.db.company.com",
             port: 5432,
-            database: "umi_orm_dev",
+            database: "umi_dev",
             username: "dev_user",
             password: "dev_password",
             options: [
@@ -242,7 +242,7 @@ public class DatabaseConfigExamples {
             type: DatabaseType.PostgreSQL,
             host: "prod-cluster.internal",
             port: 5432,
-            database: "umi_orm_prod",
+            database: "umi_prod",
             username: "umi_app",
             password: "",  // In production, set via environment variable
             options: [
@@ -281,7 +281,7 @@ public class DatabaseConfigExamples {
             type: DatabaseType.PostgreSQL,
             host: "high-perf.db.example.com",
             port: 5432,
-            database: "umi_orm_hiperf",
+            database: "umi_hiperf",
             username: "hiperf_user",
             password: "hiperf_password",
             options: [
@@ -493,11 +493,11 @@ public class ConfigExampleUsage {
         
         // Initialize the ORM with the configuration
         let ormClient = try ORMClient(config: config)
-        print("âœ“ PostgreSQL configuration loaded and validated")
+        print("âœ?PostgreSQL configuration loaded and validated")
         
         // Test the connection
         let connected = try ormClient.testConnection()
-        print("âœ“ Connection test result: \(connected ? 'SUCCESS' : 'FAILED')")
+        print("âœ?Connection test result: \(connected ? 'SUCCESS' : 'FAILED')")
     }
     
     /// Example: Initialize ORM with multi-database setup
@@ -510,7 +510,7 @@ public class ConfigExampleUsage {
         for (dbName, config) in configs {
             let client = try ORMClient(config: config)
             clients[dbName] = client
-            print("âœ“ Initialized \(dbName) database client")
+            print("âœ?Initialized \(dbName) database client")
         }
         
         // Use specific clients for operations
@@ -531,14 +531,14 @@ public class ConfigExampleUsage {
             try? client.close()
         }
         
-        print("âœ“ Multi-database setup completed")
+        print("âœ?Multi-database setup completed")
     }
     
     /// Example: Load configuration from environment
     public static func useEnvironmentConfig() throws {
         if let config = ConfigValidationUtils.loadConfigFromEnv() {
             let sanitizedConfig = ConfigValidationUtils.sanitizeConfigForLogging(config: config)
-            print("âœ“ Configuration loaded from environment: \(sanitizedConfig)")
+            print("âœ?Configuration loaded from environment: \(sanitizedConfig)")
             
             // Validate the loaded config
             let validation = ConfigValidationUtils.validateConfig(config: config)
@@ -565,7 +565,7 @@ public class ConfigExampleUsage {
         
         // Initialize client with custom config
         let client = try ORMClient(config: customConfig)
-        print("âœ“ Custom configuration applied successfully")
+        print("âœ?Custom configuration applied successfully")
     }
 }
 

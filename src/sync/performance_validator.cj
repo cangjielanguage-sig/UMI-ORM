@@ -10,7 +10,7 @@ package umi.sync
 import std.collection.Array
 import std.collection.Dictionary
 import std.collection.HashMap
-import std.string.String
+import std.core.String
 import std.convert
 import std.time.DateTime
 import std.time.Duration

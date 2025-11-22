@@ -21,3 +21,8 @@ cjlint -f ./src/core/api -o ./report/lint_report_core_api.json -r json
 /speckit.specify "将umi-orm库的名字简化成umi，相应的需要将所有命令工具入口全部重构成umi命名，包头import从umi.orm简化成umi.,程序和文档中的所有umi.orm和umi-orm和umi_orm无论大小写的组合全部简化成umi，其他需要相应简化的地方都全部进行相应的简化。"
 /speckit.specify "补充以下需求。整个UMI-ORM项目的所有示例代码、测试代码、配置文件和所有文档等也都需要同时进行相应的简化成umi。"
 /speckit.specify "当前版本的UMI第三方库项目很多库的引用、函数、方法的使用，并不真实存在于仓颉编程语言的标准库和拓展库当中。现在已经将仓颉标准库放到了cangjie_runtime目录，拓展库放到了cangjie_stdx目录，全面详细阅读cangjie_runtime目录、cangjie_stdx目录内容，总结仓颉编程需要遵循的准则，然后将UMI第三方库项目的src目录源码、examples目录示例、tests目录测试中的每一个程序文件都加入任务列表，全面按仓颉编程需要遵循的准则,全面进行代码的重构。在本次全面重构时也同时复核之前将umi-orm库的名字简化成umi的需求，即将程序和文档中的所有umi.orm和umi-orm和umi_orm无论大小写的组合全部简化成umi，在上一次简化成umi的任务时仍有遗漏的地方，本次全面重构时全部完成umi的简化确保无遗漏。由于在最初创建UMI项目时设置的仓颉版本不是最新版本，本次重构也需要遵循仓颉1.0.4版本进行重构。"
+在\src\api\doc_generator.cj中的import std.string.String 这行代码在cjpm                                                                                         │
+│   check时报错，仓颉标准库中并没有std.string，这样的问题看起来还非常多。上一次的重构任务没有能够解决这样的问题。在spec-kit的tasks.md中添加任务，全面仔细          │
+│   的阅读cangjie_runtime仓颉标准库目录文档和程序以及cangjie_stdx仓颉拓展库文档和程序，总结文档列出其中包含的所有库和方法，将src目录、examples目录、tests          │
+│   目录中的每一个程序文件都加入任务列表，全面细致的复核每一个程序文件的每一条import                                                                               │
+│   语句是否真实存在于仓颉标准库和仓颉拓展库，根据复核的情况再次重构程序确保所有的import都真实有效，所有。

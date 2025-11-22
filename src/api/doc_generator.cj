@@ -12,13 +12,13 @@ import std.collection.HashMap
 import std.collection.Array
 import std.collection.JsonObject
 import std.collection.JsonArray
-import std.string.String
+import std.core.String
 import std.convert.Int64
 import std.convert.Double
 import std.convert.Int32
 import std.time.DateTime
 import std.time.Duration
-import stdx.encoding.json.*.JsonValue
+import stdx.encoding.json.JsonValue
 import umi.core.HttpMethod
 import umi.core.Logger
 import umi.core.Future

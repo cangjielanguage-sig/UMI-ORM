@@ -7,12 +7,10 @@
 
 package umi.core.api
 
-import std.collection.Array
-import std.collection.HashMap
-import std.string.String
+import std.collection.{Array, HashMap}
+import std.core.String
 import std.convert
-import std.time.DateTime
-import std.time.Duration
+import std.time.{DateTime, Duration}
 import umi.core.Logger
 import umi.core.Error
 import umi.core.UMIError

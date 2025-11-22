@@ -7,13 +7,13 @@
 
 package umi.cli
 
-import std.unsafe.Pointer
-import std.types.Array
+import std.`unsafe`.Pointer
+import std.core.Array
 import umi.client.ORMClient
 import umi.core.schema.Schema
 import umi.core.database.DatabaseConfig
 import umi.utils.ConfigManager
-import std.string.String
+import std.core.String
 import std.fs.exists
 import std.time.DateTime
 

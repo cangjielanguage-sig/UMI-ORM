@@ -12,8 +12,8 @@ import stdx.encoding.json.JsonObject
 import stdx.encoding.json.JsonValue
 import std.time.Time
 import std.time.Duration
-import std.async.Future
-import std.concurrent.Map
+// import std.async.Future  // Removed: Cangjie may handle async differently or not have this module
+import std.sync.Map
 
 /**
  * Database operation result

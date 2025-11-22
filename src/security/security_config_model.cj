@@ -1,7 +1,7 @@
 package umi.security
 
 import std.time.Duration
-import std.string.String
+import std.core.String
 
 /// Security Configuration
 /// Holds all security-related configuration settings

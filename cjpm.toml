@@ -8,33 +8,11 @@ output-type = "static"
 package-configuration = {}
 
 [dependencies]
-  [dependencies.stdx]
-    path = "${CANGJIE_STDX_PATH}"
-  [dependencies.cjjson]
-    git = "https://gitcode.com/Cangjie-TPC/cangjieJSON.git"
-    branch = "dev"
-
-  [dependencies.httpclient4cj]
-    git = "https://gitcode.com/Cangjie-TPC/httpclient4cj.git"
-    branch = "develop"
-
   [dependencies.sql_builder]
     path = "./sql_builder"
 
-
-# 需要将stdx依赖路径添加到环境变量CANGJIE_STDX_PATH中
-
-[target.x86_64-w64-mingw32]                                                   
-  compile-option = "-Woff unused --diagnostic-format=noColor -Woff deprecated -lcrypt32"
-  [target.x86_64-w64-mingw32.bin-dependencies]
-    path-option = ["${CANGJIE_STDX_PATH}"]
-
-[target.x86_64-unknown-linux-gnu]
-  compile-option = "-Woff unused --diagnostic-format=noColor -Woff deprecated -ldl"
-  [target.x86_64-unknown-linux-gnu.bin-dependencies]
-    path-option = ["${CANGJIE_STDX_PATH}"]
-
-[target.aarch64-unknown-linux-gnu]
-  compile-option = "-Woff unused --diagnostic-format=noColor -Woff deprecated -ldl"
-  [target.aarch64-unknown-linux-gnu.bin-dependencies]
-    path-option = ["${CANGJIE_STDX_PATH}"]
+[target]
+  [target.x86_64-w64-mingw32]
+    compile-option = "-Woff unused --diagnostic-format=noColor -Woff deprecated -lcrypt32"
+    [target.x86_64-w64-mingw32.bin-dependencies]
+      path-option = ["D:\\huawei\\windows_x86_64_llvm"]

@@ -10,8 +10,8 @@ package umi.core.query
 import std.unittest.TestResult
 import stdx.encoding.json.JsonObject
 import std.time.DateTime
-import std.async.Future
-import std.concurrent.Mutex
+// import std.async.Future  // Removed: Cangjie may handle async differently or not have this module
+import std.sync.Mutex
 
 import umi.database.DatabaseError
 

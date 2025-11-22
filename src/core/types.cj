@@ -1,213 +1,218 @@
 package umi.core
 
-import std.time.{DateTime, TimeOfDay}
-import std.collection.{Array, Dictionary}
+import std.core.{Option, String, `Int32`, `Int64`, `Float32`, `Float64`, `Bool`, Array}
+import std.time.{DateTime}
 
 /// Type System and Field Type Definitions for UMI
 
 // MARK: - Core Type System
 
 /// Field Type Enumeration
-/// Defines all supported field types in UMI-ORM
+/// Defines all supported field types in UMI
 public enum FieldType {
-    case StringType(maxLength: Int64?)
-    case Integer
-    case Long
-    case Float
-    case Double
-    case Boolean
-    case Date
-    case DateTime
-    case Json
-    case Binary
-    case Custom(name: String, params: Array<String>)
-    
+    SomeStringType(Int64)  // StringType with maxLength option
+    | StringType
+    | Integer
+    | Long
+    | Float
+    | Double
+    | Boolean
+    | DateType
+    | DateTimeType
+    | Json
+    | Binary
+    | Custom(String, Array<String>)
+
     /// Get type name as string
     public func getName(): String {
-        match (self) {
-            case StringType(_) => "String"
+        match (this) {
+            case SomeStringType(_) => "String"
+            case StringType => "String"
             case Integer => "Integer"
             case Long => "Long"
             case Float => "Float"
             case Double => "Double"
             case Boolean => "Boolean"
-            case Date => "Date"
-            case DateTime => "DateTime"
+            case DateType => "Date"
+            case DateTimeType => "DateTime"
             case Json => "Json"
             case Binary => "Binary"
             case Custom(name, _) => name
         }
     }
-    
+
     /// Check if type is numeric
     public func isNumeric(): Bool {
-        match (self) {
+        match (this) {
             case Integer | Long | Float | Double => true
             case _ => false
         }
     }
-    
+
     /// Check if type is temporal
     public func isTemporal(): Bool {
-        match (self) {
-            case Date | DateTime => true
+        match (this) {
+            case DateType | DateTimeType => true
             case _ => false
         }
     }
-    
+
     /// Check if type is textual
     public func isTextual(): Bool {
-        match (self) {
-            case StringType(_) => true
+        match (this) {
+            case SomeStringType(_) | StringType => true
             case _ => false
         }
     }
-    
+
     /// Get default value for type
-    public func getDefaultValue<T>(): T? {
-        match (self) {
-            case Integer => 0 as! T
-            case Long => 0L as! T
-            case Float => 0.0f as! T
-            case Double => 0.0 as! T
-            case Boolean => false as! T
-            case Date => DateTime.now().date() as! T
-            case DateTime => DateTime.now() as! T
-            case _ => None as! T
+    public func getDefaultValue<T>(): Option<T> {
+        match (this) {
+            case Integer => Option<T>.Some(0 as! T)
+            case Long => Option<T>.Some(0L as! T)
+            case Float => Option<T>.Some(0.0f as! T)
+            case Double => Option<T>.Some(0.0 as! T)
+            case Boolean => Option<T>.Some(false as! T)
+            case DateType => {
+                let now = DateTime.now()
+                Option<T>.Some(now.date() as! T)
+            }
+            case DateTimeType => Option<T>.Some(DateTime.now() as! T)
+            case _ => Option<T>.None
         }
     }
-    
+
     /// Validate value against type constraints
     public func validateValue<T>(value: T): ValidationResult {
-        match (self) {
-            case StringType(maxLength) => {
+        match (this) {
+            case SomeStringType(maxLength) | StringType => {
                 if (value is String) {
                     let stringValue = value as! String
-                    if (maxLength != None && stringValue.size > maxLength) {
-                        return ValidationResult(
-                            isValid: false,
-                            errorMessage: "String value exceeds maximum length of ${maxLength}"
-                        )
+                    // Check if maxLength was provided and validate
+                    match (this) {
+                        case SomeStringType(max) => {
+                            if (stringValue.size > max) {
+                                return ValidationResult(
+                                    isValid: false,
+                                    errorMessage: Option<String>.Some("String value exceeds maximum length of ${max}")
+                                )
+                            }
+                        }
+                        case _ => () // No maxLength to check
                     }
                 } else {
                     return ValidationResult(
                         isValid: false,
-                        errorMessage: "Value is not a string"
+                        errorMessage: Option<String>.Some("Value is not a string")
                     )
                 }
             }
             case Integer => {
                 if (value is Int32) {
-                    return ValidationResult(isValid: true)
+                    return ValidationResult(isValid: true, errorMessage: Option<String>.None)
                 } else if (value is Int64) {
                     let intValue = value as! Int64
-                    if (intValue > Int32.maxValue() || intValue < Int32.minValue()) {
+                    if (intValue > Int32.Max || intValue < Int32.Min) {
                         return ValidationResult(
                             isValid: false,
-                            errorMessage: "Integer value out of range"
+                            errorMessage: Option<String>.Some("Integer value out of range")
                         )
                     }
                 } else {
                     return ValidationResult(
                         isValid: false,
-                        errorMessage: "Value is not an integer"
+                        errorMessage: Option<String>.Some("Value is not an integer")
                     )
                 }
             }
             case Long => {
                 if (value is Int64) {
-                    return ValidationResult(isValid: true)
+                    return ValidationResult(isValid: true, errorMessage: Option<String>.None)
                 } else {
                     return ValidationResult(
                         isValid: false,
-                        errorMessage: "Value is not a long integer"
+                        errorMessage: Option<String>.Some("Value is not a long integer")
                     )
                 }
             }
             case Float => {
                 if (value is Float32) {
-                    return ValidationResult(isValid: true)
+                    return ValidationResult(isValid: true, errorMessage: Option<String>.None)
                 } else {
                     return ValidationResult(
                         isValid: false,
-                        errorMessage: "Value is not a float"
+                        errorMessage: Option<String>.Some("Value is not a float")
                     )
                 }
             }
             case Double => {
                 if (value is Float64) {
-                    return ValidationResult(isValid: true)
+                    return ValidationResult(isValid: true, errorMessage: Option<String>.None)
                 } else {
                     return ValidationResult(
                         isValid: false,
-                        errorMessage: "Value is not a double"
+                        errorMessage: Option<String>.Some("Value is not a double")
                     )
                 }
             }
             case Boolean => {
                 if (value is Bool) {
-                    return ValidationResult(isValid: true)
+                    return ValidationResult(isValid: true, errorMessage: Option<String>.None)
                 } else {
                     return ValidationResult(
                         isValid: false,
-                        errorMessage: "Value is not a boolean"
+                        errorMessage: Option<String>.Some("Value is not a boolean")
                     )
                 }
             }
-            case Date => {
-                if (value is DateTime) {
-                    let dateValue = value as! DateTime
-                    if (dateValue.time() != TimeOfDay(0, 0, 0)) {
-                        return ValidationResult(
-                            isValid: false,
-                            errorMessage: "Date value contains time information"
-                        )
-                    }
+            case DateType => {
+                if (value is DateTime) {  // Using DateTime for both date and datetime representations
+                    return ValidationResult(isValid: true, errorMessage: Option<String>.None)
                 } else {
                     return ValidationResult(
                         isValid: false,
-                        errorMessage: "Value is not a date"
+                        errorMessage: Option<String>.Some("Value is not a date")
                     )
                 }
             }
-            case DateTime => {
+            case DateTimeType => {
                 if (value is DateTime) {
-                    return ValidationResult(isValid: true)
+                    return ValidationResult(isValid: true, errorMessage: Option<String>.None)
                 } else {
                     return ValidationResult(
                         isValid: false,
-                        errorMessage: "Value is not a datetime"
+                        errorMessage: Option<String>.Some("Value is not a datetime")
                     )
                 }
             }
             case Json => {
-                // JSON validation would require a JSON library
-                // For now, accept string and validate format
-                if (value is String || value is Dictionary<String, T>) {
-                    return ValidationResult(isValid: true)
+                // For now, accept string as valid JSON (would need proper JSON parsing in real implementation)
+                if (value is String) {
+                    return ValidationResult(isValid: true, errorMessage: Option<String>.None)
                 } else {
                     return ValidationResult(
                         isValid: false,
-                        errorMessage: "Value is not valid JSON"
+                        errorMessage: Option<String>.Some("Value is not valid JSON")
                     )
                 }
             }
             case Binary => {
                 // Binary data would be Array<UInt8>
-                if (value is Array<UInt8>) {
-                    return ValidationResult(isValid: true)
+                if (value is Array<Byte>) {
+                    return ValidationResult(isValid: true, errorMessage: Option<String>.None)
                 } else {
                     return ValidationResult(
                         isValid: false,
-                        errorMessage: "Value is not binary data"
+                        errorMessage: Option<String>.Some("Value is not binary data")
                     )
                 }
             }
             case Custom(_, _) => {
                 // Custom types would have their own validation logic
-                return ValidationResult(isValid: true)
+                return ValidationResult(isValid: true, errorMessage: Option<String>.None)
             }
         }
+        return ValidationResult(isValid: true, errorMessage: Option<String>.None)
     }
 }
 
@@ -215,35 +220,35 @@ public enum FieldType {
 /// Represents result of type validation
 public class ValidationResult {
     public let isValid: Bool
-    public let errorMessage: String?
-    
-    public init(isValid: Bool, errorMessage: String? = None) {
-        self.isValid = isValid
-        self.errorMessage = errorMessage
+    public let errorMessage: Option<String>
+
+    public init(isValid: Bool, errorMessage: Option<String> = Option<String>.None) {
+        this.isValid = isValid
+        this.errorMessage = errorMessage
     }
 }
 
 /// Comparison Operator
 /// Used in query conditions
 public enum ComparisonOperator {
-    case Equals           // =
-    case NotEquals        // !=
-    case GreaterThan      // >
-    case GreaterThanOrEqual // >=
-    case LessThan         // <
-    case LessThanOrEqual  // <=
-    case Like            // LIKE
-    case NotLike         // NOT LIKE
-    case In              // IN
-    case NotIn           // NOT IN
-    case IsNull          // IS NULL
-    case IsNotNull       // IS NOT NULL
-    case Between          // BETWEEN
-    case NotBetween       // NOT BETWEEN
-    
+    Equals           // =
+    | NotEquals        // !=
+    | GreaterThan      // >
+    | GreaterThanOrEqual // >=
+    | LessThan         // <
+    | LessThanOrEqual  // <=
+    | Like            // LIKE
+    | NotLike         // NOT LIKE
+    | In              // IN
+    | NotIn           // NOT IN
+    | IsNull          // IS NULL
+    | IsNotNull       // IS NOT NULL
+    | Between          // BETWEEN
+    | NotBetween       // NOT BETWEEN
+
     /// Get operator as SQL string
     public func toSql(): String {
-        match (self) {
+        match (this) {
             case Equals => "="
             case NotEquals => "!="
             case GreaterThan => ">"
@@ -260,10 +265,10 @@ public enum ComparisonOperator {
             case NotBetween => "NOT BETWEEN"
         }
     }
-    
+
     /// Check if operator requires array value
     public func requiresArrayValue(): Bool {
-        match (self) {
+        match (this) {
             case In | NotIn | Between | NotBetween => true
             case _ => false
         }
@@ -273,12 +278,12 @@ public enum ComparisonOperator {
 /// Logical Operator
 /// Used to combine multiple conditions
 public enum LogicalOperator {
-    case And
-    case Or
-    
+    And
+    | Or
+
     /// Get operator as SQL string
     public func toSql(): String {
-        match (self) {
+        match (this) {
             case And => "AND"
             case Or => "OR"
         }
@@ -288,16 +293,16 @@ public enum LogicalOperator {
 /// Database Type Enumeration
 /// Defines all supported database types
 public enum DatabaseType {
-    case MySQL
-    case PostgreSQL
-    case SQLite
-    case Oracle
-    case MSSQL
-    case MongoDB
-    
+    MySQL
+    | PostgreSQL
+    | SQLite
+    | Oracle
+    | MSSQL
+    | MongoDB
+
     /// Get database type name
     public func getName(): String {
-        match (self) {
+        match (this) {
             case MySQL => "MySQL"
             case PostgreSQL => "PostgreSQL"
             case SQLite => "SQLite"
@@ -306,23 +311,23 @@ public enum DatabaseType {
             case MongoDB => "MongoDB"
         }
     }
-    
+
     /// Check if database is SQL-based
     public func isSql(): Bool {
-        match (self) {
+        match (this) {
             case MySQL | PostgreSQL | SQLite | Oracle | MSSQL => true
             case MongoDB => false
         }
     }
-    
+
     /// Check if database is NoSQL-based
     public func isNoSql(): Bool {
-        return !isSql()
+        return !this.isSql()
     }
-    
+
     /// Get default port for database type
     public func getDefaultPort(): Int32 {
-        match (self) {
+        match (this) {
             case MySQL => 3306
             case PostgreSQL => 5432
             case SQLite => 0
@@ -331,10 +336,10 @@ public enum DatabaseType {
             case MongoDB => 27017
         }
     }
-    
+
     /// Get connection URL format
     public func getConnectionUrlFormat(): String {
-        match (self) {
+        match (this) {
             case MySQL => "${protocol}://${username}:${password}@${host}:${port}/${database}"
             case PostgreSQL => "${protocol}://${username}:${password}@${host}:${port}/${database}"
             case SQLite => "${protocol}://${database}"
@@ -348,22 +353,22 @@ public enum DatabaseType {
 /// Sync Type Enumeration
 /// Defines synchronization operation types
 public enum SyncType {
-    case FullSync          // Complete synchronization
-    case IncrementalSync   // Incremental changes only
-    case RealTimeSync      // Real-time synchronization
-    
+    FullSync          // Complete synchronization
+    | IncrementalSync   // Incremental changes only
+    | RealTimeSync      // Real-time synchronization
+
     /// Get sync type name
     public func getName(): String {
-        match (self) {
+        match (this) {
             case FullSync => "FullSync"
             case IncrementalSync => "IncrementalSync"
             case RealTimeSync => "RealTimeSync"
         }
     }
-    
+
     /// Check if sync is real-time
     public func isRealTime(): Bool {
-        match (self) {
+        match (this) {
             case RealTimeSync => true
             case _ => false
         }
@@ -373,24 +378,24 @@ public enum SyncType {
 /// Conflict Severity Enumeration
 /// Defines severity levels for sync conflicts
 public enum ConflictSeverity {
-    case Low
-    case Medium
-    case High
-    case Critical
-    
+    Low
+    | Medium
+    | High
+    | Critical
+
     /// Get severity level as integer
     public func getLevel(): Int32 {
-        match (self) {
+        match (this) {
             case Low => 1
             case Medium => 2
             case High => 3
             case Critical => 4
         }
     }
-    
+
     /// Get severity name
     public func getName(): String {
-        match (self) {
+        match (this) {
             case Low => "Low"
             case Medium => "Medium"
             case High => "High"
@@ -402,16 +407,16 @@ public enum ConflictSeverity {
 /// Conflict Resolution Strategy Enumeration
 /// Defines strategies for resolving synchronization conflicts
 public enum ConflictResolutionStrategy {
-    case LastWriteWins    // Most recent modification wins
-    case FirstWriteWins   // Earliest modification wins
-    case Manual           // Require manual resolution
-    case Merge             // Automatic merge if possible
-    case SourceWins       // Source value takes precedence
-    case TargetWins       // Target value takes precedence
-    
+    LastWriteWins    // Most recent modification wins
+    | FirstWriteWins   // Earliest modification wins
+    | Manual           // Require manual resolution
+    | Merge             // Automatic merge if possible
+    | SourceWins       // Source value takes precedence
+    | TargetWins       // Target value takes precedence
+
     /// Get strategy name
     public func getName(): String {
-        match (self) {
+        match (this) {
             case LastWriteWins => "LastWriteWins"
             case FirstWriteWins => "FirstWriteWins"
             case Manual => "Manual"
@@ -420,10 +425,10 @@ public enum ConflictResolutionStrategy {
             case TargetWins => "TargetWins"
         }
     }
-    
+
     /// Check if strategy is automatic
     public func isAutomatic(): Bool {
-        match (self) {
+        match (this) {
             case Manual => false
             case _ => true
         }
@@ -436,143 +441,172 @@ public enum ConflictResolutionStrategy {
 /// Utility class for converting between different data types
 public class TypeConverter {
     /// Convert value to target type
-    public static func convert<T, U>(value: U, targetType: FieldType): T? {
+    public static func convert<T, U>(value: U, targetType: FieldType): Option<T> {
         match (targetType) {
-            case StringType(_) => {
+            case SomeStringType(_) | StringType => {
                 if (value is String) {
-                    return value as? T
+                    return Option<T>.Some(value as! T)
                 } else {
-                    return toString(value) as? T
+                    return Option<T>.Some(toString(value) as! T)
                 }
             }
             case Integer => {
                 if (value is Int32) {
-                    return value as? T
+                    return Option<T>.Some(value as! T)
                 } else if (value is Int64) {
                     let longValue = value as! Int64
-                    return longValue as? Int32 as? T
+                    return Option<T>.Some(longValue as! Int32 as! T)
                 } else if (value is String) {
-                    return parseInt32(value as! String) as? T
+                    match (parseInt32(value as! String)) {
+                        case Some(pValue) => return Option<T>.Some(pValue as! T)
+                        case None => return Option<T>.None
+                    }
                 }
             }
             case Long => {
                 if (value is Int64) {
-                    return value as? T
+                    return Option<T>.Some(value as! T)
                 } else if (value is Int32) {
                     let intValue = value as! Int32
-                    return intValue as? T
+                    return Option<T>.Some(intValue as! T)
                 } else if (value is String) {
-                    return parseInt64(value as! String) as? T
+                    match (parseInt64(value as! String)) {
+                        case Some(pValue) => return Option<T>.Some(pValue as! T)
+                        case None => return Option<T>.None
+                    }
                 }
             }
             case Float => {
                 if (value is Float32) {
-                    return value as? T
+                    return Option<T>.Some(value as! T)
                 } else if (value is Float64) {
                     let doubleValue = value as! Float64
-                    return doubleValue as? Float32 as? T
+                    return Option<T>.Some(doubleValue as! Float32 as! T)
                 } else if (value is String) {
-                    return parseFloat32(value as! String) as? T
+                    match (parseFloat32(value as! String)) {
+                        case Some(pValue) => return Option<T>.Some(pValue as! T)
+                        case None => return Option<T>.None
+                    }
                 }
             }
             case Double => {
                 if (value is Float64) {
-                    return value as? T
+                    return Option<T>.Some(value as! T)
                 } else if (value is Float32) {
                     let floatValue = value as! Float32
-                    return floatValue as? T
+                    return Option<T>.Some(floatValue as! T)
                 } else if (value is String) {
-                    return parseFloat64(value as! String) as? T
+                    match (parseFloat64(value as! String)) {
+                        case Some(pValue) => return Option<T>.Some(pValue as! T)
+                        case None => return Option<T>.None
+                    }
                 }
             }
             case Boolean => {
                 if (value is Bool) {
-                    return value as? T
+                    return Option<T>.Some(value as! T)
                 } else if (value is String) {
-                    let stringValue = (value as! String).toLowerCase()
+                    let stringValue = toAsciiLower(value as! String)
                     if (stringValue == "true" || stringValue == "1") {
-                        return true as? T
+                        return Option<T>.Some(true as! T)
                     } else if (stringValue == "false" || stringValue == "0") {
-                        return false as? T
+                        return Option<T>.Some(false as! T)
                     }
                 }
             }
-            case Date => {
+            case DateType | DateTimeType => {
                 if (value is DateTime) {
-                    return (value as! DateTime).date() as? T
+                    return Option<T>.Some(value as! T)
                 } else if (value is String) {
-                    return parseDate(value as! String) as? T
-                }
-            }
-            case DateTime => {
-                if (value is DateTime) {
-                    return value as? T
-                } else if (value is String) {
-                    return parseDateTime(value as! String) as? T
+                    match (parseDateTime(value as! String)) {
+                        case Some(pValue) => return Option<T>.Some(pValue as! T)
+                        case None => return Option<T>.None
+                    }
                 }
             }
             case Json => {
                 if (value is String) {
-                    return value as? T
-                } else if (value is Dictionary<String, T>) {
-                    // Would need JSON library to serialize
-                    return None
+                    return Option<T>.Some(value as! T)
+                } else {
+                    // In a real implementation, we would need a proper JSON library
+                    return Option<T>.None
                 }
             }
             case Binary => {
-                if (value is Array<UInt8>) {
-                    return value as? T
+                if (value is Array<Byte>) {
+                    return Option<T>.Some(value as! T)
                 } else if (value is String) {
-                    // Convert string to bytes
-                    return (value as! String).toByteArray() as? T
+                    // Convert string to bytes - would need proper implementation
+                    return Option<T>.Some(stringToByteArray(value as! String) as! T)
                 }
             }
             case Custom(_, _) => {
                 // Custom types would need their own conversion logic
-                return None
+                return Option<T>.None
             }
         }
-        return None
+        return Option<T>.None
     }
-    
+
     /// Check if conversion is possible
     public static func canConvert<U>(value: U, targetType: FieldType): Bool {
-        return convert<T, U>(value: value, targetType: targetType) != None
+        match (convert<T, U>(value: value, targetType: targetType)) {
+            case Some(_) => true
+            case None => false
+        }
     }
-    
+
     // Private helper methods for parsing
-    private static func parseInt32(value: String): Int32? {
+    private static func parseInt32(value: String): Option<Int32> {
         // Implementation depends on Cangjie string parsing capabilities
-        return 0 // Placeholder
+        // This is a simplified example; real implementation would require proper parsing
+        Option<Int32>.None
     }
-    
-    private static func parseInt64(value: String): Int64? {
+
+    private static func parseInt64(value: String): Option<Int64> {
         // Implementation depends on Cangjie string parsing capabilities
-        return 0L // Placeholder
+        Option<Int64>.None
     }
-    
-    private static func parseFloat32(value: String): Float32? {
+
+    private static func parseFloat32(value: String): Option<Float32> {
         // Implementation depends on Cangjie string parsing capabilities
-        return 0.0f // Placeholder
+        Option<Float32>.None
     }
-    
-    private static func parseFloat64(value: String): Float64? {
+
+    private static func parseFloat64(value: String): Option<Float64> {
         // Implementation depends on Cangjie string parsing capabilities
-        return 0.0 // Placeholder
+        Option<Float64>.None
     }
-    
-    private static func parseDate(value: String): DateTime? {
+
+    private static func parseDate(value: String): Option<DateTime> {
         // Implementation depends on Cangjie date parsing capabilities
-        return DateTime.now() // Placeholder
+        Option<DateTime>.None
     }
-    
-    private static func parseDateTime(value: String): DateTime? {
+
+    private static func parseDateTime(value: String): Option<DateTime> {
         // Implementation depends on Cangjie date parsing capabilities
-        return DateTime.now() // Placeholder
+        Option<DateTime>.None
     }
-    
+
     private static func toString<U>(value: U): String {
-        // Since we're using generics, we need to handle type checking differently
-        return "<${typeof(value)}>"
+        match (value) {
+            case v if v is String => v as! String
+            case v if v is Int32 => "${v as! Int32}"
+            case v if v is Int64 => "${v as! Int64}"
+            case v if v is Float32 => "${v as! Float32}"
+            case v if v is Float64 => "${v as! Float64}"
+            case v if v is Bool => "${v as! Bool}"
+            case v if v is DateTime => "${v as! DateTime}"
+            case _ => "<unknown type>"
+        }
+    }
+
+    private static func toAsciiLower(str: String): String {
+        str.toAsciiLower()
+    }
+
+    private static func stringToByteArray(str: String): Array<Byte> {
+        // Converting a string to byte array using UTF-8 encoding
+        return str.toArray()
     }
 }

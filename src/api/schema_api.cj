@@ -12,7 +12,7 @@ import std.collection.HashMap
 import std.collection.Array
 import std.collection.JsonObject
 import std.collection.JsonArray
-import std.string.String
+import std.core.String
 import std.convert.Int64
 import std.convert.Double
 import std.convert.Int32

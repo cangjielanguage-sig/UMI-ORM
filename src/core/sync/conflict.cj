@@ -8,7 +8,7 @@
 package umi.core.sync
 
 import std.collection.{Array}
-import std.string.{String}
+import std.core.{String}
 import std.convert.{Int64, Double}
 import std.time.{DateTime, Duration}
 import umi.core.{Any}

@@ -8,7 +8,7 @@
 package umi.tests.acceptance.us1_schema_codegen
 
 import std.collection.{Array, HashMap}
-import std.string.{String}
+import std.core.{String}
 import std.convert.{`Int32`, `Int64`, Double}
 import std.time.{DateTime, Duration}
 import std.unittest.{Test, Before, After}

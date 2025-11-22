@@ -8,7 +8,7 @@
 package umi.schema
 
 import std.`unsafe`
-import std.types
+import std.core
 import umi.UMIError
 import umi.core.Schema
 import umi.core.schema.Field
@@ -23,7 +23,6 @@ import umi.core.schema.IndexType
 import umi.core.schema.ConstraintType
 import umi.core.schema.DatabaseType
 import umi.core.schema.ActionType
-import std.string
 import stdx.encoding.json.Json
 import stdx.encoding.json.JsonValue
 import stdx.encoding.json.JsonObject

@@ -8,7 +8,7 @@
 package umi.src.cli
 
 import std.collection.*
-import std.string.*
+import std.core.*
 import std.convert.*
 import std.time.*
 import umi.core.*
