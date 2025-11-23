@@ -42,7 +42,7 @@ UMI是新一代AI驱动仓颉编程语言通用模型接口。实现仓颉生态
 
 ```bash
 # 使用 cjpm 安装
-cjpm add umi
+cjpm install umi
 ```
 
 ### 基本使用
